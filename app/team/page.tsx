@@ -54,10 +54,10 @@ export default function TeamPage() {
             </div>
 
             <div className="hidden md:flex items-center space-x-8">
-              <Link href="/water" className="text-gray-600 hover:text-green-600 transition-colors font-medium">
+              <Link href="/app.html" className="text-gray-600 hover:text-green-600 transition-colors font-medium">
                 Water Optimization
               </Link>
-              <Link href="/disease" className="text-gray-600 hover:text-green-600 transition-colors font-medium">
+              <Link href="/app2.html" className="text-gray-600 hover:text-green-600 transition-colors font-medium">
                 Disease Detection
               </Link>
               <Link href="/team" className="text-green-600 font-medium">
@@ -70,7 +70,7 @@ export default function TeamPage() {
                 asChild
                 className="bg-gradient-to-r from-green-600 to-blue-600 hover:from-green-700 hover:to-blue-700"
               >
-                <Link href="/water">Get Started</Link>
+                <Link href="/app.html">Get Started</Link>
               </Button>
             </div>
           </div>
@@ -206,7 +206,7 @@ export default function TeamPage() {
               variant="secondary"
               className="text-lg px-8 py-6 bg-white text-green-600 hover:bg-gray-50"
             >
-              <Link href="/water">Try Water Optimization</Link>
+              <Link href="/app.html">Try Water Optimization</Link>
             </Button>
             <Button
               asChild
@@ -241,12 +241,12 @@ export default function TeamPage() {
               <h3 className="font-semibold mb-4">Solutions</h3>
               <ul className="space-y-2 text-gray-400">
                 <li>
-                  <Link href="/water" className="hover:text-white transition-colors">
+                  <Link href="/app.html" className="hover:text-white transition-colors">
                     Water Optimization
                   </Link>
                 </li>
                 <li>
-                  <Link href="/disease" className="hover:text-white transition-colors">
+                  <Link href="/app2.html" className="hover:text-white transition-colors">
                     Disease Detection
                   </Link>
                 </li>

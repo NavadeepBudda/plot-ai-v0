@@ -26,10 +26,10 @@ export default function ContactPage() {
             </div>
 
             <div className="hidden md:flex items-center space-x-8">
-              <Link href="/water" className="text-gray-600 hover:text-green-600 transition-colors font-medium">
+              <Link href="/app.html" className="text-gray-600 hover:text-green-600 transition-colors font-medium">
                 Water Optimization
               </Link>
-              <Link href="/disease" className="text-gray-600 hover:text-green-600 transition-colors font-medium">
+              <Link href="/app2.html" className="text-gray-600 hover:text-green-600 transition-colors font-medium">
                 Disease Detection
               </Link>
               <Link href="/team" className="text-gray-600 hover:text-green-600 transition-colors font-medium">
@@ -42,7 +42,7 @@ export default function ContactPage() {
                 asChild
                 className="bg-gradient-to-r from-green-600 to-blue-600 hover:from-green-700 hover:to-blue-700"
               >
-                <Link href="/water">Get Started</Link>
+                <Link href="/app.html">Get Started</Link>
               </Button>
             </div>
 
@@ -223,14 +223,14 @@ export default function ContactPage() {
                 </CardHeader>
                 <CardContent className="space-y-4">
                   <Button asChild variant="secondary" className="w-full bg-white text-green-600 hover:bg-gray-50">
-                    <Link href="/water">Try Water Optimization</Link>
+                    <Link href="/app.html">Try Water Optimization</Link>
                   </Button>
                   <Button
                     asChild
                     variant="outline"
                     className="w-full border-white text-white hover:bg-white hover:text-green-600 bg-transparent"
                   >
-                    <Link href="/disease">Try Disease Detection</Link>
+                    <Link href="/app2.html">Try Disease Detection</Link>
                   </Button>
                 </CardContent>
               </Card>
@@ -315,12 +315,12 @@ export default function ContactPage() {
               <h3 className="font-semibold mb-4">Solutions</h3>
               <ul className="space-y-2 text-gray-400">
                 <li>
-                  <Link href="/water" className="hover:text-white transition-colors">
+                  <Link href="/app.html" className="hover:text-white transition-colors">
                     Water Optimization
                   </Link>
                 </li>
                 <li>
-                  <Link href="/disease" className="hover:text-white transition-colors">
+                  <Link href="/app2.html" className="hover:text-white transition-colors">
                     Disease Detection
                   </Link>
                 </li>

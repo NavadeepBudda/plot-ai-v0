@@ -21,10 +21,10 @@ export default function HomePage() {
             </div>
 
             <div className="hidden md:flex items-center space-x-8">
-              <Link href="/water" className="text-gray-600 hover:text-green-600 transition-colors font-medium">
+              <Link href="/app.html" className="text-gray-600 hover:text-green-600 transition-colors font-medium">
                 Water Optimization
               </Link>
-              <Link href="/disease" className="text-gray-600 hover:text-green-600 transition-colors font-medium">
+              <Link href="/app2.html" className="text-gray-600 hover:text-green-600 transition-colors font-medium">
                 Disease Detection
               </Link>
               <Link href="/team" className="text-gray-600 hover:text-green-600 transition-colors font-medium">
@@ -37,7 +37,7 @@ export default function HomePage() {
                 asChild
                 className="bg-gradient-to-r from-green-600 to-blue-600 hover:from-green-700 hover:to-blue-700"
               >
-                <Link href="/water">Get Started</Link>
+                <Link href="/app.html">Get Started</Link>
               </Button>
             </div>
 
@@ -77,12 +77,12 @@ export default function HomePage() {
                 size="lg"
                 className="bg-gradient-to-r from-green-600 to-blue-600 hover:from-green-700 hover:to-blue-700 text-lg px-8 py-6"
               >
-                <Link href="/water">
+                <Link href="/app.html">
                   Start Optimizing <ArrowRight className="ml-2 w-5 h-5" />
                 </Link>
               </Button>
               <Button asChild variant="outline" size="lg" className="text-lg px-8 py-6 border-2 bg-transparent">
-                <Link href="/disease">
+                <Link href="/app2.html">
                   Detect Diseases <Shield className="ml-2 w-5 h-5" />
                 </Link>
               </Button>
@@ -152,7 +152,7 @@ export default function HomePage() {
                   asChild
                   className="w-full mt-6 bg-gradient-to-r from-blue-500 to-blue-600 hover:from-blue-600 hover:to-blue-700"
                 >
-                  <Link href="/water">
+                  <Link href="/app.html">
                     Optimize Water Usage <ArrowRight className="ml-2 w-4 h-4" />
                   </Link>
                 </Button>
@@ -189,7 +189,7 @@ export default function HomePage() {
                   asChild
                   className="w-full mt-6 bg-gradient-to-r from-green-500 to-green-600 hover:from-green-600 hover:to-green-700"
                 >
-                  <Link href="/disease">
+                  <Link href="/app2.html">
                     Detect Diseases <Shield className="ml-2 w-4 h-4" />
                   </Link>
                 </Button>
@@ -231,7 +231,7 @@ export default function HomePage() {
               variant="secondary"
               className="text-lg px-8 py-6 bg-white text-green-600 hover:bg-gray-50"
             >
-              <Link href="/water">
+              <Link href="/app.html">
                 Start Water Optimization <Droplets className="ml-2 w-5 h-5" />
               </Link>
             </Button>
@@ -270,12 +270,12 @@ export default function HomePage() {
               <h3 className="font-semibold mb-4">Solutions</h3>
               <ul className="space-y-2 text-gray-400">
                 <li>
-                  <Link href="/water" className="hover:text-white transition-colors">
+                  <Link href="/app.html" className="hover:text-white transition-colors">
                     Water Optimization
                   </Link>
                 </li>
                 <li>
-                  <Link href="/disease" className="hover:text-white transition-colors">
+                  <Link href="/app2.html" className="hover:text-white transition-colors">
                     Disease Detection
                   </Link>
                 </li>
