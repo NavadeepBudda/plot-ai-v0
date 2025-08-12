@@ -4,306 +4,541 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>PlotAI Water Optimization</title>
-  <!-- Tailwind CSS via CDN -->
+  <!-- Updated to use modern design system with custom CSS variables and enhanced styling -->
   <script src="https://cdn.tailwindcss.com"></script>
-  <!-- Alpine.js via CDN -->
   <script defer src="https://unpkg.com/alpinejs@3.x.x/dist/cdn.min.js"></script>
-  <!-- AOS Animation CSS -->
   <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
-  <!-- Roboto Font -->
-  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
-  <!-- Leaflet CSS -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css" />
-  <!-- Leaflet Draw CSS -->
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet.draw/1.0.4/leaflet.draw.css" />
+  <script src="https://unpkg.com/@turf/turf@6/turf.min.js"></script>
+  <script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet.draw/1.0.4/leaflet.draw.js"></script>
+  <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+  
   <style>
-    /* Global Styling */
-    body {
-      font-family: 'Roboto', sans-serif;
-      background: #F4F4F4;
+    :root {
+      --primary-gradient: linear-gradient(135deg, #10b981 0%, #059669 100%);
+      --secondary-gradient: linear-gradient(135deg, #3b82f6 0%, #1d4ed8 100%);
+      --accent-gradient: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);
+      --surface-gradient: linear-gradient(135deg, #ffffff 0%, #f8fafc 100%);
+      --glass-bg: rgba(255, 255, 255, 0.25);
+      --glass-border: rgba(255, 255, 255, 0.18);
     }
-    /* x-cloak to hide elements until Alpine loads */
+    
+    body {
+      font-family: 'Inter', sans-serif;
+      background: linear-gradient(135deg, #0f172a 0%, #1e293b 50%, #334155 100%);
+      min-height: 100vh;
+    }
+    
+    .glass-card {
+      background: var(--glass-bg);
+      backdrop-filter: blur(16px);
+      border: 1px solid var(--glass-border);
+      box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+    }
+    
+    .gradient-text {
+      background: var(--primary-gradient);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    
+    .btn-primary {
+      background: var(--primary-gradient);
+      box-shadow: 0 10px 25px -5px rgba(16, 185, 129, 0.4);
+      transition: all 0.3s ease;
+    }
+    
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 15px 35px -5px rgba(16, 185, 129, 0.6);
+    }
+    
+    .btn-secondary {
+      background: var(--secondary-gradient);
+      box-shadow: 0 10px 25px -5px rgba(59, 130, 246, 0.4);
+      transition: all 0.3s ease;
+    }
+    
+    .btn-secondary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 15px 35px -5px rgba(59, 130, 246, 0.6);
+    }
+    
+    .progress-bar {
+      background: linear-gradient(90deg, #10b981 0%, #059669 100%);
+      height: 4px;
+      border-radius: 2px;
+      transition: width 0.5s ease;
+    }
+    
+    .floating-element {
+      animation: float 6s ease-in-out infinite;
+    }
+    
+    @keyframes float {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-20px); }
+    }
+    
+    .input-field {
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      backdrop-filter: blur(10px);
+      transition: all 0.3s ease;
+    }
+    
+    .input-field:focus {
+      background: rgba(255, 255, 255, 0.15);
+      border-color: #10b981;
+      box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.1);
+    }
+    
+    .result-card {
+      background: linear-gradient(135deg, rgba(16, 185, 129, 0.1) 0%, rgba(5, 150, 105, 0.05) 100%);
+      border: 1px solid rgba(16, 185, 129, 0.2);
+    }
+    
     [x-cloak] { display: none !important; }
   </style>
 </head>
-<body x-data="plotAIApp()" class="flex flex-col min-h-screen">
+
+<body x-data="plotAIApp()" class="min-h-screen relative overflow-x-hidden">
+  <!-- Added animated background elements and modern header design -->
+  <!-- Animated Background Elements -->
+  <div class="fixed inset-0 overflow-hidden pointer-events-none">
+    <div class="floating-element absolute top-20 left-10 w-32 h-32 bg-gradient-to-br from-emerald-400/20 to-blue-500/20 rounded-full blur-xl"></div>
+    <div class="floating-element absolute top-40 right-20 w-24 h-24 bg-gradient-to-br from-blue-400/20 to-purple-500/20 rounded-full blur-xl" style="animation-delay: -2s;"></div>
+    <div class="floating-element absolute bottom-32 left-1/4 w-40 h-40 bg-gradient-to-br from-green-400/20 to-emerald-500/20 rounded-full blur-xl" style="animation-delay: -4s;"></div>
+  </div>
+
   <!-- Header -->
-  <header class="bg-white shadow-md" data-aos="fade-down">
-    <div class="container mx-auto px-4 py-3 flex items-center justify-between">
-      <div class="text-2xl font-bold text-gray-900">PlotAI</div>
-      <div x-data="{ open: false }" class="relative">
-        <button @click="open = !open" class="focus:outline-none">
-          <!-- Hamburger Icon -->
-          <svg class="w-6 h-6 text-gray-900" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                  d="M4 6h16M4 12h16M4 18h16"/>
-          </svg>
-        </button>
-        <div x-show="open" x-cloak @click.away="open = false" class="absolute right-0 mt-2 w-48 bg-white rounded-md shadow-lg z-20" data-aos="fade-in">
-          <a href="#" @click.prevent="resetApp(); page = 1; open = false" class="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100">Field Address</a>
-          <a href="index.html" @click.prevent="resetApp(); open = false" class="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100">Landing Page</a>
+  <header class="relative z-10 bg-white/10 backdrop-filter backdrop-blur-lg border-b border-white/20">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex justify-between items-center py-6">
+        <div class="flex items-center space-x-3">
+          <div class="w-10 h-10 bg-gradient-to-br from-emerald-400 to-emerald-600 rounded-xl flex items-center justify-center">
+            <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 21a4 4 0 01-4-4V5a2 2 0 012-2h4a2 2 0 012 2v12a4 4 0 01-4 4zM21 5a2 2 0 00-2-2h-4a2 2 0 00-2 2v6a4 4 0 004 4h4V5z"></path>
+            </svg>
+          </div>
+          <div>
+            <h1 class="text-2xl font-bold text-white font-['Space_Grotesk']">PlotAI</h1>
+            <p class="text-sm text-emerald-300">Water Optimization</p>
+          </div>
         </div>
+        
+        <!-- Progress Indicator -->
+        <div class="hidden md:flex items-center space-x-4">
+          <div class="flex items-center space-x-2">
+            <div class="w-8 h-8 rounded-full flex items-center justify-center text-xs font-semibold"
+                 :class="page >= 1 ? 'bg-emerald-500 text-white' : 'bg-white/20 text-white/60'">1</div>
+            <div class="w-12 h-1 rounded-full bg-white/20">
+              <div class="progress-bar rounded-full" :style="`width: ${page >= 2 ? '100%' : '0%'}`"></div>
+            </div>
+            <div class="w-8 h-8 rounded-full flex items-center justify-center text-xs font-semibold"
+                 :class="page >= 2 ? 'bg-emerald-500 text-white' : 'bg-white/20 text-white/60'">2</div>
+            <div class="w-12 h-1 rounded-full bg-white/20">
+              <div class="progress-bar rounded-full" :style="`width: ${page >= 3 ? '100%' : '0%'}`"></div>
+            </div>
+            <div class="w-8 h-8 rounded-full flex items-center justify-center text-xs font-semibold"
+                 :class="page >= 3 ? 'bg-emerald-500 text-white' : 'bg-white/20 text-white/60'">3</div>
+            <div class="w-12 h-1 rounded-full bg-white/20">
+              <div class="progress-bar rounded-full" :style="`width: ${page >= 4 ? '100%' : '0%'}`"></div>
+            </div>
+            <div class="w-8 h-8 rounded-full flex items-center justify-center text-xs font-semibold"
+                 :class="page >= 4 ? 'bg-emerald-500 text-white' : 'bg-white/20 text-white/60'">4</div>
+          </div>
+        </div>
+        
+        <button @click="resetApp()" class="px-4 py-2 bg-white/10 hover:bg-white/20 text-white rounded-lg transition-all duration-300 backdrop-blur-sm border border-white/20">
+          Reset
+        </button>
       </div>
     </div>
   </header>
 
-  <!-- Main Content (centered vertically) -->
-  <main class="flex-grow flex items-center justify-center" data-aos="fade-up">
-    <div class="w-full max-w-md">
-      <!-- White Card Container for Each Step -->
-      <div class="bg-white rounded-2xl shadow-md p-6 space-y-6" data-aos="zoom-in">
-        <!-- Page 1: Field Address (Map-based area selection) -->
-        <div x-show="page === 1" x-transition>
-          <h2 class="text-2xl font-bold text-gray-900 text-center">Enter Field Address</h2>
-          <p class="text-sm text-gray-500 text-center">We'll use this address to locate your field.</p>
-          <input
-            type="text"
-            placeholder="e.g. 123 Main St, Atlanta, GA"
-            x-model="fieldAddress"
-            class="w-full border border-gray-300 rounded-lg px-4 py-2 mt-4 focus:outline-none focus:ring-2 focus:ring-indigo-600"
-          />
-          <div class="flex justify-center mt-4">
+  <!-- Main Content -->
+  <main class="relative z-10 flex-1 flex items-center justify-center px-4 py-12">
+    <div class="w-full max-w-2xl">
+      <!-- Completely redesigned form cards with glass morphism and modern styling -->
+      <div class="glass-card rounded-3xl p-8 space-y-8" data-aos="zoom-in">
+        <!-- Page 1: Field Address -->
+        <div x-show="page === 1" x-transition class="space-y-6">
+          <div class="text-center space-y-4">
+            <div class="w-20 h-20 mx-auto bg-gradient-to-br from-emerald-400 to-emerald-600 rounded-2xl flex items-center justify-center mb-6">
+              <svg class="w-10 h-10 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"></path>
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"></path>
+              </svg>
+            </div>
+            <h2 class="text-3xl font-bold text-white font-['Space_Grotesk']">Locate Your Field</h2>
+            <p class="text-lg text-white/70">Enter your field address to get started with precision water optimization</p>
+          </div>
+          
+          <div class="space-y-4">
+            <label class="block text-sm font-medium text-white/80">Field Address</label>
+            <input
+              type="text"
+              placeholder="e.g. 123 Farm Road, Atlanta, GA 30309"
+              x-model="fieldAddress"
+              class="w-full input-field rounded-xl px-6 py-4 text-white placeholder-white/50 focus:outline-none text-lg"
+            />
+          </div>
+          
+          <div class="flex flex-col sm:flex-row gap-4">
             <button
-              class="bg-indigo-600 text-white py-2 px-6 rounded-full hover:bg-indigo-700 transition text-sm font-medium"
+              class="flex-1 btn-secondary text-white py-4 px-8 rounded-xl font-semibold text-lg flex items-center justify-center space-x-2"
               @click="openMapModal()"
               data-aos="fade-right"
             >
-              Open Map
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 20l-5.447-2.724A1 1 0 013 16.382V5.618a1 1 0 011.447-.894L9 7m0 13l6-3m-6 3V7m6 10l4.553 2.276A1 1 0 0021 18.382V7.618a1 1 0 00-1.447-.894L15 4m0 13V4m0 0L9 7"></path>
+              </svg>
+              <span>Open Map</span>
             </button>
-          </div>
-          <div class="flex justify-center mt-6">
             <button
-              class="bg-indigo-600 text-white py-2 px-6 rounded-full hover:bg-indigo-700 transition text-sm font-medium"
+              class="flex-1 btn-primary text-white py-4 px-8 rounded-xl font-semibold text-lg flex items-center justify-center space-x-2"
               @click="goToNextPage()"
               data-aos="fade-left"
             >
-              Next
+              <span>Continue</span>
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7l5 5m0 0l-5 5m5-5H6"></path>
+              </svg>
             </button>
           </div>
         </div>
 
         <!-- Page 2: Crop Details -->
-        <div x-show="page === 2" x-transition>
-          <h2 class="text-2xl font-bold text-gray-900 text-center">Crop Details</h2>
-          <p class="text-sm text-gray-500 text-center">Select your crop and enter its coefficient.</p>
-          <div class="mt-4">
-            <label class="block text-sm text-gray-700 mb-1">Select Crop:</label>
-            <select 
-              x-model="selectedCrop" 
-              class="w-full border border-gray-300 rounded-lg px-4 py-2 focus:outline-none focus:ring-2 focus:ring-indigo-600"
-            >
-              <option value="custom">Custom</option>
-              <option value="Corn">Corn</option>
-              <option value="Wheat">Wheat</option>
-              <option value="Soybean">Soybean</option>
-              <option value="Rice">Rice</option>
-              <option value="Potato">Potato</option>
-              <option value="Tomato">Tomato</option>
-              <option value="Cotton">Cotton</option>
-              <option value="Barley">Barley</option>
-              <option value="Sorghum">Sorghum</option>
-            </select>
-          </div>
-          <template x-if="selectedCrop === 'custom'">
-            <div class="mt-4">
-              <label class="block text-sm text-gray-700 mb-1">Crop Coefficient (Kc):</label>
-              <input
-                type="number"
-                step="0.01"
-                x-model.number="customCoefficient"
-                placeholder="e.g. 1.25"
-                class="w-full border border-gray-300 rounded-lg px-4 py-2 focus:outline-none focus:ring-2 focus:ring-indigo-600"
-              />
+        <div x-show="page === 2" x-transition class="space-y-6">
+          <div class="text-center space-y-4">
+            <div class="w-20 h-20 mx-auto bg-gradient-to-br from-amber-400 to-orange-500 rounded-2xl flex items-center justify-center mb-6">
+              <svg class="w-10 h-10 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.746 0 3.332.477 4.5 1.253v13C19.832 18.477 18.246 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"></path>
+              </svg>
             </div>
-          </template>
-          <div class="flex justify-between mt-6">
+            <h2 class="text-3xl font-bold text-white font-['Space_Grotesk']">Select Your Crop</h2>
+            <p class="text-lg text-white/70">Choose your crop type for accurate water coefficient calculations</p>
+          </div>
+          
+          <div class="space-y-6">
+            <div class="space-y-3">
+              <label class="block text-sm font-medium text-white/80">Crop Type</label>
+              <select 
+                x-model="selectedCrop" 
+                class="w-full input-field rounded-xl px-6 py-4 text-white focus:outline-none text-lg bg-white/10"
+              >
+                <option value="custom" class="bg-slate-800 text-white">Custom Crop</option>
+                <option value="Corn" class="bg-slate-800 text-white">🌽 Corn</option>
+                <option value="Wheat" class="bg-slate-800 text-white">🌾 Wheat</option>
+                <option value="Soybean" class="bg-slate-800 text-white">🫘 Soybean</option>
+                <option value="Rice" class="bg-slate-800 text-white">🍚 Rice</option>
+                <option value="Potato" class="bg-slate-800 text-white">🥔 Potato</option>
+                <option value="Tomato" class="bg-slate-800 text-white">🍅 Tomato</option>
+                <option value="Cotton" class="bg-slate-800 text-white">🌿 Cotton</option>
+                <option value="Barley" class="bg-slate-800 text-white">🌾 Barley</option>
+                <option value="Sorghum" class="bg-slate-800 text-white">🌾 Sorghum</option>
+              </select>
+            </div>
+            
+            <template x-if="selectedCrop === 'custom'">
+              <div class="space-y-3">
+                <label class="block text-sm font-medium text-white/80">Custom Crop Coefficient (Kc)</label>
+                <input
+                  type="number"
+                  step="0.01"
+                  x-model.number="customCoefficient"
+                  placeholder="e.g. 1.25"
+                  class="w-full input-field rounded-xl px-6 py-4 text-white placeholder-white/50 focus:outline-none text-lg"
+                />
+                <p class="text-sm text-white/60">Enter the crop coefficient for your specific crop variety</p>
+              </div>
+            </template>
+          </div>
+          
+          <div class="flex flex-col sm:flex-row gap-4">
             <button
-              class="bg-gray-400 text-white py-2 px-6 rounded-full hover:bg-gray-500 transition text-sm font-medium"
+              class="flex-1 bg-white/10 hover:bg-white/20 text-white py-4 px-8 rounded-xl font-semibold text-lg transition-all duration-300 border border-white/20"
               @click="goToPreviousPage()"
               data-aos="fade-right"
             >
               Back
             </button>
             <button
-              class="bg-indigo-600 text-white py-2 px-6 rounded-full hover:bg-indigo-700 transition text-sm font-medium"
+              class="flex-1 btn-primary text-white py-4 px-8 rounded-xl font-semibold text-lg flex items-center justify-center space-x-2"
               @click="goToNextPage()"
               data-aos="fade-left"
             >
-              Next
+              <span>Continue</span>
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7l5 5m0 0l-5 5m5-5H6"></path>
+              </svg>
             </button>
           </div>
         </div>
 
         <!-- Page 3: Irrigation Frequency -->
-        <div x-show="page === 3" x-transition>
-          <h2 class="text-2xl font-bold text-gray-900 text-center">Irrigation Frequency</h2>
-          <p class="text-sm text-gray-500 text-center">How often do you plan to irrigate?</p>
-          <div class="mt-4 space-y-3">
-            <label class="flex items-center space-x-2" data-aos="fade-up">
-              <input type="radio" name="frequency" value="Daily" class="form-radio h-4 w-4 text-indigo-600" x-model="irrigationFreq" />
-              <span class="text-sm text-gray-700">Daily</span>
-            </label>
-            <label class="flex items-center space-x-2" data-aos="fade-up" data-aos-delay="100">
-              <input type="radio" name="frequency" value="Every 2 Days" class="form-radio h-4 w-4 text-indigo-600" x-model="irrigationFreq" />
-              <span class="text-sm text-gray-700">Every 2 Days</span>
-            </label>
-            <label class="flex items-center space-x-2" data-aos="fade-up" data-aos-delay="200">
-              <input type="radio" name="frequency" value="Weekly" class="form-radio h-4 w-4 text-indigo-600" x-model="irrigationFreq" />
-              <span class="text-sm text-gray-700">Weekly</span>
-            </label>
+        <div x-show="page === 3" x-transition class="space-y-6">
+          <div class="text-center space-y-4">
+            <div class="w-20 h-20 mx-auto bg-gradient-to-br from-blue-400 to-blue-600 rounded-2xl flex items-center justify-center mb-6">
+              <svg class="w-10 h-10 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+              </svg>
+            </div>
+            <h2 class="text-3xl font-bold text-white font-['Space_Grotesk']">Irrigation Schedule</h2>
+            <p class="text-lg text-white/70">How often do you plan to water your crops?</p>
           </div>
-          <div class="flex justify-between mt-6">
+          
+          <div class="space-y-4">
+            <template x-for="(option, index) in [
+              {value: 'Daily', label: 'Daily Irrigation', desc: 'Water every day for maximum growth', icon: '☀️'},
+              {value: 'Every 2 Days', label: 'Every 2 Days', desc: 'Balanced approach for most crops', icon: '🌤️'},
+              {value: 'Weekly', label: 'Weekly Irrigation', desc: 'Deep watering once per week', icon: '🌧️'}
+            ]" :key="index">
+              <label class="block cursor-pointer" :data-aos="`fade-up`" :data-aos-delay="index * 100">
+                <div class="p-6 rounded-xl border-2 transition-all duration-300 hover:scale-105"
+                     :class="irrigationFreq === option.value ? 'border-emerald-400 bg-emerald-400/10' : 'border-white/20 bg-white/5 hover:border-white/40'">
+                  <div class="flex items-center space-x-4">
+                    <input type="radio" :value="option.value" x-model="irrigationFreq" class="sr-only" />
+                    <div class="text-2xl" x-text="option.icon"></div>
+                    <div class="flex-1">
+                      <h3 class="text-lg font-semibold text-white" x-text="option.label"></h3>
+                      <p class="text-sm text-white/60" x-text="option.desc"></p>
+                    </div>
+                    <div class="w-6 h-6 rounded-full border-2 flex items-center justify-center"
+                         :class="irrigationFreq === option.value ? 'border-emerald-400 bg-emerald-400' : 'border-white/40'">
+                      <div class="w-2 h-2 rounded-full bg-white" x-show="irrigationFreq === option.value"></div>
+                    </div>
+                  </div>
+                </div>
+              </label>
+            </template>
+          </div>
+          
+          <div class="flex flex-col sm:flex-row gap-4">
             <button
-              class="bg-gray-400 text-white py-2 px-6 rounded-full hover:bg-gray-500 transition text-sm font-medium"
+              class="flex-1 bg-white/10 hover:bg-white/20 text-white py-4 px-8 rounded-xl font-semibold text-lg transition-all duration-300 border border-white/20"
               @click="goToPreviousPage()"
               data-aos="fade-right"
             >
               Back
             </button>
             <button
-              class="bg-indigo-600 text-white py-2 px-6 rounded-full hover:bg-indigo-700 transition text-sm font-medium"
+              class="flex-1 btn-primary text-white py-4 px-8 rounded-xl font-semibold text-lg flex items-center justify-center space-x-2"
               @click="goToNextPage()"
               data-aos="fade-left"
             >
-              Next
+              <span>Calculate</span>
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 7h6m0 10v-3m-3 3h.01M9 17h.01M9 14h.01M12 14h.01M15 11h.01M12 11h.01M9 11h.01M7 21h10a2 2 0 002-2V5a2 2 0 00-2-2H7a2 2 0 00-2 2v14a2 2 0 002 2z"></path>
+              </svg>
             </button>
           </div>
         </div>
 
         <!-- Page 4: Results -->
-        <div x-show="page === 4" x-transition>
-          <h2 class="text-2xl font-bold text-gray-900 text-center mb-4" data-aos="fade-down">Results</h2>
-          <!-- Results Card -->
-          <div class="bg-white rounded-xl shadow-md p-6 space-y-6" data-aos="zoom-in">
-            <!-- Field Title -->
-            <div class="text-center">
-              <h2 class="text-xl font-bold text-gray-900" x-text="selectedCrop === 'custom' ? 'Custom Field' : (selectedCrop + ' Field')"></h2>
+        <div x-show="page === 4" x-transition class="space-y-8">
+          <div class="text-center space-y-4">
+            <div class="w-20 h-20 mx-auto bg-gradient-to-br from-emerald-400 to-emerald-600 rounded-2xl flex items-center justify-center mb-6">
+              <svg class="w-10 h-10 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"></path>
+              </svg>
             </div>
-            <!-- Water Optimization Data -->
-            <div class="space-y-2" data-aos="fade-up">
-              <div class="flex justify-between items-center">
-                <span class="text-sm text-gray-700">Total Field Area:</span>
-                <span class="text-sm font-bold text-gray-900" x-text="area.toFixed(2) + ' m²'"></span>
-              </div>
-              <div class="flex justify-between items-center">
-                <span class="text-sm text-gray-700">Evapotranspiration (ET0):</span>
-                <span class="text-sm font-bold text-gray-900" x-text="et > 0 ? et.toFixed(2) + ' mm/day' : '-'"></span>
-              </div>
-              <div class="flex justify-between items-center">
-                <span class="text-sm text-gray-700">Crop Coefficient (Kc):</span>
-                <span class="text-sm font-bold text-gray-900" x-text="selectedCrop === 'custom' ? customCoefficient : cropCoefficients[selectedCrop]"></span>
-              </div>
-              <div class="flex justify-between items-center">
-                <span class="text-sm text-gray-700">Irrigation Frequency:</span>
-                <span class="text-sm font-bold text-gray-900" x-text="irrigationFreq"></span>
-              </div>
-              <div class="flex justify-between items-center border-t pt-2">
-                <span class="text-sm text-gray-700">Total Water Required:</span>
-                <span class="text-sm font-bold text-gray-900" x-text="waterLiters.toFixed(2) + ' liters per irrigation event'"></span>
+            <h2 class="text-3xl font-bold text-white font-['Space_Grotesk']">Water Optimization Results</h2>
+            <p class="text-lg text-white/70">Your personalized irrigation recommendations</p>
+          </div>
+
+          <!-- Results Cards -->
+          <div class="grid gap-6">
+            <!-- Main Water Requirement -->
+            <div class="result-card rounded-2xl p-6 text-center" data-aos="zoom-in">
+              <div class="space-y-4">
+                <div class="text-6xl font-bold text-emerald-400" x-text="Math.round(waterLiters).toLocaleString()"></div>
+                <div class="text-xl text-white font-semibold">Liters per irrigation</div>
+                <div class="text-white/60">Based on your field size and crop requirements</div>
               </div>
             </div>
-            <!-- Advanced Details (Collapsible) -->
-            <div x-data="{ open: false }" class="border-t pt-4" data-aos="fade-up">
-              <button class="w-full text-sm text-indigo-600 font-semibold text-center" @click="open = !open">
-                <span x-text="open ? 'Hide Advanced Details' : 'Show Advanced Details'"></span>
-              </button>
-              <div x-show="open" class="mt-4 text-sm text-gray-700">
-                <p>Advanced Water Optimization Data:</p>
-                <ul class="list-disc list-inside mt-2 space-y-1">
-                  <li>Field Area: <strong x-text="area.toFixed(2) + ' m²'"></strong></li>
-                  <li>ET0: <strong x-text="et.toFixed(2) + ' mm/day'"></strong></li>
-                  <li>Crop Coefficient: <strong x-text="selectedCrop === 'custom' ? customCoefficient : cropCoefficients[selectedCrop]"></strong></li>
-                  <li>Irrigation Frequency: <strong x-text="irrigationFreq"></strong></li>
-                  <li>Total Water: <strong x-text="waterLiters.toFixed(2) + ' liters per event'"></strong></li>
-                </ul>
+
+            <!-- Details Grid -->
+            <div class="grid md:grid-cols-2 gap-4">
+              <div class="bg-white/5 rounded-xl p-6 border border-white/10" data-aos="fade-right">
+                <div class="flex items-center space-x-3 mb-3">
+                  <div class="w-10 h-10 bg-blue-500/20 rounded-lg flex items-center justify-center">
+                    <svg class="w-5 h-5 text-blue-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"></path>
+                    </svg>
+                  </div>
+                  <h3 class="text-lg font-semibold text-white">Field Area</h3>
+                </div>
+                <div class="text-2xl font-bold text-blue-400" x-text="area.toLocaleString() + ' m²'"></div>
+                <div class="text-sm text-white/60 mt-1" x-text="(area / 10000).toFixed(2) + ' hectares'"></div>
               </div>
-            </div>
-            <!-- Add Note Section -->
-            <button
-              class="w-full bg-black text-white py-2 rounded-full text-sm font-medium transition hover:opacity-90"
-              @click="addNote = !addNote"
-              data-aos="fade-up"
-            >
-              + Add Note
-            </button>
-            <div x-show="addNote" class="w-full" data-aos="fade-up">
-              <textarea
-                class="w-full border border-gray-300 rounded-lg p-2 text-sm"
-                placeholder="Enter your note here..."
-                x-model="noteText"
-              ></textarea>
-              <button
-                class="w-full bg-blue-500 text-white py-2 rounded-full mt-2 text-sm font-medium transition hover:bg-blue-600"
-                @click="saveNote()"
-                data-aos="fade-up"
-              >
-                Save Note
-              </button>
-            </div>
-            <!-- Display Saved Notes -->
-            <div x-show="notes.length > 0" class="border-t pt-4" data-aos="fade-up">
-              <h3 class="text-sm font-bold text-gray-900 mb-2">Notes</h3>
-              <ul class="list-disc list-inside">
-                <template x-for="(note, index) in notes" :key="index">
-                  <li class="flex justify-between items-center">
-                    <span x-text="note.text"></span>
-                    <button @click="deleteNote(index)" class="text-red-500 text-xs ml-2">Delete</button>
-                  </li>
-                </template>
-              </ul>
+
+              <div class="bg-white/5 rounded-xl p-6 border border-white/10" data-aos="fade-left">
+                <div class="flex items-center space-x-3 mb-3">
+                  <div class="w-10 h-10 bg-amber-500/20 rounded-lg flex items-center justify-center">
+                    <svg class="w-5 h-5 text-amber-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"></path>
+                    </svg>
+                  </div>
+                  <h3 class="text-lg font-semibold text-white">Evapotranspiration</h3>
+                </div>
+                <div class="text-2xl font-bold text-amber-400" x-text="et.toFixed(1) + ' mm/day'"></div>
+                <div class="text-sm text-white/60 mt-1">Current weather conditions</div>
+              </div>
+
+              <div class="bg-white/5 rounded-xl p-6 border border-white/10" data-aos="fade-right" data-aos-delay="100">
+                <div class="flex items-center space-x-3 mb-3">
+                  <div class="w-10 h-10 bg-green-500/20 rounded-lg flex items-center justify-center">
+                    <svg class="w-5 h-5 text-green-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.746 0 3.332.477 4.5 1.253v13C19.832 18.477 18.246 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"></path>
+                    </svg>
+                  </div>
+                  <h3 class="text-lg font-semibold text-white">Crop Type</h3>
+                </div>
+                <div class="text-2xl font-bold text-green-400" x-text="selectedCrop === 'custom' ? 'Custom' : selectedCrop"></div>
+                <div class="text-sm text-white/60 mt-1" x-text="'Coefficient: ' + (selectedCrop === 'custom' ? customCoefficient : cropCoefficients[selectedCrop] || 1)"></div>
+              </div>
+
+              <div class="bg-white/5 rounded-xl p-6 border border-white/10" data-aos="fade-left" data-aos-delay="100">
+                <div class="flex items-center space-x-3 mb-3">
+                  <div class="w-10 h-10 bg-purple-500/20 rounded-lg flex items-center justify-center">
+                    <svg class="w-5 h-5 text-purple-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                    </svg>
+                  </div>
+                  <h3 class="text-lg font-semibold text-white">Schedule</h3>
+                </div>
+                <div class="text-2xl font-bold text-purple-400" x-text="irrigationFreq"></div>
+                <div class="text-sm text-white/60 mt-1">Irrigation frequency</div>
+              </div>
             </div>
           </div>
-          <!-- Navigation Buttons (No Download button) -->
-          <div class="flex flex-col md:flex-row items-center justify-center space-y-4 md:space-y-0 md:space-x-4 mt-4" data-aos="fade-up">
+
+          <!-- Action Buttons -->
+          <div class="flex flex-col sm:flex-row gap-4">
             <button
-              class="w-full md:w-auto bg-gray-400 text-white py-2 px-4 rounded-full hover:bg-gray-500 transition text-sm font-medium"
+              class="flex-1 bg-white/10 hover:bg-white/20 text-white py-4 px-8 rounded-xl font-semibold text-lg transition-all duration-300 border border-white/20"
               @click="goToPreviousPage()"
             >
               Back
             </button>
             <button
-              class="w-full md:w-auto bg-indigo-600 text-white py-2 px-4 rounded-full hover:bg-indigo-700 transition text-sm font-medium"
+              class="flex-1 btn-primary text-white py-4 px-8 rounded-xl font-semibold text-lg"
               @click="resetApp()"
             >
-              Reset
+              New Calculation
+            </button>
+          </div>
+
+          <!-- Notes Section -->
+          <div class="bg-white/5 rounded-xl p-6 border border-white/10" data-aos="fade-up">
+            <div class="flex items-center justify-between mb-4">
+              <h3 class="text-lg font-semibold text-white">Notes & Recommendations</h3>
+              <button
+                @click="addNote = !addNote"
+                class="px-4 py-2 bg-emerald-500/20 hover:bg-emerald-500/30 text-emerald-400 rounded-lg transition-all duration-300 text-sm font-medium"
+              >
+                Add Note
+              </button>
+            </div>
+            
+            <div x-show="addNote" x-transition class="mb-4">
+              <textarea
+                x-model="noteText"
+                placeholder="Add your irrigation notes or observations..."
+                class="w-full input-field rounded-lg px-4 py-3 text-white placeholder-white/50 focus:outline-none resize-none"
+                rows="3"
+              ></textarea>
+              <div class="flex gap-2 mt-2">
+                <button
+                  @click="saveNote()"
+                  class="px-4 py-2 btn-primary text-white rounded-lg text-sm font-medium"
+                >
+                  Save Note
+                </button>
+                <button
+                  @click="addNote = false; noteText = ''"
+                  class="px-4 py-2 bg-white/10 hover:bg-white/20 text-white rounded-lg text-sm font-medium transition-all duration-300"
+                >
+                  Cancel
+                </button>
+              </div>
+            </div>
+            
+            <div class="space-y-3">
+              <template x-for="(note, index) in notes" :key="index">
+                <div class="bg-white/5 rounded-lg p-4 border border-white/10">
+                  <div class="flex justify-between items-start">
+                    <p class="text-white/80 flex-1" x-text="note.text"></p>
+                    <button
+                      @click="deleteNote(index)"
+                      class="ml-3 text-red-400 hover:text-red-300 transition-colors"
+                    >
+                      <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"></path>
+                      </svg>
+                    </button>
+                  </div>
+                  <div class="text-xs text-white/50 mt-2" x-text="new Date(note.timestamp).toLocaleString()"></div>
+                </div>
+              </template>
+              
+              <div x-show="notes.length === 0" class="text-center py-8 text-white/50">
+                <svg class="w-12 h-12 mx-auto mb-3 opacity-50" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path>
+                </svg>
+                <p>No notes yet. Add your first irrigation note above.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- Enhanced map modal with better styling and backdrop -->
+  <!-- Map Modal -->
+  <div x-show="showMapModal" x-cloak class="fixed inset-0 z-50 flex items-center justify-center p-4">
+    <div class="fixed inset-0 bg-black/50 backdrop-blur-sm" @click="closeMapModal()"></div>
+    <div class="relative bg-white rounded-2xl shadow-2xl w-full max-w-4xl h-[600px] overflow-hidden">
+      <div class="flex items-center justify-between p-6 border-b border-gray-200">
+        <div>
+          <h3 class="text-xl font-semibold text-gray-900">Draw Your Field Boundary</h3>
+          <p class="text-sm text-gray-600 mt-1">Use the polygon tool to outline your field area</p>
+        </div>
+        <button @click="closeMapModal()" class="p-2 hover:bg-gray-100 rounded-lg transition-colors">
+          <svg class="w-6 h-6 text-gray-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+          </svg>
+        </button>
+      </div>
+      <div id="map" class="h-[400px] w-full"></div>
+      <div class="p-6 border-t border-gray-200 bg-gray-50">
+        <div class="flex justify-between items-center">
+          <p class="text-sm text-gray-600">Draw a polygon around your field to calculate the area automatically</p>
+          <div class="flex gap-3">
+            <button
+              @click="closeMapModal()"
+              class="px-4 py-2 text-gray-600 hover:text-gray-800 transition-colors"
+            >
+              Cancel
+            </button>
+            <button
+              @click="confirmAreaSelection()"
+              class="px-6 py-2 bg-emerald-600 hover:bg-emerald-700 text-white rounded-lg transition-colors font-medium"
+            >
+              Confirm Selection
             </button>
           </div>
         </div>
       </div>
     </div>
-    
-    <!-- Map Modal (Appears on Page 1) -->
-    <div 
-      x-show="showMapModal" 
-      x-cloak
-      class="fixed inset-0 flex items-center justify-center bg-black/40 z-50" 
-      x-transition
-      data-aos="zoom-in"
-    >
-      <div class="bg-white rounded-xl shadow-lg w-full max-w-xl p-6 relative">
-        <h3 class="text-lg font-bold text-gray-900 text-center mb-2">Draw Your Field Boundary</h3>
-        <p class="text-xs text-gray-500 text-center mb-4">Use the drawing tools to mark your area.</p>
-        <!-- Map Container -->
-        <div id="map" class="border border-gray-300 rounded-lg w-full h-64"></div>
-        <div class="flex justify-end mt-4 space-x-4">
-          <button 
-            class="bg-indigo-600 text-white py-2 px-4 rounded-full text-sm font-medium hover:bg-indigo-700 transition"
-            @click="confirmAreaSelection()"
-            data-aos="fade-right"
-          >
-            Confirm
-          </button>
-          <button 
-            class="bg-gray-400 text-white py-2 px-4 rounded-full text-sm font-medium hover:bg-gray-500 transition"
-            @click="closeMapModal()"
-            data-aos="fade-left"
-          >
-            Cancel
-          </button>
-        </div>
-      </div>
-    </div>
-  </main>
+  </div>
 
   <!-- Footer -->
   <footer class="bg-white shadow-md" data-aos="fade-up">
@@ -314,6 +549,13 @@
 
   <!-- Alpine.js Logic -->
   <script>
+    // Initialize AOS
+    AOS.init({
+      duration: 800,
+      easing: 'ease-out-cubic',
+      once: true
+    });
+
     function plotAIApp() {
       return {
         // UI State
