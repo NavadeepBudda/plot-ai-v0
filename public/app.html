@@ -182,26 +182,6 @@
       box-shadow: 0 0 0 4px rgba(16, 185, 129, 0.2);
     }
     
-    .crop-tile-image-wrapper {
-      width: 100%;
-      height: 70%;
-      position: relative;
-      overflow: hidden;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-    
-    .crop-tile-image {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      transition: transform 0.3s ease;
-    }
-    
-    .crop-tile:hover .crop-tile-image {
-      transform: scale(1.1);
-    }
     
     .crop-tile-label {
       position: absolute;
@@ -632,14 +612,99 @@
         margin-top: 20px;
       }
       
-      .crop-preview-image {
-        width: 200px;
-        height: 120px;
+      
+      /* Modern Irrigation Card Styles */
+      .irrigation-card {
+        background: rgba(255, 255, 255, 0.08);
+        backdrop-filter: blur(20px);
+        border: 2px solid rgba(255, 255, 255, 0.15);
+        border-radius: 24px;
+        padding: 28px 20px;
+        text-align: center;
+        transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        cursor: pointer;
         position: relative;
-        border-radius: 8px;
         overflow: hidden;
-        background: rgba(255, 255, 255, 0.1);
-        flex-shrink: 0;
+        min-height: 280px;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+      }
+      
+      .irrigation-card::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background: linear-gradient(135deg, rgba(255, 255, 255, 0.1), rgba(255, 255, 255, 0.05));
+        border-radius: inherit;
+        z-index: -1;
+        opacity: 0;
+        transition: opacity 0.3s ease;
+      }
+      
+      .irrigation-card:hover {
+        border-color: rgba(16, 185, 129, 0.6);
+        background: rgba(16, 185, 129, 0.08);
+        transform: translateY(-6px) scale(1.02);
+        box-shadow: 0 15px 40px rgba(16, 185, 129, 0.25), 0 5px 15px rgba(0, 0, 0, 0.3);
+      }
+      
+      .irrigation-card:hover::before {
+        opacity: 1;
+      }
+      
+      .irrigation-card.selected {
+        border-color: #10b981;
+        background: linear-gradient(135deg, rgba(16, 185, 129, 0.15), rgba(16, 185, 129, 0.08));
+        box-shadow: 0 0 0 4px rgba(16, 185, 129, 0.3), 0 20px 40px rgba(16, 185, 129, 0.2);
+        transform: translateY(-3px) scale(1.01);
+      }
+      
+      .irrigation-card.selected::before {
+        opacity: 1;
+      }
+      
+      .irrigation-icon-wrapper {
+        width: 90px;
+        height: 90px;
+        margin: 0 auto 20px;
+        border-radius: 24px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2);
+        transition: all 0.3s ease;
+      }
+      
+      .irrigation-card:hover .irrigation-icon-wrapper {
+        transform: scale(1.1) rotate(3deg);
+        box-shadow: 0 12px 35px rgba(0, 0, 0, 0.3);
+      }
+      
+      .irrigation-frequency-badge {
+        background: linear-gradient(135deg, rgba(234, 179, 8, 0.25), rgba(234, 179, 8, 0.15));
+        color: #fbbf24;
+        font-size: 11px;
+        font-weight: 700;
+        padding: 8px 16px;
+        border-radius: 25px;
+        margin-bottom: 16px;
+        display: inline-block;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+        border: 1px solid rgba(234, 179, 8, 0.3);
+        backdrop-filter: blur(10px);
+      }
+      
+      .irrigation-benefit {
+        color: rgba(255, 255, 255, 0.85);
+        font-size: 14px;
+        margin: 6px 0;
+        text-align: center;
+        font-weight: 500;
       }
       
       /* Skeleton loader */
@@ -778,6 +843,101 @@
       transition-property: transform, opacity, background-color, border-color;
       transition-timing-function: ease-in-out;
     }
+    
+    /* Desktop-specific simplifications */
+    @media (min-width: 1024px) {
+      /* Simplified irrigation cards for desktop */
+      .irrigation-card {
+        background: rgba(255, 255, 255, 0.05) !important;
+        backdrop-filter: none !important;
+        border: 1px solid rgba(255, 255, 255, 0.2) !important;
+        border-radius: 12px !important;
+        padding: 20px !important;
+        min-height: 200px !important;
+        transition: border-color 0.2s ease !important;
+      }
+      
+      .irrigation-card::before {
+        display: none !important;
+      }
+      
+      .irrigation-card:hover {
+        background: rgba(255, 255, 255, 0.08) !important;
+        transform: none !important;
+        box-shadow: none !important;
+        border-color: rgba(16, 185, 129, 0.4) !important;
+      }
+      
+      .irrigation-card.selected {
+        background: rgba(16, 185, 129, 0.1) !important;
+        border-color: #10b981 !important;
+        box-shadow: none !important;
+        transform: none !important;
+      }
+      
+      .irrigation-icon-wrapper {
+        width: 60px !important;
+        height: 60px !important;
+        margin: 0 auto 16px !important;
+        border-radius: 12px !important;
+        box-shadow: none !important;
+        transition: none !important;
+      }
+      
+      .irrigation-card:hover .irrigation-icon-wrapper {
+        transform: none !important;
+        box-shadow: none !important;
+      }
+      
+      .irrigation-card h3 {
+        font-size: 18px !important;
+        font-weight: 600 !important;
+        margin-bottom: 8px !important;
+        text-shadow: none !important;
+        letter-spacing: normal !important;
+      }
+      
+      .irrigation-card p {
+        font-size: 14px !important;
+        font-weight: 400 !important;
+        margin-bottom: 12px !important;
+        opacity: 0.8 !important;
+      }
+      
+      .irrigation-frequency-badge {
+        background: rgba(255, 255, 255, 0.1) !important;
+        color: #ffffff !important;
+        font-size: 11px !important;
+        padding: 6px 12px !important;
+        margin-bottom: 12px !important;
+        border: none !important;
+        backdrop-filter: none !important;
+        text-transform: none !important;
+        letter-spacing: normal !important;
+      }
+      
+      .irrigation-benefit {
+        font-size: 13px !important;
+        margin: 4px 0 !important;
+        font-weight: 400 !important;
+      }
+      
+      .calendar-preview {
+        background: rgba(255, 255, 255, 0.05) !important;
+        backdrop-filter: none !important;
+        border: 1px solid rgba(255, 255, 255, 0.2) !important;
+        border-radius: 12px !important;
+        padding: 20px !important;
+        margin-top: 20px !important;
+      }
+      
+      .calendar-preview h3 {
+        font-size: 16px !important;
+        font-weight: 600 !important;
+        margin-bottom: 16px !important;
+        text-shadow: none !important;
+      }
+    }
   </style>
 </head>
 
@@ -790,15 +950,14 @@
     <div class="floating-element absolute bottom-32 left-1/4 w-40 h-40 bg-gradient-to-br from-green-400/20 to-emerald-500/20 rounded-full blur-xl" style="animation-delay: -4s;"></div>
   </div>
 
-  <!-- Compact Header (for page 1) / Regular Header (for pages 2-4) -->
+  <!-- Always visible header with reset button -->
   <header class="relative z-20 transition-all duration-300" 
-          :class="page === 1 ? 'fixed top-0 left-0 right-0 bg-black/20 backdrop-blur-md border-b-0' : 'bg-white/10 backdrop-filter backdrop-blur-lg border-b border-white/20'">
+          :class="page === 1 ? 'fixed top-0 left-0 right-0 bg-black/30 backdrop-blur-md border-b-0' : 'bg-white/10 backdrop-filter backdrop-blur-lg border-b border-white/20'">
     
-    <!-- Collapsible Header for Page 1 -->
+    <!-- Compact Header for Page 1 - Always visible -->
     <div x-show="page === 1" class="relative">
-      <!-- Compact Header Bar -->
-      <div class="flex justify-between items-center px-4 py-2" 
-           :class="headerExpanded ? 'bg-black/40 backdrop-blur-lg' : 'bg-black/20 backdrop-blur-md'">
+      <!-- Always visible reset button and logo -->
+      <div class="flex justify-between items-center px-4 py-3 bg-black/40 backdrop-blur-lg">
         <div class="flex items-center space-x-2">
           <div class="w-8 h-8 bg-gradient-to-br from-emerald-400 to-emerald-600 rounded-lg flex items-center justify-center">
             <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -806,56 +965,16 @@
             </svg>
           </div>
           <div>
-            <h1 class="text-lg font-bold text-white font-['Space_Grotesk'] cursor-pointer hover:text-emerald-300 transition-colors duration-300" 
-                @click="page = 1">PlotAI</h1>
-            <p class="text-xs text-emerald-300/80">Smart Water Optimization for Farming</p>
+            <h1 class="text-lg font-bold text-white font-['Space_Grotesk']">PlotAI</h1>
           </div>
         </div>
         
-        <div class="flex items-center space-x-2">
-          <button @click="headerExpanded = !headerExpanded" 
-                  class="p-2 bg-white/10 hover:bg-white/20 text-white rounded-lg transition-all duration-300 backdrop-blur-sm border border-white/20">
-            <svg class="w-4 h-4 transition-transform duration-300" :class="{'rotate-180': headerExpanded}" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
-            </svg>
-          </button>
-          <button @click="resetApp()" class="p-2 bg-white/10 hover:bg-white/20 text-white rounded-lg transition-all duration-300 backdrop-blur-sm border border-white/20">
-            <svg class="w-4 h-4 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"></path>
-            </svg>
-          </button>
-        </div>
+        <!-- Always visible reset button -->
+        <button @click="resetApp()" class="px-3 py-2 bg-white/10 hover:bg-white/20 text-white rounded-lg transition-all duration-300 backdrop-blur-sm border border-white/20 text-sm font-medium">
+          Reset
+        </button>
       </div>
       
-      <!-- Expanded Header Content -->
-      <div x-show="headerExpanded" x-transition:enter="transition ease-out duration-200" 
-           x-transition:enter-start="opacity-0 transform -translate-y-2" 
-           x-transition:enter-end="opacity-100 transform translate-y-0"
-           x-transition:leave="transition ease-in duration-150" 
-           x-transition:leave-start="opacity-100 transform translate-y-0" 
-           x-transition:leave-end="opacity-0 transform -translate-y-2"
-           class="bg-black/40 backdrop-blur-lg border-t border-white/10 px-4 py-3">
-        <div class="flex justify-center">
-          <div class="flex items-center space-x-2">
-            <div class="w-6 h-6 rounded-full flex items-center justify-center text-xs font-semibold bg-emerald-500 text-white">1</div>
-            <div class="w-8 h-1 rounded-full bg-white/20">
-              <div class="progress-bar rounded-full" :style="`width: ${page >= 2 ? '100%' : '0%'}`"></div>
-            </div>
-            <div class="w-6 h-6 rounded-full flex items-center justify-center text-xs font-semibold"
-                 :class="page >= 2 ? 'bg-emerald-500 text-white' : 'bg-white/20 text-white/60'">2</div>
-            <div class="w-8 h-1 rounded-full bg-white/20">
-              <div class="progress-bar rounded-full" :style="`width: ${page >= 3 ? '100%' : '0%'}`"></div>
-            </div>
-            <div class="w-6 h-6 rounded-full flex items-center justify-center text-xs font-semibold"
-                 :class="page >= 3 ? 'bg-emerald-500 text-white' : 'bg-white/20 text-white/60'">3</div>
-            <div class="w-8 h-1 rounded-full bg-white/20">
-              <div class="progress-bar rounded-full" :style="`width: ${page >= 4 ? '100%' : '0%'}`"></div>
-            </div>
-            <div class="w-6 h-6 rounded-full flex items-center justify-center text-xs font-semibold"
-                 :class="page >= 4 ? 'bg-emerald-500 text-white' : 'bg-white/20 text-white/60'">4</div>
-          </div>
-        </div>
-      </div>
     </div>
     
     <!-- Regular Header for Pages 2-4 -->
@@ -910,7 +1029,7 @@
           <div id="mainMap" class="w-full h-full"></div>
           
           <!-- Simple Polygon Drawing Button -->
-          <div class="fixed top-20 right-6 z-[1003] draw-button-mobile" x-show="area === 0">
+          <div class="fixed top-24 right-6 z-[1003] draw-button-mobile" x-show="area === 0">
             <button @click="startPolygonDrawing()" 
                     :class="drawingMode ? 'bg-red-500 hover:bg-red-600 border-red-400' : 'bg-emerald-500 hover:bg-emerald-600 border-emerald-400'"
                     class="w-16 h-16 text-white rounded-xl shadow-2xl hover:scale-110 transition-all duration-300 flex flex-col items-center justify-center text-xs font-semibold border-2 backdrop-blur-sm">
@@ -919,6 +1038,17 @@
                 <path stroke-linecap="round" stroke-linejoin="round" d="M9 20l-5.447-2.724A1 1 0 013 16.382V7.618a1 1 0 01.553-.894L9 4l6 3 5.447-2.724A1 1 0 0121 5.172v8.764a1 1 0 01-.553.894L15 17l-6-3z"/>
               </svg>
               <span x-text="drawingMode ? 'Stop' : 'Draw'"></span>
+            </button>
+          </div>
+          
+          <!-- Finish Drawing Button for Mobile -->
+          <div class="fixed bottom-24 left-1/2 transform -translate-x-1/2 z-[1003]" x-show="drawingMode && polygonPoints.length >= 3">
+            <button @click="finishPolygon()" 
+                    class="bg-emerald-500 hover:bg-emerald-600 text-white px-6 py-3 rounded-xl shadow-2xl hover:scale-105 transition-all duration-300 font-semibold text-sm border-2 border-emerald-400 backdrop-blur-sm flex items-center space-x-2">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/>
+              </svg>
+              <span>Finish Drawing</span>
             </button>
           </div>
           
@@ -1284,17 +1414,6 @@
                       </div>
                     </div>
                   </div>
-                  <div class="crop-preview-image flex-shrink-0">
-                    <div class="skeleton-loader" x-show="!imageLoaded" x-data="{imageLoaded: false}">
-                      <div class="skeleton-shimmer"></div>
-                    </div>
-                    <img :src="getCropImage(selectedCrop)" 
-                         :alt="selectedCrop + ' field'" 
-                         class="w-full h-full object-cover rounded-lg" 
-                         loading="lazy"
-                         @load="imageLoaded = true"
-                         @error="$event.target.style.display='none'" />
-                  </div>
                 </div>
               </div>
             </template>
@@ -1308,8 +1427,8 @@
                       class="w-full bg-white/10 backdrop-blur-xl border border-white/20 rounded-2xl px-6 py-4 flex items-center justify-between text-white hover:bg-white/20 transition-all duration-300">
                 <div class="flex items-center space-x-3">
                   <template x-if="selectedCrop && selectedCrop !== 'custom'">
-                    <div class="w-12 h-12 rounded-xl overflow-hidden">
-                      <img :src="getCropImage(selectedCrop)" :alt="selectedCrop" class="w-full h-full object-cover" />
+                    <div class="w-12 h-12 rounded-xl bg-emerald-500/20 flex items-center justify-center flex-shrink-0">
+                      <span class="text-2xl" x-text="getCropEmoji(selectedCrop)"></span>
                     </div>
                   </template>
                   <template x-if="selectedCrop === 'custom'">
@@ -1357,11 +1476,11 @@
                 <template x-for="crop in getCropList()" :key="crop">
                   <button @click="selectCrop(crop); cropDropdownOpen = false" 
                           class="w-full px-4 py-3 flex items-center space-x-3 hover:bg-white/10 transition-colors border-b border-white/10 last:border-b-0">
-                    <div class="w-12 h-12 rounded-xl overflow-hidden flex-shrink-0">
-                      <img :src="getCropImage(crop)" :alt="crop" class="w-full h-full object-cover" loading="lazy" />
+                    <div class="w-12 h-12 rounded-xl bg-emerald-500/20 flex items-center justify-center flex-shrink-0">
+                      <span class="text-2xl" x-text="getCropEmoji(crop)"></span>
                     </div>
                     <div class="flex-1 text-left">
-                      <div class="font-medium text-white" x-text="getCropEmoji(crop) + ' ' + crop"></div>
+                      <div class="font-medium text-white" x-text="crop"></div>
                       <div class="text-sm text-white/60" x-text="'Coefficient: ' + cropCoefficients[crop]"></div>
                     </div>
                     <template x-if="selectedCrop === crop">
@@ -1393,6 +1512,7 @@
               </div>
             </div>
           </div>
+          
           
           <!-- Custom Crop Input (Both Desktop and Mobile) -->
           <template x-if="selectedCrop === 'custom'">
@@ -1452,40 +1572,51 @@
               </svg>
             </div>
             <h2 class="text-3xl font-bold text-white font-['Space_Grotesk']">Irrigation Schedule</h2>
-            <p class="text-lg text-white/70">Choose your irrigation frequency with our interactive slider</p>
+            <p class="text-lg text-white/70">Select your preferred irrigation frequency from our modern options</p>
           </div>
           
-          <!-- Interactive Slider -->
-          <div class="slider-container" data-aos="zoom-in">
-            <div class="slider-track">
-              <div class="slider-fill" :style="`width: ${getSliderFillWidth()}%`"></div>
-            </div>
-            
-            <!-- Daily -->
-            <div class="slider-point" 
-                 style="left: 16.67%" 
-                 :class="{'active': irrigationFreq === 'Daily'}"
+          <!-- Modern Card-Based Selection -->
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-4" data-aos="zoom-in">
+            <!-- Daily Option -->
+            <div class="irrigation-card" 
+                 :class="{'selected': irrigationFreq === 'Daily'}"
                  @click="setIrrigationFreq('Daily')">
-              <div class="slider-icon">☀️</div>
-              <div class="slider-label">DAILY</div>
+              <div class="irrigation-icon-wrapper bg-gradient-to-br from-yellow-400 to-orange-500">
+                <div class="text-3xl">☀️</div>
+              </div>
+              <h3 class="text-xl font-bold text-white mb-2">Daily</h3>
+              <p class="text-white/70 text-sm mb-3">Every day watering</p>
+              <div class="irrigation-frequency-badge">High Intensity</div>
+              <div class="irrigation-benefit">• Maximum growth</div>
+              <div class="irrigation-benefit">• Optimal yield</div>
             </div>
             
-            <!-- Every 2 Days -->
-            <div class="slider-point" 
-                 style="left: 50%" 
-                 :class="{'active': irrigationFreq === 'Every 2 Days'}"
+            <!-- Every 2 Days Option -->
+            <div class="irrigation-card" 
+                 :class="{'selected': irrigationFreq === 'Every 2 Days'}"
                  @click="setIrrigationFreq('Every 2 Days')">
-              <div class="slider-icon">🌤️</div>
-              <div class="slider-label">2 DAYS</div>
+              <div class="irrigation-icon-wrapper bg-gradient-to-br from-blue-400 to-cyan-500">
+                <div class="text-3xl">🌤️</div>
+              </div>
+              <h3 class="text-xl font-bold text-white mb-2">Every 2 Days</h3>
+              <p class="text-white/70 text-sm mb-3">Balanced approach</p>
+              <div class="irrigation-frequency-badge bg-blue-500/20 text-blue-300">Medium Intensity</div>
+              <div class="irrigation-benefit">• Soil can breathe</div>
+              <div class="irrigation-benefit">• Most versatile</div>
             </div>
             
-            <!-- Weekly -->
-            <div class="slider-point" 
-                 style="left: 83.33%" 
-                 :class="{'active': irrigationFreq === 'Weekly'}"
+            <!-- Weekly Option -->
+            <div class="irrigation-card" 
+                 :class="{'selected': irrigationFreq === 'Weekly'}"
                  @click="setIrrigationFreq('Weekly')">
-              <div class="slider-icon">🌧️</div>
-              <div class="slider-label">WEEKLY</div>
+              <div class="irrigation-icon-wrapper bg-gradient-to-br from-green-400 to-emerald-500">
+                <div class="text-3xl">🌧️</div>
+              </div>
+              <h3 class="text-xl font-bold text-white mb-2">Weekly</h3>
+              <p class="text-white/70 text-sm mb-3">Deep watering</p>
+              <div class="irrigation-frequency-badge bg-green-500/20 text-green-300">Low Intensity</div>
+              <div class="irrigation-benefit">• Water efficient</div>
+              <div class="irrigation-benefit">• Deep root growth</div>
             </div>
           </div>
           
@@ -1645,66 +1776,27 @@
             </div>
           </div>
 
-          <!-- Notes Section -->
-          <div class="bg-white/5 rounded-xl p-6 border border-white/10" data-aos="fade-up">
-            <div class="flex items-center justify-between mb-4">
-              <h3 class="text-lg font-semibold text-white">Notes & Recommendations</h3>
-              <button
-                @click="addNote = !addNote"
-                class="px-4 py-2 bg-emerald-500/20 hover:bg-emerald-500/30 text-emerald-400 rounded-lg transition-all duration-300 text-sm font-medium"
-              >
-                Add Note
-              </button>
-            </div>
-            
-            <div x-show="addNote" x-transition class="mb-4">
-              <textarea
-                x-model="noteText"
-                placeholder="Add your irrigation notes or observations..."
-                class="w-full input-field rounded-lg px-4 py-3 text-white placeholder-white/50 focus:outline-none resize-none"
-                rows="3"
-              ></textarea>
-              <div class="flex gap-2 mt-2">
-                <button
-                  @click="saveNote()"
-                  class="px-4 py-2 btn-primary text-white rounded-lg text-sm font-medium"
-                >
-                  Save Note
-                </button>
-                <button
-                  @click="addNote = false; noteText = ''"
-                  class="px-4 py-2 bg-white/10 hover:bg-white/20 text-white rounded-lg text-sm font-medium transition-all duration-300"
-                >
-                  Cancel
-                </button>
-              </div>
-            </div>
-            
-            <div class="space-y-3">
-              <template x-for="(note, index) in notes" :key="index">
-                <div class="bg-white/5 rounded-lg p-4 border border-white/10">
-                  <div class="flex justify-between items-start">
-                    <p class="text-white/80 flex-1" x-text="note.text"></p>
-                    <button
-                      @click="deleteNote(index)"
-                      class="ml-3 text-red-400 hover:text-red-300 transition-colors"
-                    >
-                      <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"></path>
-                      </svg>
-                    </button>
-                  </div>
-                  <div class="text-xs text-white/50 mt-2" x-text="new Date(note.timestamp).toLocaleString()"></div>
-                </div>
-              </template>
-              
-              <div x-show="notes.length === 0" class="text-center py-8 text-white/50">
-                <svg class="w-12 h-12 mx-auto mb-3 opacity-50" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path>
+          <!-- Download Results Section -->
+          <div class="bg-gradient-to-br from-emerald-500/10 to-blue-500/10 rounded-xl p-6 border border-emerald-500/20 text-center" data-aos="fade-up">
+            <div class="mb-4">
+              <div class="w-16 h-16 mx-auto bg-gradient-to-br from-emerald-400 to-blue-500 rounded-full flex items-center justify-center mb-4">
+                <svg class="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path>
                 </svg>
-                <p>No notes yet. Add your first irrigation note above.</p>
               </div>
+              <h3 class="text-xl font-semibold text-white mb-2">Save Your Results</h3>
+              <p class="text-white/70 text-sm">Download a summary of your water optimization results for future reference</p>
             </div>
+            
+            <button
+              @click="downloadResults()"
+              class="inline-flex items-center space-x-3 bg-gradient-to-r from-emerald-500 to-blue-500 hover:from-emerald-600 hover:to-blue-600 text-white font-semibold py-3 px-8 rounded-xl transition-all duration-300 transform hover:scale-105 shadow-lg hover:shadow-xl"
+            >
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"></path>
+              </svg>
+              <span>Download Results</span>
+            </button>
           </div>
           </div>
           
@@ -1816,9 +1908,6 @@
         // Helper methods
         getCropList() {
           return Object.keys(this.cropCoefficients);
-        },
-        getCropImage(crop) {
-          return this.cropImages[crop] || '';
         },
         getCropEmoji(crop) {
           return this.cropEmojis[crop] || '🌿';
@@ -2099,15 +2188,38 @@
         handleMapClick(e) {
           if (!this.drawingMode) return;
           
+          // Check if we should auto-close the polygon (mobile-friendly)
+          if (this.polygonPoints.length >= 3) {
+            const firstPoint = this.polygonPoints[0];
+            const clickedPoint = [e.latlng.lat, e.latlng.lng];
+            
+            // Calculate distance to first point (approximate)
+            const latDiff = Math.abs(firstPoint[0] - clickedPoint[0]);
+            const lngDiff = Math.abs(firstPoint[1] - clickedPoint[1]);
+            const distance = Math.sqrt(latDiff * latDiff + lngDiff * lngDiff);
+            
+            // If clicked near starting point, auto-close
+            if (distance < 0.01) { // Adjust threshold as needed
+              this.finishPolygon();
+              return;
+            }
+          }
+          
           this.polygonPoints.push([e.latlng.lat, e.latlng.lng]);
           
-          // Add a marker for each point
+          // Add a marker for each point, make first point more visible
+          const isFirstPoint = this.polygonPoints.length === 1;
           const marker = L.circleMarker([e.latlng.lat, e.latlng.lng], {
-            color: '#10b981',
-            radius: 5,
+            color: isFirstPoint ? '#f59e0b' : '#10b981',
+            radius: isFirstPoint ? 8 : 5,
             fillOpacity: 1,
-            weight: 2
+            weight: isFirstPoint ? 3 : 2
           }).addTo(this.drawnItems);
+          
+          // Add pulsing effect to first point for mobile users
+          if (isFirstPoint) {
+            marker.getElement()?.classList.add('animate-pulse');
+          }
           
           // Draw lines between points
           if (this.polygonPoints.length > 1) {
@@ -2245,6 +2357,115 @@
         },
         deleteNote(index) {
           this.notes.splice(index, 1);
+        },
+        
+        // Download Results Function
+        async downloadResults() {
+          try {
+            // Import html2canvas dynamically
+            const html2canvas = await import('https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/+esm');
+            
+            // Create a temporary container with the results data
+            const resultsContainer = document.createElement('div');
+            resultsContainer.style.cssText = `
+              position: fixed;
+              top: -9999px;
+              left: -9999px;
+              width: 900px;
+              padding: 50px;
+              background: linear-gradient(135deg, #0f172a 0%, #1e293b 50%, #334155 100%);
+              color: white;
+              font-family: 'Inter', 'Segoe UI', sans-serif;
+              border-radius: 24px;
+              box-shadow: 0 25px 50px rgba(0, 0, 0, 0.4);
+              border: 1px solid rgba(255, 255, 255, 0.1);
+            `;
+            
+            resultsContainer.innerHTML = `
+              <div style="text-align: center; margin-bottom: 40px; padding: 30px; background: rgba(255, 255, 255, 0.03); border-radius: 20px; border: 1px solid rgba(255, 255, 255, 0.08);">
+                <h1 style="font-size: 36px; font-weight: 800; margin: 0 0 15px 0; color: white; text-shadow: none; line-height: 1.2;">PlotAI Water Optimization Results</h1>
+                <p style="color: rgba(255, 255, 255, 0.7); font-size: 18px; margin: 0; font-weight: 500;">Generated on ${new Date().toLocaleDateString()}</p>
+              </div>
+              
+              <div style="background: linear-gradient(135deg, rgba(16, 185, 129, 0.08), rgba(16, 185, 129, 0.03)); border-radius: 20px; padding: 40px; margin-bottom: 30px; border: 1px solid rgba(16, 185, 129, 0.2); text-align: center;">
+                <div style="font-size: 56px; font-weight: 900; color: #10b981; margin-bottom: 12px; text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);">${Math.round(this.waterLiters).toLocaleString()}</div>
+                <div style="font-size: 22px; color: white; font-weight: 700; margin-bottom: 8px;">Liters per irrigation</div>
+                <div style="color: rgba(255, 255, 255, 0.7); font-size: 16px; font-weight: 500;">Based on your field size and crop requirements</div>
+              </div>
+              
+              <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 25px; margin-bottom: 25px;">
+                <div style="background: linear-gradient(135deg, rgba(96, 165, 250, 0.08), rgba(96, 165, 250, 0.03)); border-radius: 16px; padding: 25px; border: 1px solid rgba(96, 165, 250, 0.2); text-align: center;">
+                  <div style="color: #60a5fa; font-weight: 700; margin-bottom: 12px; font-size: 14px; text-transform: uppercase; letter-spacing: 1px;">Field Area</div>
+                  <div style="font-size: 28px; font-weight: 800; color: #60a5fa; margin-bottom: 6px; text-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);">${this.area.toLocaleString()} m²</div>
+                  <div style="color: rgba(255, 255, 255, 0.7); font-size: 14px; font-weight: 500;">${(this.area / 10000).toFixed(2)} hectares</div>
+                </div>
+                
+                <div style="background: linear-gradient(135deg, rgba(251, 191, 36, 0.08), rgba(251, 191, 36, 0.03)); border-radius: 16px; padding: 25px; border: 1px solid rgba(251, 191, 36, 0.2); text-align: center;">
+                  <div style="color: #fbbf24; font-weight: 700; margin-bottom: 12px; font-size: 14px; text-transform: uppercase; letter-spacing: 1px;">Evapotranspiration</div>
+                  <div style="font-size: 28px; font-weight: 800; color: #fbbf24; margin-bottom: 6px; text-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);">${this.et.toFixed(1)} mm/day</div>
+                  <div style="color: rgba(255, 255, 255, 0.7); font-size: 14px; font-weight: 500;">Current weather conditions</div>
+                </div>
+              </div>
+              
+              <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 25px;">
+                <div style="background: linear-gradient(135deg, rgba(16, 185, 129, 0.08), rgba(16, 185, 129, 0.03)); border-radius: 16px; padding: 25px; border: 1px solid rgba(16, 185, 129, 0.2); text-align: center;">
+                  <div style="color: #10b981; font-weight: 700; margin-bottom: 12px; font-size: 14px; text-transform: uppercase; letter-spacing: 1px;">Crop Type</div>
+                  <div style="font-size: 28px; font-weight: 800; color: #10b981; margin-bottom: 6px; text-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);">${this.selectedCrop === 'custom' ? 'Custom' : this.selectedCrop}</div>
+                  <div style="color: rgba(255, 255, 255, 0.7); font-size: 14px; font-weight: 500;">Coefficient: ${this.selectedCrop === 'custom' ? this.customCoefficient : (this.cropCoefficients[this.selectedCrop] || 1)}</div>
+                </div>
+                
+                <div style="background: linear-gradient(135deg, rgba(168, 85, 247, 0.08), rgba(168, 85, 247, 0.03)); border-radius: 16px; padding: 25px; border: 1px solid rgba(168, 85, 247, 0.2); text-align: center;">
+                  <div style="color: #a855f7; font-weight: 700; margin-bottom: 12px; font-size: 14px; text-transform: uppercase; letter-spacing: 1px;">Schedule</div>
+                  <div style="font-size: 28px; font-weight: 800; color: #a855f7; margin-bottom: 6px; text-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);">${this.irrigationFreq}</div>
+                  <div style="color: rgba(255, 255, 255, 0.7); font-size: 14px; font-weight: 500;">Irrigation frequency</div>
+                </div>
+              </div>
+              
+              <div style="text-align: center; margin-top: 40px; padding: 20px; background: rgba(255, 255, 255, 0.02); border-radius: 12px; border-top: 2px solid rgba(16, 185, 129, 0.3);">
+                <div style="color: rgba(255, 255, 255, 0.6); font-size: 14px; font-weight: 500;">Generated by PlotAI Water Optimization Tool</div>
+              </div>
+            `;
+            
+            document.body.appendChild(resultsContainer);
+            
+            // Capture the results container
+            const canvas = await html2canvas.default(resultsContainer, {
+              backgroundColor: null,
+              scale: 2,
+              logging: false,
+              useCORS: true
+            });
+            
+            // Remove the temporary container
+            document.body.removeChild(resultsContainer);
+            
+            // Download the image
+            const link = document.createElement('a');
+            link.download = `PlotAI-Water-Results-${new Date().toISOString().split('T')[0]}.png`;
+            link.href = canvas.toDataURL();
+            link.click();
+            
+          } catch (error) {
+            console.error('Error generating download:', error);
+            // Fallback: create a text summary
+            const summary = `PlotAI Water Optimization Results
+Generated: ${new Date().toLocaleString()}
+
+Water Requirement: ${Math.round(this.waterLiters).toLocaleString()} liters per irrigation
+Field Area: ${this.area.toLocaleString()} m² (${(this.area / 10000).toFixed(2)} hectares)
+Crop Type: ${this.selectedCrop === 'custom' ? 'Custom' : this.selectedCrop}
+Crop Coefficient: ${this.selectedCrop === 'custom' ? this.customCoefficient : (this.cropCoefficients[this.selectedCrop] || 1)}
+Irrigation Frequency: ${this.irrigationFreq}
+Evapotranspiration: ${this.et.toFixed(1)} mm/day`;
+            
+            const blob = new Blob([summary], { type: 'text/plain' });
+            const url = URL.createObjectURL(blob);
+            const link = document.createElement('a');
+            link.download = `PlotAI-Water-Results-${new Date().toISOString().split('T')[0]}.txt`;
+            link.href = url;
+            link.click();
+            URL.revokeObjectURL(url);
+          }
         },
         
         // Page-specific initialization
