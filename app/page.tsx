@@ -17,7 +17,7 @@ export default function HomePage() {
           <div className="flex justify-between items-center h-16">
             <div className="flex items-center space-x-2">
               <div className="w-8 h-8 bg-gradient-to-br from-green-600 to-blue-600 rounded-lg flex items-center justify-center">
-                <Leaf className="w-5 h-5 text-white" />
+                <BarChart3 className="w-5 h-5 text-white" />
               </div>
               <span className="text-xl font-bold bg-gradient-to-r from-green-600 to-blue-600 bg-clip-text text-transparent">
                 PlotAI
@@ -105,6 +105,67 @@ export default function HomePage() {
           </div>
         )}
       </nav>
+
+      {/* Congressional App Challenge Winner Announcement Banner */}
+      <div className="bg-gradient-to-r from-amber-50 via-yellow-50 to-amber-50 border-b border-amber-200 shadow-sm">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
+          {/* Desktop and tablet layout */}
+          <div className="hidden sm:flex items-center justify-center">
+            <div className="flex items-center space-x-3 text-sm lg:text-base">
+              <span className="text-2xl animate-bounce">🏆</span>
+              <span className="font-semibold text-gray-900">
+                Winner of the Congressional App Challenge — endorsed by Congressman Rich McCormick for 96 district farms
+              </span>
+              <span className="text-gray-600">→</span>
+              <a 
+                href="https://www.instagram.com/p/DIUZjdAR3cQ/?utm_source=ig_web_copy_link"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="group inline-flex items-center bg-amber-100 hover:bg-amber-200 text-amber-800 font-medium px-3 py-1.5 rounded-full transition-all duration-200 hover:shadow-md"
+              >
+                <span>Learn more</span>
+                <svg 
+                  className="w-4 h-4 ml-1.5 transition-transform group-hover:translate-x-0.5" 
+                  fill="none" 
+                  stroke="currentColor" 
+                  viewBox="0 0 24 24"
+                >
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
+                </svg>
+              </a>
+            </div>
+          </div>
+          
+          {/* Mobile layout */}
+          <div className="sm:hidden text-center">
+            <div className="flex items-center justify-center space-x-2 mb-2">
+              <span className="text-xl animate-bounce">🏆</span>
+              <span className="font-semibold text-gray-900 text-sm leading-tight">
+                Congressional App Challenge Winner
+              </span>
+            </div>
+            <div className="text-xs text-gray-700 mb-3 leading-relaxed">
+              Endorsed by Congressman Rich McCormick for 96 district farms
+            </div>
+            <a 
+              href="https://www.instagram.com/p/DIUZjdAR3cQ/?utm_source=ig_web_copy_link"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center bg-amber-100 hover:bg-amber-200 text-amber-800 font-medium px-4 py-2 rounded-full transition-all duration-200 text-sm hover:shadow-md"
+            >
+              <span>Learn more</span>
+              <svg 
+                className="w-4 h-4 ml-1.5" 
+                fill="none" 
+                stroke="currentColor" 
+                viewBox="0 0 24 24"
+              >
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
+              </svg>
+            </a>
+          </div>
+        </div>
+      </div>
 
       {/* Hero Section */}
       <section className="relative py-20 lg:py-32">
@@ -433,7 +494,7 @@ export default function HomePage() {
             <div className="col-span-1 md:col-span-2">
               <div className="flex items-center space-x-2 mb-4">
                 <div className="w-8 h-8 bg-gradient-to-br from-green-600 to-blue-600 rounded-lg flex items-center justify-center">
-                  <Leaf className="w-5 h-5 text-white" />
+                  <BarChart3 className="w-5 h-5 text-white" />
                 </div>
                 <span className="text-xl font-bold">PlotAI</span>
               </div>

@@ -179,3 +179,21 @@ html {
 .animate-scroll:hover {
   animation-play-state: paused;
 }
+
+/* Mobile announcement banner scroll animation */
+@keyframes scroll-mobile {
+  0% {
+    transform: translateX(100%);
+  }
+  100% {
+    transform: translateX(-100%);
+  }
+}
+
+.animate-scroll-mobile {
+  animation: scroll-mobile 15s linear infinite;
+}
+
+.animate-scroll-mobile:hover {
+  animation-play-state: paused;
+}

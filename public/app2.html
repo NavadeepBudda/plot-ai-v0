@@ -46,6 +46,69 @@
   </style>
 </head>
 <body class="bg-black relative min-h-screen">
+  <!-- Beta Notice Modal -->
+  <div id="beta-modal" class="fixed inset-0 bg-black bg-opacity-75 flex items-center justify-center z-50 backdrop-blur-sm">
+    <div class="bg-gradient-to-br from-gray-900 to-gray-800 rounded-2xl p-8 max-w-md mx-4 shadow-2xl border border-gray-700">
+      <div class="text-center">
+        <!-- Beta Badge -->
+        <div class="inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold bg-gradient-to-r from-orange-500 to-red-500 text-white mb-4">
+          <span class="w-2 h-2 bg-white rounded-full mr-2"></span>
+          BETA VERSION
+        </div>
+        
+        <!-- Icon -->
+        <div class="w-16 h-16 bg-gradient-to-br from-green-500 to-blue-500 rounded-xl flex items-center justify-center mx-auto mb-4">
+          <svg class="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"></path>
+          </svg>
+        </div>
+        
+        <!-- Title -->
+        <h2 class="text-2xl font-bold text-white mb-4">Disease Detection (Beta)</h2>
+        
+        <!-- Description -->
+        <div class="text-gray-300 text-sm space-y-3 mb-6 text-left">
+          <p class="font-semibold text-white">What to expect:</p>
+          <ul class="space-y-2 pl-4">
+            <li class="flex items-start">
+              <span class="text-green-400 mr-2">•</span>
+              <span>AI-powered plant disease detection using your camera</span>
+            </li>
+            <li class="flex items-start">
+              <span class="text-yellow-400 mr-2">•</span>
+              <span>Beta accuracy - results may vary and should be verified</span>
+            </li>
+            <li class="flex items-start">
+              <span class="text-blue-400 mr-2">•</span>
+              <span>Best results with clear, well-lit plant images</span>
+            </li>
+            <li class="flex items-start">
+              <span class="text-purple-400 mr-2">•</span>
+              <span>Feature is being actively improved based on user feedback</span>
+            </li>
+          </ul>
+        </div>
+        
+        <!-- Disclaimer -->
+        <div class="bg-yellow-900/30 border border-yellow-700/50 rounded-lg p-3 mb-6">
+          <p class="text-yellow-200 text-xs">
+            <span class="font-semibold">Disclaimer:</span> This is experimental technology. Always consult agricultural experts for important decisions.
+          </p>
+        </div>
+        
+        <!-- Action Buttons -->
+        <div class="flex flex-col sm:flex-row gap-3">
+          <button onclick="closeBetaModal()" class="flex-1 bg-gradient-to-r from-green-500 to-blue-500 hover:from-green-600 hover:to-blue-600 text-white font-semibold py-3 px-6 rounded-lg transition-all duration-200 transform hover:scale-105">
+            I Understand, Continue
+          </button>
+          <button onclick="goBack()" class="flex-1 bg-gray-700 hover:bg-gray-600 text-gray-300 font-medium py-3 px-6 rounded-lg transition-colors duration-200">
+            Go Back
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <!-- Video element for live camera feed -->
   <video id="video" class="absolute inset-0 w-full h-full" autoplay playsinline></video>
 
@@ -481,6 +544,28 @@
       document.getElementById('modal').classList.add("hidden");
       document.getElementById('uploaded-image').style.display = "none";
       video.play();
+    });
+
+    // Beta Modal Functions
+    function closeBetaModal() {
+      document.getElementById('beta-modal').style.display = 'none';
+      // Store that user has seen the beta notice for this session
+      sessionStorage.setItem('betaNoticeShown', 'true');
+    }
+
+    function goBack() {
+      // Navigate back to the main page
+      window.location.href = '/';
+    }
+
+    // Show beta modal on page load (unless already shown this session)
+    document.addEventListener('DOMContentLoaded', function() {
+      const betaNoticeShown = sessionStorage.getItem('betaNoticeShown');
+      if (!betaNoticeShown) {
+        document.getElementById('beta-modal').style.display = 'flex';
+      } else {
+        document.getElementById('beta-modal').style.display = 'none';
+      }
     });
   </script>
 </body>
