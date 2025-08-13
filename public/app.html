@@ -412,7 +412,7 @@
         z-index: 1003 !important;
       }
       
-      /* Drawing button mobile adjustments - Top right corner with space */
+      /* Drawing button mobile adjustments - Top right for desktop, center for mobile */
       .draw-button-mobile {
         top: 70px !important;
         right: 10px !important;
@@ -425,8 +425,10 @@
       /* Ensure polygon button is properly sized and visible on small screens */
       @media (max-width: 640px) {
         .draw-button-mobile {
-          right: 8px !important;
           top: 70px !important;
+          left: 50% !important;
+          right: auto !important;
+          transform: translateX(-50%) !important;
           display: block !important;
           width: 56px !important;
           height: 56px !important;
@@ -467,8 +469,10 @@
       /* Additional mobile fixes */
       @media (max-width: 480px) {
         .draw-button-mobile {
-          right: 5px !important;
           top: 65px !important;
+          left: 50% !important;
+          right: auto !important;
+          transform: translateX(-50%) !important;
           width: 50px !important;
           height: 50px !important;
         }
@@ -621,7 +625,7 @@
         border-radius: 24px;
         padding: 28px 20px;
         text-align: center;
-        transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
         cursor: pointer;
         position: relative;
         overflow: hidden;
@@ -679,6 +683,13 @@
         transition: all 0.3s ease;
       }
       
+      .irrigation-icon-wrapper div {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        line-height: 1;
+      }
+      
       .irrigation-card:hover .irrigation-icon-wrapper {
         transform: scale(1.1) rotate(3deg);
         box-shadow: 0 12px 35px rgba(0, 0, 0, 0.3);
@@ -700,9 +711,10 @@
       }
       
       .irrigation-benefit {
-        color: rgba(255, 255, 255, 0.85);
+        color: rgba(255, 255, 255, 0.95);
         font-size: 14px;
         margin: 6px 0;
+        font-weight: 500;
         text-align: center;
         font-weight: 500;
       }
@@ -741,8 +753,10 @@
     /* Ultra-small devices - Additional safety for very tight spaces */
     @media (max-width: 360px) {
       .draw-button-mobile {
-        right: 3px !important;
         top: 60px !important;
+        left: 50% !important;
+        right: auto !important;
+        transform: translateX(-50%) !important;
         width: 48px !important;
         height: 48px !important;
       }
@@ -876,12 +890,7 @@
       }
       
       .irrigation-icon-wrapper {
-        width: 60px !important;
-        height: 60px !important;
-        margin: 0 auto 16px !important;
-        border-radius: 12px !important;
-        box-shadow: none !important;
-        transition: none !important;
+        display: none !important;
       }
       
       .irrigation-card:hover .irrigation-icon-wrapper {
@@ -965,7 +974,8 @@
             </svg>
           </div>
           <div>
-            <h1 class="text-lg font-bold text-white font-['Space_Grotesk']">PlotAI</h1>
+            <h1 class="text-lg font-bold text-white font-['Space_Grotesk'] cursor-pointer hover:text-emerald-300 transition-colors duration-300" 
+                onclick="window.location.href='/'">PlotAI</h1>
           </div>
         </div>
         
@@ -988,7 +998,7 @@
           </div>
           <div>
             <h1 class="text-2xl font-bold text-white font-['Space_Grotesk'] cursor-pointer hover:text-emerald-300 transition-colors duration-300" 
-                @click="page = 1">PlotAI</h1>
+                onclick="window.location.href='/'">PlotAI</h1>
             <p class="text-sm text-emerald-300">Smart Water Optimization for Farming</p>
           </div>
         </div>
@@ -1053,7 +1063,7 @@
           </div>
           
           <!-- Desktop Instructions Panel - Only show on desktop -->
-          <div x-show="area === 0 && !drawingMode" class="fixed top-20 left-1/2 transform -translate-x-1/2 z-[1003] max-w-lg mx-4 hidden md:block">
+          <div x-show="area === 0 && !drawingMode" class="fixed top-20 left-6 z-[1003] max-w-lg hidden md:block">
             <!-- Collapsed state (small button) -->
             <div x-show="!drawInstructionsVisible" 
                  x-transition:enter="transition ease-out duration-200"
@@ -1137,7 +1147,7 @@
           </div>
           
           <!-- Desktop Drawing Instructions (when active) - Collapsible -->
-          <div x-show="drawingMode" class="fixed top-20 left-1/2 transform -translate-x-1/2 z-[1003] max-w-lg mx-4 hidden md:block">
+          <div x-show="drawingMode" class="fixed top-20 left-6 z-[1003] max-w-lg hidden md:block">
             <!-- Collapsed state (small button) -->
             <div x-show="!activeDrawInstructionsVisible" 
                  x-transition:enter="transition ease-out duration-200"
@@ -1400,18 +1410,16 @@
             <!-- Preview Panel -->
             <template x-if="selectedCrop && selectedCrop !== 'custom'">
               <div class="crop-preview-panel" x-transition>
-                <div class="flex flex-col md:flex-row md:items-start space-y-4 md:space-y-0 md:space-x-6">
-                  <div class="flex-1 min-w-0">
-                    <h3 class="text-xl font-bold text-white mb-4" x-text="getCropEmoji(selectedCrop) + ' ' + selectedCrop"></h3>
-                    <div class="space-y-3">
-                      <div class="flex flex-col space-y-1">
-                        <span class="text-white/60 text-sm">Water Coefficient:</span>
-                        <span class="text-emerald-400 font-semibold text-lg" x-text="cropCoefficients[selectedCrop]"></span>
-                      </div>
-                      <div class="flex flex-col space-y-1">
-                        <span class="text-white/60 text-sm">Water Need:</span>
-                        <span class="text-white text-lg" x-text="cropCoefficients[selectedCrop] > 1.0 ? 'High' : cropCoefficients[selectedCrop] > 0.8 ? 'Medium' : 'Low'"></span>
-                      </div>
+                <div class="text-center">
+                  <h3 class="text-xl font-bold text-white mb-4" x-text="getCropEmoji(selectedCrop) + ' ' + selectedCrop"></h3>
+                  <div class="grid grid-cols-2 gap-4 max-w-md mx-auto">
+                    <div class="flex flex-col space-y-1">
+                      <span class="text-white/60 text-sm">Water Coefficient:</span>
+                      <span class="text-emerald-400 font-semibold text-lg" x-text="cropCoefficients[selectedCrop]"></span>
+                    </div>
+                    <div class="flex flex-col space-y-1">
+                      <span class="text-white/60 text-sm">Water Need:</span>
+                      <span class="text-white text-lg" x-text="cropCoefficients[selectedCrop] > 1.0 ? 'High' : cropCoefficients[selectedCrop] > 0.8 ? 'Medium' : 'Low'"></span>
                     </div>
                   </div>
                 </div>
@@ -1585,7 +1593,7 @@
                 <div class="text-3xl">☀️</div>
               </div>
               <h3 class="text-xl font-bold text-white mb-2">Daily</h3>
-              <p class="text-white/70 text-sm mb-3">Every day watering</p>
+              <p class="text-white/85 text-sm mb-3 font-medium">Every day watering</p>
               <div class="irrigation-frequency-badge">High Intensity</div>
               <div class="irrigation-benefit">• Maximum growth</div>
               <div class="irrigation-benefit">• Optimal yield</div>
@@ -1599,7 +1607,7 @@
                 <div class="text-3xl">🌤️</div>
               </div>
               <h3 class="text-xl font-bold text-white mb-2">Every 2 Days</h3>
-              <p class="text-white/70 text-sm mb-3">Balanced approach</p>
+              <p class="text-white/85 text-sm mb-3 font-medium">Balanced approach</p>
               <div class="irrigation-frequency-badge bg-blue-500/20 text-blue-300">Medium Intensity</div>
               <div class="irrigation-benefit">• Soil can breathe</div>
               <div class="irrigation-benefit">• Most versatile</div>
@@ -1613,7 +1621,7 @@
                 <div class="text-3xl">🌧️</div>
               </div>
               <h3 class="text-xl font-bold text-white mb-2">Weekly</h3>
-              <p class="text-white/70 text-sm mb-3">Deep watering</p>
+              <p class="text-white/85 text-sm mb-3 font-medium">Deep watering</p>
               <div class="irrigation-frequency-badge bg-green-500/20 text-green-300">Low Intensity</div>
               <div class="irrigation-benefit">• Water efficient</div>
               <div class="irrigation-benefit">• Deep root growth</div>
@@ -1650,7 +1658,7 @@
           
           <!-- Calendar Preview -->
           <template x-if="irrigationFreq">
-            <div class="calendar-preview" x-transition data-aos="fade-up" data-aos-delay="200">
+            <div class="calendar-preview" x-transition data-aos="fade-up" data-aos-delay="50">
               <h3 class="text-lg font-semibold text-white mb-3 text-center">Weekly Schedule Preview</h3>
               <div class="calendar-grid">
                 <template x-for="(day, index) in ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun']" :key="index">
@@ -1784,19 +1792,31 @@
                   <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path>
                 </svg>
               </div>
-              <h3 class="text-xl font-semibold text-white mb-2">Save Your Results</h3>
-              <p class="text-white/70 text-sm">Download a summary of your water optimization results for future reference</p>
+              <h3 class="text-xl font-semibold text-white mb-2">Save & Share Your Results</h3>
+              <p class="text-white/70 text-sm">Download or share your water optimization results for future reference</p>
             </div>
             
-            <button
-              @click="downloadResults()"
-              class="inline-flex items-center space-x-3 bg-gradient-to-r from-emerald-500 to-blue-500 hover:from-emerald-600 hover:to-blue-600 text-white font-semibold py-3 px-8 rounded-xl transition-all duration-300 transform hover:scale-105 shadow-lg hover:shadow-xl"
-            >
-              <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"></path>
-              </svg>
-              <span>Download Results</span>
-            </button>
+            <div class="flex flex-col sm:flex-row gap-3 justify-center">
+              <button
+                @click="downloadResults()"
+                class="inline-flex items-center space-x-3 bg-gradient-to-r from-emerald-500 to-blue-500 hover:from-emerald-600 hover:to-blue-600 text-white font-semibold py-3 px-6 rounded-xl transition-all duration-300 transform hover:scale-105 shadow-lg hover:shadow-xl"
+              >
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"></path>
+                </svg>
+                <span>Download</span>
+              </button>
+              
+              <button
+                @click="shareResults()"
+                class="inline-flex items-center space-x-3 bg-gradient-to-r from-purple-500 to-pink-500 hover:from-purple-600 hover:to-pink-600 text-white font-semibold py-3 px-6 rounded-xl transition-all duration-300 transform hover:scale-105 shadow-lg hover:shadow-xl"
+              >
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8.684 13.342C8.886 12.938 9 12.482 9 12c0-.482-.114-.938-.316-1.342m0 2.684a3 3 0 110-2.684m0 2.684l6.632 3.316m-6.632-6l6.632-3.316m0 0a3 3 0 105.367-2.684 3 3 0 00-5.367 2.684zm0 9.316a3 3 0 105.367 2.684 3 3 0 00-5.367-2.684z"></path>
+                </svg>
+                <span>Share</span>
+              </button>
+            </div>
           </div>
           </div>
           
@@ -1976,6 +1996,7 @@
           this.drawInstructionsVisible = true;
           this.activeDrawInstructionsVisible = true;
           this.drawingMode = false;
+          this.polygonPoints = [];
           this.area = 0;
           this.waterLiters = 0;
           this.et = 5;
@@ -2465,6 +2486,49 @@ Evapotranspiration: ${this.et.toFixed(1)} mm/day`;
             link.href = url;
             link.click();
             URL.revokeObjectURL(url);
+          }
+        },
+        
+        // Share Results Function
+        async shareResults() {
+          try {
+            const summary = `🌱 PlotAI Water Optimization Results
+💧 Water Requirement: ${Math.round(this.waterLiters).toLocaleString()} liters per irrigation
+📏 Field Area: ${this.area.toLocaleString()} m² (${(this.area / 10000).toFixed(2)} hectares)
+🌾 Crop Type: ${this.selectedCrop === 'custom' ? 'Custom' : this.selectedCrop}
+📊 Crop Coefficient: ${this.selectedCrop === 'custom' ? this.customCoefficient : (this.cropCoefficients[this.selectedCrop] || 1)}
+⏰ Irrigation Frequency: ${this.irrigationFreq}
+🌡️ Evapotranspiration: ${this.et.toFixed(1)} mm/day
+
+Generated by PlotAI Water Optimization Tool`;
+
+            // Check if Web Share API is supported
+            if (navigator.share) {
+              await navigator.share({
+                title: 'PlotAI Water Optimization Results',
+                text: summary,
+                url: window.location.href
+              });
+            } else {
+              // Fallback: Copy to clipboard
+              await navigator.clipboard.writeText(summary);
+              alert('Results copied to clipboard! You can now paste and share them.');
+            }
+          } catch (error) {
+            console.error('Error sharing results:', error);
+            // Final fallback: Copy to clipboard
+            try {
+              const summary = `PlotAI Water Optimization Results
+Water Requirement: ${Math.round(this.waterLiters).toLocaleString()} liters per irrigation
+Field Area: ${this.area.toLocaleString()} m² (${(this.area / 10000).toFixed(2)} hectares)
+Crop Type: ${this.selectedCrop === 'custom' ? 'Custom' : this.selectedCrop}
+Generated by PlotAI`;
+              
+              await navigator.clipboard.writeText(summary);
+              alert('Results copied to clipboard! You can now paste and share them.');
+            } catch (clipboardError) {
+              alert('Sharing not supported on this device. Please use the download option instead.');
+            }
           }
         },
         
