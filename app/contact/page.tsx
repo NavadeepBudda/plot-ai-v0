@@ -1,12 +1,47 @@
+"use client"
+
 import Link from "next/link"
+import { useState } from "react"
 import { Button } from "@/components/ui/button"
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
 import { Input } from "@/components/ui/input"
 import { Textarea } from "@/components/ui/textarea"
 import { Badge } from "@/components/ui/badge"
-import { ArrowLeft, Mail, MessageSquare, Send, MapPin, Clock, Leaf, ChevronRight } from "lucide-react"
+import { ArrowLeft, Mail, MessageSquare, Send, MapPin, Clock, Leaf, Menu, X } from "lucide-react"
 
 export default function ContactPage() {
+  const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false)
+  const [formData, setFormData] = useState({
+    firstName: '',
+    lastName: '',
+    email: '',
+    subject: '',
+    message: ''
+  })
+
+  const handleInputChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
+    const { id, value } = e.target
+    setFormData(prev => ({
+      ...prev,
+      [id]: value
+    }))
+  }
+
+  const handleSubmit = (e: React.FormEvent) => {
+    e.preventDefault()
+    
+    const { firstName, lastName, email, subject, message } = formData
+    const emailBody = `From: ${firstName} ${lastName} (${email})
+
+Subject: ${subject}
+
+Message:
+${message}`
+
+    const mailtoLink = `mailto:navadeep.budda@gmail.com?subject=${encodeURIComponent(subject || 'PlotAI Contact Form')}&body=${encodeURIComponent(emailBody)}`
+    
+    window.location.href = mailtoLink
+  }
   return (
     <div className="min-h-screen bg-gradient-to-br from-green-50 via-white to-blue-50">
       {/* Navigation */}
@@ -48,12 +83,63 @@ export default function ContactPage() {
 
             {/* Mobile menu button */}
             <div className="md:hidden">
-              <Button variant="ghost" size="sm">
-                <ChevronRight className="w-5 h-5" />
+              <Button 
+                variant="ghost" 
+                size="sm"
+                onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
+              >
+                {isMobileMenuOpen ? (
+                  <X className="w-5 h-5" />
+                ) : (
+                  <Menu className="w-5 h-5" />
+                )}
               </Button>
             </div>
           </div>
         </div>
+        
+        {/* Mobile Menu */}
+        {isMobileMenuOpen && (
+          <div className="md:hidden bg-white border-b shadow-lg">
+            <div className="px-4 py-4 space-y-4">
+              <Link 
+                href="/app.html" 
+                className="block text-gray-600 hover:text-green-600 transition-colors font-medium py-2"
+                onClick={() => setIsMobileMenuOpen(false)}
+              >
+                Water Optimization
+              </Link>
+              <Link 
+                href="/app2.html" 
+                className="block text-gray-600 hover:text-green-600 transition-colors font-medium py-2"
+                onClick={() => setIsMobileMenuOpen(false)}
+              >
+                Disease Detection
+              </Link>
+              <Link 
+                href="/team" 
+                className="block text-gray-600 hover:text-green-600 transition-colors font-medium py-2"
+                onClick={() => setIsMobileMenuOpen(false)}
+              >
+                Team
+              </Link>
+              <Link 
+                href="/contact" 
+                className="block text-green-600 font-medium py-2"
+                onClick={() => setIsMobileMenuOpen(false)}
+              >
+                Contact
+              </Link>
+              <Button
+                asChild
+                className="w-full bg-gradient-to-r from-green-600 to-blue-600 hover:from-green-700 hover:to-blue-700 mt-4"
+                onClick={() => setIsMobileMenuOpen(false)}
+              >
+                <Link href="/app.html">Get Started</Link>
+              </Button>
+            </div>
+          </div>
+        )}
       </nav>
 
       {/* Header Section */}
@@ -101,68 +187,88 @@ export default function ContactPage() {
                   </CardDescription>
                 </CardHeader>
                 <CardContent className="space-y-6">
-                  <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                  <form onSubmit={handleSubmit} className="space-y-6">
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                      <div className="space-y-2">
+                        <label htmlFor="firstName" className="text-sm font-medium text-gray-700">
+                          First Name
+                        </label>
+                        <Input
+                          id="firstName"
+                          value={formData.firstName}
+                          onChange={handleInputChange}
+                          placeholder="Enter your first name"
+                          className="h-12 border-gray-200 focus:border-green-500 focus:ring-green-500"
+                          required
+                        />
+                      </div>
+                      <div className="space-y-2">
+                        <label htmlFor="lastName" className="text-sm font-medium text-gray-700">
+                          Last Name
+                        </label>
+                        <Input
+                          id="lastName"
+                          value={formData.lastName}
+                          onChange={handleInputChange}
+                          placeholder="Enter your last name"
+                          className="h-12 border-gray-200 focus:border-green-500 focus:ring-green-500"
+                          required
+                        />
+                      </div>
+                    </div>
+
                     <div className="space-y-2">
-                      <label htmlFor="firstName" className="text-sm font-medium text-gray-700">
-                        First Name
+                      <label htmlFor="email" className="text-sm font-medium text-gray-700">
+                        Email Address
                       </label>
                       <Input
-                        id="firstName"
-                        placeholder="Enter your first name"
+                        id="email"
+                        type="email"
+                        value={formData.email}
+                        onChange={handleInputChange}
+                        placeholder="your.email@example.com"
                         className="h-12 border-gray-200 focus:border-green-500 focus:ring-green-500"
+                        required
                       />
                     </div>
+
                     <div className="space-y-2">
-                      <label htmlFor="lastName" className="text-sm font-medium text-gray-700">
-                        Last Name
+                      <label htmlFor="subject" className="text-sm font-medium text-gray-700">
+                        Subject
                       </label>
                       <Input
-                        id="lastName"
-                        placeholder="Enter your last name"
+                        id="subject"
+                        value={formData.subject}
+                        onChange={handleInputChange}
+                        placeholder="What's this about?"
                         className="h-12 border-gray-200 focus:border-green-500 focus:ring-green-500"
+                        required
                       />
                     </div>
-                  </div>
 
-                  <div className="space-y-2">
-                    <label htmlFor="email" className="text-sm font-medium text-gray-700">
-                      Email Address
-                    </label>
-                    <Input
-                      id="email"
-                      type="email"
-                      placeholder="your.email@example.com"
-                      className="h-12 border-gray-200 focus:border-green-500 focus:ring-green-500"
-                    />
-                  </div>
+                    <div className="space-y-2">
+                      <label htmlFor="message" className="text-sm font-medium text-gray-700">
+                        Message
+                      </label>
+                      <Textarea
+                        id="message"
+                        value={formData.message}
+                        onChange={handleInputChange}
+                        placeholder="Tell us more about your inquiry, farming challenges, or how we can help..."
+                        rows={6}
+                        className="border-gray-200 focus:border-green-500 focus:ring-green-500 resize-none"
+                        required
+                      />
+                    </div>
 
-                  <div className="space-y-2">
-                    <label htmlFor="subject" className="text-sm font-medium text-gray-700">
-                      Subject
-                    </label>
-                    <Input
-                      id="subject"
-                      placeholder="What's this about?"
-                      className="h-12 border-gray-200 focus:border-green-500 focus:ring-green-500"
-                    />
-                  </div>
-
-                  <div className="space-y-2">
-                    <label htmlFor="message" className="text-sm font-medium text-gray-700">
-                      Message
-                    </label>
-                    <Textarea
-                      id="message"
-                      placeholder="Tell us more about your inquiry, farming challenges, or how we can help..."
-                      rows={6}
-                      className="border-gray-200 focus:border-green-500 focus:ring-green-500 resize-none"
-                    />
-                  </div>
-
-                  <Button className="w-full h-12 bg-gradient-to-r from-green-600 to-blue-600 hover:from-green-700 hover:to-blue-700 text-lg font-medium">
-                    Send Message
-                    <Send className="ml-2 w-5 h-5" />
-                  </Button>
+                    <Button 
+                      type="submit"
+                      className="w-full h-12 bg-gradient-to-r from-green-600 to-blue-600 hover:from-green-700 hover:to-blue-700 text-lg font-medium"
+                    >
+                      Send Message
+                      <Send className="ml-2 w-5 h-5" />
+                    </Button>
+                  </form>
                 </CardContent>
               </Card>
             </div>
@@ -178,17 +284,6 @@ export default function ContactPage() {
                   <CardTitle className="text-xl font-bold text-gray-900">Contact Information</CardTitle>
                 </CardHeader>
                 <CardContent className="space-y-6">
-                  <div className="flex items-start space-x-4">
-                    <div className="w-10 h-10 bg-green-100 rounded-lg flex items-center justify-center flex-shrink-0">
-                      <Mail className="w-5 h-5 text-green-600" />
-                    </div>
-                    <div>
-                      <h4 className="font-medium text-gray-900">Email</h4>
-                      <p className="text-gray-600">hello@plotai.com</p>
-                      <p className="text-sm text-gray-500">We'll respond within 24 hours</p>
-                    </div>
-                  </div>
-
                   <div className="flex items-start space-x-4">
                     <div className="w-10 h-10 bg-blue-100 rounded-lg flex items-center justify-center flex-shrink-0">
                       <MapPin className="w-5 h-5 text-blue-600" />
@@ -345,7 +440,7 @@ export default function ContactPage() {
           </div>
 
           <div className="border-t border-gray-800 mt-8 pt-8 text-center text-gray-400">
-            <p>&copy; 2024 PlotAI. Ending global hunger through smart farming technology.</p>
+            <p>&copy; 2025 PlotAI. Ending global hunger through smart farming technology.</p>
           </div>
         </div>
       </footer>

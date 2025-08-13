@@ -1,14 +1,18 @@
+"use client"
+
 import Link from "next/link"
+import { useState } from "react"
 import { Button } from "@/components/ui/button"
 import { Card, CardContent } from "@/components/ui/card"
 import { Badge } from "@/components/ui/badge"
-import { ArrowLeft, Leaf, Github, Linkedin, Code, Users, Heart } from "lucide-react"
+import { ArrowLeft, Leaf, Code, Users, Heart, Menu, X } from "lucide-react"
 
 export default function TeamPage() {
+  const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false)
   const teamMembers = [
     {
       name: "Navadeep Budda",
-      role: "Co-Founder & CTO",
+      role: "Co-Founder",
       school: "Lambert High School",
       bio: "Navadeep Budda is a driven student at Lambert High School with a background in information technology. He combines his experience of programming with community service to create solutions that make a real impact.",
       skills: ["Information Technology", "Full-Stack Development", "Community Service"],
@@ -17,7 +21,7 @@ export default function TeamPage() {
     },
     {
       name: "Amrit Nallur",
-      role: "Co-Founder & CEO",
+      role: "Co-Founder",
       school: "Computer Science Student",
       bio: "Amrit is a dedicated computer science student with a passion for solving problems using code. Constantly exploring new technologies, he uses his skills to build solutions and make change globally.",
       skills: ["Computer Science", "Problem Solving", "Global Impact"],
@@ -26,7 +30,7 @@ export default function TeamPage() {
     },
     {
       name: "Samvid Konchada",
-      role: "Co-Founder & CPO",
+      role: "Co-Founder",
       school: "High School Student",
       bio: "Samvid Konchada is a high school student with a passion for computer science and programming. He is interested in building useful tools while preserving privacy and security.",
       skills: ["Computer Science", "Privacy & Security", "Product Development"],
@@ -73,8 +77,66 @@ export default function TeamPage() {
                 <Link href="/app.html">Get Started</Link>
               </Button>
             </div>
+
+            {/* Mobile menu button */}
+            <div className="md:hidden">
+              <Button 
+                variant="ghost" 
+                size="sm"
+                onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
+              >
+                {isMobileMenuOpen ? (
+                  <X className="w-5 h-5" />
+                ) : (
+                  <Menu className="w-5 h-5" />
+                )}
+              </Button>
+            </div>
           </div>
         </div>
+        
+        {/* Mobile Menu */}
+        {isMobileMenuOpen && (
+          <div className="md:hidden bg-white border-b shadow-lg">
+            <div className="px-4 py-4 space-y-4">
+              <Link 
+                href="/app.html" 
+                className="block text-gray-600 hover:text-green-600 transition-colors font-medium py-2"
+                onClick={() => setIsMobileMenuOpen(false)}
+              >
+                Water Optimization
+              </Link>
+              <Link 
+                href="/app2.html" 
+                className="block text-gray-600 hover:text-green-600 transition-colors font-medium py-2"
+                onClick={() => setIsMobileMenuOpen(false)}
+              >
+                Disease Detection
+              </Link>
+              <Link 
+                href="/team" 
+                className="block text-green-600 font-medium py-2"
+                onClick={() => setIsMobileMenuOpen(false)}
+              >
+                Team
+              </Link>
+              <Link 
+                href="/contact" 
+                className="block text-gray-600 hover:text-green-600 transition-colors font-medium py-2"
+                onClick={() => setIsMobileMenuOpen(false)}
+              >
+                Contact
+              </Link>
+              <Button
+                asChild
+                className="w-full bg-gradient-to-r from-green-600 to-blue-600 hover:from-green-700 hover:to-blue-700 mt-4"
+                onClick={() => setIsMobileMenuOpen(false)}
+              >
+                <Link href="/app.html">Get Started</Link>
+              </Button>
+            </div>
+          </div>
+        )}
       </nav>
 
       {/* Back Button */}
@@ -151,17 +213,6 @@ export default function TeamPage() {
                         </Badge>
                       ))}
                     </div>
-                  </div>
-
-                  <div className="flex space-x-3">
-                    <Button size="sm" variant="outline" className="flex-1 bg-transparent">
-                      <Github className="w-4 h-4 mr-2" />
-                      GitHub
-                    </Button>
-                    <Button size="sm" variant="outline" className="flex-1 bg-transparent">
-                      <Linkedin className="w-4 h-4 mr-2" />
-                      LinkedIn
-                    </Button>
                   </div>
                 </CardContent>
               </Card>
@@ -271,7 +322,7 @@ export default function TeamPage() {
           </div>
 
           <div className="border-t border-gray-800 mt-8 pt-8 text-center text-gray-400">
-            <p>&copy; 2024 PlotAI. Ending global hunger through smart farming technology.</p>
+            <p>&copy; 2025 PlotAI. Ending global hunger through smart farming technology.</p>
           </div>
         </div>
       </footer>

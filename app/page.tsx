@@ -1,10 +1,14 @@
+"use client"
+
 import Link from "next/link"
+import { useState } from "react"
 import { Button } from "@/components/ui/button"
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
 import { Badge } from "@/components/ui/badge"
-import { ArrowRight, Droplets, Shield, Users, ChevronRight, Leaf, BarChart3, Globe } from "lucide-react"
+import { ArrowRight, Droplets, Shield, Users, Menu, X, Leaf, BarChart3, Globe } from "lucide-react"
 
 export default function HomePage() {
+  const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false)
   return (
     <div className="min-h-screen bg-gradient-to-br from-green-50 via-white to-blue-50">
       {/* Navigation */}
@@ -43,12 +47,63 @@ export default function HomePage() {
 
             {/* Mobile menu button */}
             <div className="md:hidden">
-              <Button variant="ghost" size="sm">
-                <ChevronRight className="w-5 h-5" />
+              <Button 
+                variant="ghost" 
+                size="sm"
+                onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
+              >
+                {isMobileMenuOpen ? (
+                  <X className="w-5 h-5" />
+                ) : (
+                  <Menu className="w-5 h-5" />
+                )}
               </Button>
             </div>
           </div>
         </div>
+        
+        {/* Mobile Menu */}
+        {isMobileMenuOpen && (
+          <div className="md:hidden bg-white border-b shadow-lg">
+            <div className="px-4 py-4 space-y-4">
+              <Link 
+                href="/app.html" 
+                className="block text-gray-600 hover:text-green-600 transition-colors font-medium py-2"
+                onClick={() => setIsMobileMenuOpen(false)}
+              >
+                Water Optimization
+              </Link>
+              <Link 
+                href="/app2.html" 
+                className="block text-gray-600 hover:text-green-600 transition-colors font-medium py-2"
+                onClick={() => setIsMobileMenuOpen(false)}
+              >
+                Disease Detection
+              </Link>
+              <Link 
+                href="/team" 
+                className="block text-gray-600 hover:text-green-600 transition-colors font-medium py-2"
+                onClick={() => setIsMobileMenuOpen(false)}
+              >
+                Team
+              </Link>
+              <Link 
+                href="/contact" 
+                className="block text-gray-600 hover:text-green-600 transition-colors font-medium py-2"
+                onClick={() => setIsMobileMenuOpen(false)}
+              >
+                Contact
+              </Link>
+              <Button
+                asChild
+                className="w-full bg-gradient-to-r from-green-600 to-blue-600 hover:from-green-700 hover:to-blue-700 mt-4"
+                onClick={() => setIsMobileMenuOpen(false)}
+              >
+                <Link href="/app.html">Get Started</Link>
+              </Button>
+            </div>
+          </div>
+        )}
       </nav>
 
       {/* Hero Section */}
@@ -91,21 +146,143 @@ export default function HomePage() {
         </div>
       </section>
 
+      {/* As Seen On Section */}
+      <section className="py-12 bg-gray-50 border-y border-gray-200" aria-label="Media mentions and endorsements">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="text-center mb-8">
+            <p className="text-sm font-medium text-gray-500 uppercase tracking-wider">As Seen On</p>
+          </div>
+          
+          {/* Desktop: Animated scrolling version */}
+          <div className="hidden md:block relative overflow-hidden">
+            <div className="flex animate-scroll">
+              {/* First set of logos */}
+              <div className="flex items-center justify-center space-x-16 lg:space-x-20 flex-shrink-0">
+                <div className="flex-shrink-0 group">
+                  <img
+                    src="/Best-of-SNO_horizontal.png"
+                    alt="Best of SNO - Student News Organization recognition"
+                    className="h-12 lg:h-16 w-auto object-contain filter grayscale group-hover:grayscale-0 transition-all duration-300 opacity-70 group-hover:opacity-100 group-hover:scale-105"
+                    loading="lazy"
+                  />
+                </div>
+                <div className="flex-shrink-0 group">
+                  <img
+                    src="/congressional-app-challenge-logo.png"
+                    alt="Congressional App Challenge participant"
+                    className="h-12 lg:h-16 w-auto object-contain filter grayscale group-hover:grayscale-0 transition-all duration-300 opacity-70 group-hover:opacity-100 group-hover:scale-105"
+                    loading="lazy"
+                  />
+                </div>
+                <div className="flex-shrink-0 group">
+                  <img
+                    src="/LambertPostImage-UPDATED.png"
+                    alt="Lambert Post media coverage"
+                    className="h-12 lg:h-16 w-auto object-contain filter grayscale group-hover:grayscale-0 transition-all duration-300 opacity-70 group-hover:opacity-100 group-hover:scale-105"
+                    loading="lazy"
+                  />
+                </div>
+                <div className="flex-shrink-0 group">
+                  <img
+                    src="/logo_119th_transition_0.png"
+                    alt="119th Congressional Transition recognition"
+                    className="h-12 lg:h-16 w-auto object-contain filter grayscale group-hover:grayscale-0 transition-all duration-300 opacity-70 group-hover:opacity-100 group-hover:scale-105"
+                    loading="lazy"
+                  />
+                </div>
+              </div>
+              
+              {/* Duplicate set for seamless loop */}
+              <div className="flex items-center justify-center space-x-16 lg:space-x-20 flex-shrink-0 ml-16 lg:ml-20">
+                <div className="flex-shrink-0 group">
+                  <img
+                    src="/Best-of-SNO_horizontal.png"
+                    alt="Best of SNO - Student News Organization recognition"
+                    className="h-12 lg:h-16 w-auto object-contain filter grayscale group-hover:grayscale-0 transition-all duration-300 opacity-70 group-hover:opacity-100 group-hover:scale-105"
+                    loading="lazy"
+                  />
+                </div>
+                <div className="flex-shrink-0 group">
+                  <img
+                    src="/congressional-app-challenge-logo.png"
+                    alt="Congressional App Challenge participant"
+                    className="h-12 lg:h-16 w-auto object-contain filter grayscale group-hover:grayscale-0 transition-all duration-300 opacity-70 group-hover:opacity-100 group-hover:scale-105"
+                    loading="lazy"
+                  />
+                </div>
+                <div className="flex-shrink-0 group">
+                  <img
+                    src="/LambertPostImage-UPDATED.png"
+                    alt="Lambert Post media coverage"
+                    className="h-12 lg:h-16 w-auto object-contain filter grayscale group-hover:grayscale-0 transition-all duration-300 opacity-70 group-hover:opacity-100 group-hover:scale-105"
+                    loading="lazy"
+                  />
+                </div>
+                <div className="flex-shrink-0 group">
+                  <img
+                    src="/logo_119th_transition_0.png"
+                    alt="119th Congressional Transition recognition"
+                    className="h-12 lg:h-16 w-auto object-contain filter grayscale group-hover:grayscale-0 transition-all duration-300 opacity-70 group-hover:opacity-100 group-hover:scale-105"
+                    loading="lazy"
+                  />
+                </div>
+              </div>
+            </div>
+          </div>
+
+          {/* Mobile: Static grid version */}
+          <div className="md:hidden grid grid-cols-2 gap-8 items-center justify-items-center">
+            <div className="group">
+              <img
+                src="/Best-of-SNO_horizontal.png"
+                alt="Best of SNO - Student News Organization recognition"
+                className="h-10 w-auto object-contain filter grayscale group-hover:grayscale-0 transition-all duration-300 opacity-70 group-hover:opacity-100"
+                loading="lazy"
+              />
+            </div>
+            <div className="group">
+              <img
+                src="/congressional-app-challenge-logo.png"
+                alt="Congressional App Challenge participant"
+                className="h-10 w-auto object-contain filter grayscale group-hover:grayscale-0 transition-all duration-300 opacity-70 group-hover:opacity-100"
+                loading="lazy"
+              />
+            </div>
+            <div className="group">
+              <img
+                src="/LambertPostImage-UPDATED.png"
+                alt="Lambert Post media coverage"
+                className="h-10 w-auto object-contain filter grayscale group-hover:grayscale-0 transition-all duration-300 opacity-70 group-hover:opacity-100"
+                loading="lazy"
+              />
+            </div>
+            <div className="group">
+              <img
+                src="/logo_119th_transition_0.png"
+                alt="119th Congressional Transition recognition"
+                className="h-10 w-auto object-contain filter grayscale group-hover:grayscale-0 transition-all duration-300 opacity-70 group-hover:opacity-100"
+                loading="lazy"
+              />
+            </div>
+          </div>
+        </div>
+      </section>
+
       {/* Stats Section */}
       <section className="py-16 bg-white">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
             <div className="text-center">
-              <div className="text-4xl font-bold text-green-600 mb-2">Millions</div>
-              <div className="text-gray-600">Gallons of Water Saved</div>
+              <div className="text-4xl font-bold text-green-600 mb-2">1,060+</div>
+              <div className="text-gray-600">Unique Visitors Monthly</div>
             </div>
             <div className="text-center">
-              <div className="text-4xl font-bold text-blue-600 mb-2">Thousands</div>
-              <div className="text-gray-600">Dollars Saved Per Farm</div>
+              <div className="text-4xl font-bold text-blue-600 mb-2">27,130+</div>
+              <div className="text-gray-600">Requests via Cloudflare Monthly</div>
             </div>
             <div className="text-center">
-              <div className="text-4xl font-bold text-green-600 mb-2">Early</div>
-              <div className="text-gray-600">Disease Detection</div>
+              <div className="text-4xl font-bold text-green-600 mb-2">5+</div>
+              <div className="text-gray-600">Countries Worldwide</div>
             </div>
           </div>
         </div>
@@ -300,7 +477,7 @@ export default function HomePage() {
           </div>
 
           <div className="border-t border-gray-800 mt-8 pt-8 text-center text-gray-400">
-            <p>&copy; 2024 PlotAI. Ending global hunger through smart farming technology.</p>
+            <p>&copy; 2025 PlotAI. Ending global hunger through smart farming technology.</p>
           </div>
         </div>
       </footer>
