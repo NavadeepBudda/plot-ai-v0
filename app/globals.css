@@ -1821,7 +1821,7 @@
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 7px;
+  gap: 8px 20px;
   color: var(--plotai-ink-soft);
   font-size: 0.7rem;
   font-weight: 600;

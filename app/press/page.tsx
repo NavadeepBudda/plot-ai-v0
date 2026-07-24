@@ -29,15 +29,18 @@ export const metadata: Metadata = {
 
 const coverage = [
   {
-    type: "Official award announcement",
-    publisher: "Congressional App Challenge",
-    date: "January 21, 2025",
-    title:
-      "PlotAI wins Rep. Rich McCormick’s 2024 Congressional App Challenge in Georgia’s Sixth District",
+    type: "Congressional recognition",
+    publisher: "Office of Rep. Rich McCormick",
+    date: "April 2025",
+    title: "Rep. McCormick recognizes PlotAI’s student creators",
     links: [
       {
-        label: "Read the announcement",
-        href: "https://www.congressionalappchallenge.us/24-ga06/",
+        label: "View on Instagram",
+        href: "https://www.instagram.com/p/DIUZjdAR3cQ/",
+      },
+      {
+        label: "View on X",
+        href: "https://x.com/RepMcCormick/status/1910783520655442158",
       },
     ],
   },
@@ -58,18 +61,15 @@ const coverage = [
     ],
   },
   {
-    type: "Congressional recognition",
-    publisher: "Office of Rep. Rich McCormick",
-    date: "April 2025",
-    title: "Rep. McCormick recognizes PlotAI’s student creators",
+    type: "Official award announcement",
+    publisher: "Congressional App Challenge",
+    date: "January 21, 2025",
+    title:
+      "PlotAI wins Rep. Rich McCormick’s 2024 Congressional App Challenge in Georgia’s Sixth District",
     links: [
       {
-        label: "View on Instagram",
-        href: "https://www.instagram.com/p/DIUZjdAR3cQ/",
-      },
-      {
-        label: "View on X",
-        href: "https://x.com/RepMcCormick/status/1910783520655442158",
+        label: "Read the announcement",
+        href: "https://www.congressionalappchallenge.us/24-ga06/",
       },
     ],
   },
@@ -110,9 +110,7 @@ export default function PressPage() {
                   <div className="plotai-press-item__body">
                     <div className="plotai-press-item__meta">
                       <span>{item.type}</span>
-                      <span aria-hidden="true">·</span>
                       <span>{item.publisher}</span>
-                      <span aria-hidden="true">·</span>
                       <time>{item.date}</time>
                     </div>
                     <h2>{item.title}</h2>

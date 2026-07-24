@@ -8,9 +8,9 @@ test.describe("PlotAI press page", () => {
 
     const articles = page.locator(".plotai-press-item")
     await expect(articles).toHaveCount(3)
-    await expect(articles.nth(0)).toContainText("Official award announcement")
+    await expect(articles.nth(0)).toContainText("Congressional recognition")
     await expect(articles.nth(1)).toContainText("Feature coverage")
-    await expect(articles.nth(2)).toContainText("Congressional recognition")
+    await expect(articles.nth(2)).toContainText("Official award announcement")
 
     await expect(page.getByRole("link", { name: "Read the announcement" })).toHaveAttribute(
       "href",
