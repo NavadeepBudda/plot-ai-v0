@@ -32,6 +32,8 @@ test.describe("PlotAI press page", () => {
       "href",
       "https://x.com/RepMcCormick/status/1910783520655442158",
     )
+    await expect(page.locator(".plotai-press-item__source")).toHaveCount(3)
+    await expect(page.locator(".plotai-press-footer nav")).toHaveCount(0)
   })
 
   test("remains readable without horizontal overflow on mobile", async ({ page }) => {

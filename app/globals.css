@@ -1818,16 +1818,31 @@
 }
 
 .plotai-press-item__meta {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 8px 20px;
+  display: block;
   color: var(--plotai-ink-soft);
   font-size: 0.7rem;
   font-weight: 600;
   letter-spacing: 0.06em;
   line-height: 1.4;
   text-transform: uppercase;
+}
+
+.plotai-press-item__type {
+  display: block;
+  margin-bottom: 9px;
+  color: var(--plotai-green);
+}
+
+.plotai-press-item__source {
+  display: flex;
+  width: min(100%, 520px);
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 24px;
+}
+
+.plotai-press-item__source time {
+  flex: none;
 }
 
 .plotai-press-item__body h3 {
@@ -2855,6 +2870,12 @@
   margin-top: 24px;
 }
 
+.plotai-press-footer__inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
 @media (max-width: 620px) {
   .plotai-press-coverage {
     min-height: calc(100svh - 80px);
@@ -2880,6 +2901,15 @@
 
   .plotai-press-item__links {
     margin-top: 20px;
+  }
+
+  .plotai-press-item__source {
+    width: 100%;
+    gap: 16px;
+  }
+
+  .plotai-press-footer__inner {
+    align-items: center;
   }
 }
 

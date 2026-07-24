@@ -109,9 +109,11 @@ export default function PressPage() {
                 <article className="plotai-press-item" key={item.title}>
                   <div className="plotai-press-item__body">
                     <div className="plotai-press-item__meta">
-                      <span>{item.type}</span>
-                      <span>{item.publisher}</span>
-                      <time>{item.date}</time>
+                      <span className="plotai-press-item__type">{item.type}</span>
+                      <span className="plotai-press-item__source">
+                        <span>{item.publisher}</span>
+                        <time>{item.date}</time>
+                      </span>
                     </div>
                     <h2>{item.title}</h2>
                     <div className="plotai-press-item__links">
@@ -139,11 +141,6 @@ export default function PressPage() {
         <div className="plotai-press-shell plotai-press-footer__inner">
           <PlotAILogo />
           <p>© {new Date().getFullYear()} PlotAI</p>
-          <nav aria-label="Press footer navigation">
-            <Link href="/">Home</Link>
-            <Link href="/team">Team</Link>
-            <Link href="/contact">Contact</Link>
-          </nav>
         </div>
       </footer>
     </main>
