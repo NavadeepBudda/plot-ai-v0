@@ -1,12 +1,19 @@
-<p align="center">
-  <img src="./public/plotai-logo.svg" alt="PlotAI" width="190" />
-</p>
+<div align="center">
+  <a href="https://plotai-water.vercel.app/">
+    <img src="./public/plotai-logo.svg" alt="PlotAI" width="440" />
+  </a>
 
-<h1 align="center">PlotAI</h1>
+  <p><strong>A weather-aware watering planner for gardens, growing spaces, and agricultural fields.</strong></p>
 
-<p align="center">
-  A weather-aware watering planner for gardens, growing spaces, and agricultural fields.
-</p>
+  <p>
+    <a href="https://plotai-water.vercel.app/">
+      <img src="https://img.shields.io/badge/Open_PlotAI-Live-0D2C20?style=flat-square" alt="Open the live PlotAI app" />
+    </a>
+    <img src="https://img.shields.io/badge/tests-21_passing-2F6B4F?style=flat-square" alt="21 tests passing" />
+    <img src="https://img.shields.io/badge/Next.js-15.5-111111?style=flat-square&logo=nextdotjs" alt="Next.js 15.5" />
+    <img src="https://img.shields.io/badge/TypeScript-5.9-3178C6?style=flat-square&logo=typescript&logoColor=white" alt="TypeScript 5.9" />
+  </p>
+</div>
 
 ## What PlotAI does
 
@@ -62,8 +69,8 @@ The result is an estimate, not a replacement for checking the soil, following lo
 You will need Node.js 20 or newer and pnpm.
 
 ```bash
-git clone https://github.com/NavadeepBudda/plotai-water.git
-cd plotai-water
+git clone https://github.com/NavadeepBudda/plotai.git
+cd plotai
 pnpm install
 cp .env.example .env.local
 pnpm dev
