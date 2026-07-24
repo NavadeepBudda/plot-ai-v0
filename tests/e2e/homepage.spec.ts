@@ -76,6 +76,35 @@ test.describe("PlotAI homepage", () => {
     await page.locator("#product-stories").scrollIntoViewIfNeeded()
     await expect(page.getByRole("heading", { name: "Choose the space." })).toBeVisible()
     await expect(page.getByRole("heading", { name: "Tell us what is growing." })).toBeVisible()
+    await expect(page.getByRole("link", { name: "Ask us something else" })).toHaveCount(0)
+
+    const firstStoryLayout = await page.locator(".plotai-story").first().evaluate((story) => {
+      const media = story.querySelector(".plotai-story__media")
+      const frame = story.querySelector(".plotai-story__frame")
+      const copy = story.querySelector(".plotai-story__copy")
+      const image = story.querySelector(".plotai-story__frame img")
+
+      if (!media || !frame || !copy || !image) {
+        throw new Error("The first product story is missing an expected element")
+      }
+
+      const mediaBox = media.getBoundingClientRect()
+      const frameBox = frame.getBoundingClientRect()
+      const copyBox = copy.getBoundingClientRect()
+
+      return {
+        frameRatio: frameBox.width / frameBox.height,
+        imageFit: getComputedStyle(image).objectFit,
+        mediaBottom: mediaBox.bottom,
+        mediaWidth: mediaBox.width,
+        copyTop: copyBox.top,
+      }
+    })
+
+    expect(firstStoryLayout.mediaWidth).toBeGreaterThan(300)
+    expect(firstStoryLayout.mediaBottom).toBeLessThanOrEqual(firstStoryLayout.copyTop)
+    expect(firstStoryLayout.frameRatio).toBeCloseTo(16 / 9, 1)
+    expect(firstStoryLayout.imageFit).toBe("contain")
 
     const documentWidth = await page.evaluate(() => ({
       clientWidth: document.documentElement.clientWidth,

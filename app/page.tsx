@@ -367,7 +367,12 @@ export default function HomePage() {
               <article className={`plotai-story ${index % 2 === 1 ? "plotai-story--reverse" : ""}`} key={story.title}>
                 <div className="plotai-story__media" data-reveal>
                   <div className="plotai-story__frame">
-                    <Image src={story.image} alt={story.alt} fill sizes="(max-width: 760px) 55vw, 608px" />
+                    <Image
+                      src={story.image}
+                      alt={story.alt}
+                      fill
+                      sizes="(max-width: 620px) calc(100vw - 64px), (max-width: 860px) 55vw, 608px"
+                    />
                   </div>
                 </div>
                 <div className="plotai-story__copy" data-reveal>
@@ -386,10 +391,6 @@ export default function HomePage() {
           <div className="plotai-faq__title" data-reveal>
             <p className="plotai-kicker plotai-kicker--light">Questions, answered</p>
             <h2 id="faq-title">Frequently asked questions</h2>
-            <Link className="plotai-text-link plotai-text-link--light" href="/contact">
-              Ask us something else
-              <ArrowRight size={18} aria-hidden="true" />
-            </Link>
           </div>
           <div className="plotai-faq__items">
             {faqs.map((faq, index) => (

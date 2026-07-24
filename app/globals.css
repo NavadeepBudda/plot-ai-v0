@@ -2189,53 +2189,65 @@
   }
 
   .plotai-story-list {
-    gap: 92px;
+    gap: 84px;
   }
 
   .plotai-story,
   .plotai-story--reverse {
-    min-height: 278px;
-    grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr);
-    gap: 18px;
+    min-height: 0;
+    align-items: stretch;
+    grid-template-columns: 1fr;
+    gap: 26px;
   }
 
   .plotai-story--reverse {
-    grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);
+    grid-template-columns: 1fr;
+  }
+
+  .plotai-story--reverse .plotai-story__media {
+    order: 0;
   }
 
   .plotai-story__media {
-    min-height: 228px;
-    border-radius: 20px;
-    padding: 9px;
+    width: 100%;
+    min-height: 0;
+    border-radius: 24px;
+    padding: 12px;
     aspect-ratio: auto;
   }
 
   .plotai-story__frame {
-    border-radius: 12px;
-    aspect-ratio: auto;
-    height: 100%;
+    height: auto;
+    border-radius: 14px;
+    aspect-ratio: 16 / 9;
   }
 
   .plotai-story__frame img {
-    object-fit: cover;
+    object-fit: contain;
     object-position: center;
+  }
+
+  .plotai-story__copy {
+    max-width: none;
+    padding-inline: 2px;
   }
 
   .plotai-story__icon {
     width: 18px;
     height: 18px;
-    margin-bottom: 20px;
+    margin-bottom: 16px;
   }
 
   .plotai-story__copy h3 {
-    font-size: clamp(1.3rem, 5.5vw, 1.48rem);
-    line-height: 1.02;
+    font-size: clamp(1.8rem, 8.2vw, 2.2rem);
+    line-height: 1;
   }
 
   .plotai-story__copy > p {
-    margin-top: 0.9rem;
-    font-size: 0.82rem;
-    line-height: 1.5;
+    max-width: 36rem;
+    margin-top: 1rem;
+    font-size: 0.9rem;
+    line-height: 1.58;
   }
 
   .plotai-faq {
@@ -2274,21 +2286,17 @@
 @media (max-width: 359px) {
   .plotai-story,
   .plotai-story--reverse {
-    grid-template-columns: 1fr;
-    gap: 30px;
-  }
-
-  .plotai-story--reverse .plotai-story__media {
-    order: 0;
+    gap: 24px;
   }
 
   .plotai-story__media {
     min-height: 0;
-    aspect-ratio: 16 / 11;
+    border-radius: 20px;
+    padding: 10px;
   }
 
   .plotai-story__copy h3 {
-    font-size: 1.75rem;
+    font-size: 1.7rem;
   }
 }
 
