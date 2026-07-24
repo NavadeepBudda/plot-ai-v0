@@ -1,19 +1,18 @@
-<div align="center">
+<p align="center">
   <a href="https://plotai-water.vercel.app/">
-    <img src="./public/plotai-logo.svg" alt="PlotAI" width="440" />
+    <img src="./public/plotai-logo.svg" alt="PlotAI" width="400" />
   </a>
+</p>
 
-  <p><strong>A weather-aware watering planner for gardens, growing spaces, and agricultural fields.</strong></p>
+<p align="center"><strong>A weather-aware watering planner for gardens, growing spaces, and agricultural fields.</strong></p>
 
-  <p>
-    <a href="https://plotai-water.vercel.app/">
-      <img src="https://img.shields.io/badge/Open_PlotAI-Live-0D2C20?style=flat-square" alt="Open the live PlotAI app" />
-    </a>
-    <img src="https://img.shields.io/badge/tests-21_passing-2F6B4F?style=flat-square" alt="21 tests passing" />
-    <img src="https://img.shields.io/badge/Next.js-15.5-111111?style=flat-square&logo=nextdotjs" alt="Next.js 15.5" />
-    <img src="https://img.shields.io/badge/TypeScript-5.9-3178C6?style=flat-square&logo=typescript&logoColor=white" alt="TypeScript 5.9" />
-  </p>
-</div>
+<p align="center">
+  <a href="https://plotai-water.vercel.app/">
+    <img src="https://img.shields.io/badge/Open_PlotAI-Live-0D2C20?style=flat-square" alt="Open the live PlotAI app" />
+  </a>
+  <img src="https://img.shields.io/badge/Next.js-15.5-111111?style=flat-square&logo=nextdotjs" alt="Next.js 15.5" />
+  <img src="https://img.shields.io/badge/TypeScript-5.9-3178C6?style=flat-square&logo=typescript&logoColor=white" alt="TypeScript 5.9" />
+</p>
 
 ## What PlotAI does
 
