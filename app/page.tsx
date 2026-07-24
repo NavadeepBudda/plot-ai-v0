@@ -430,6 +430,7 @@ export default function HomePage() {
               <div>
                 <p>PlotAI</p>
                 <Link href="/app">Open the tool</Link>
+                <Link href="/press">Press</Link>
                 <Link href="/team">Team</Link>
                 <Link href="/contact">Contact</Link>
               </div>
