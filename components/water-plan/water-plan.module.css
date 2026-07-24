@@ -1,0 +1,1190 @@
+.app {
+  min-height: 100vh;
+  background: var(--plotai-paper);
+  color: var(--plotai-ink);
+  font-family: var(--font-inter), Arial, sans-serif;
+}
+
+.app button,
+.app input,
+.app select {
+  font: inherit;
+}
+
+.app button {
+  cursor: pointer;
+}
+
+.app button:disabled {
+  cursor: not-allowed;
+  opacity: 0.48;
+}
+
+.app button:focus-visible,
+.app input:focus-visible,
+.app select:focus-visible,
+.app summary:focus-visible {
+  outline: 3px solid rgba(62, 121, 134, 0.42);
+  outline-offset: 3px;
+}
+
+.header {
+  width: min(100% - 40px, 1120px);
+  height: 60px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid var(--plotai-line);
+}
+
+.brand {
+  color: var(--plotai-ink);
+  font-size: 1.05rem;
+  font-weight: 780;
+  text-decoration: none;
+}
+
+.header > button {
+  padding: 8px 0;
+  border: 0;
+  background: transparent;
+  color: var(--plotai-ink-soft);
+  font-size: 0.78rem;
+  font-weight: 650;
+}
+
+.header > button:hover,
+.sampleLink:hover,
+.locationLink:hover {
+  color: var(--plotai-green);
+}
+
+.setupShell {
+  width: min(100% - 32px, 760px);
+  margin: 48px auto 80px;
+  overflow: hidden;
+  border: 1px solid var(--plotai-line);
+  border-radius: 16px;
+  background: var(--plotai-white);
+  box-shadow: 0 18px 55px rgba(13, 44, 32, 0.06);
+}
+
+.progressMeta {
+  display: flex;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 22px 28px 14px;
+  color: var(--plotai-ink-soft);
+  font-size: 0.72rem;
+  font-weight: 650;
+}
+
+.progressMeta span:first-child {
+  color: var(--plotai-green);
+}
+
+.progressTrack {
+  height: 2px;
+  background: var(--plotai-paper-strong);
+}
+
+.progressTrack > span {
+  height: 100%;
+  display: block;
+  background: var(--plotai-green);
+  transition: width 180ms ease;
+}
+
+.stepBody {
+  min-height: 510px;
+  padding: 44px 48px 54px;
+}
+
+.stepBody h1,
+.stepHeadingRow h1 {
+  margin: 0 0 34px;
+  font-family: var(--font-newsreader), Georgia, serif;
+  font-size: clamp(2.35rem, 6vw, 3.35rem);
+  font-weight: 430;
+  letter-spacing: -0.045em;
+  line-height: 1;
+}
+
+.stepHeadingRow {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 24px;
+  margin-bottom: 34px;
+}
+
+.stepHeadingRow h1 {
+  margin: 0;
+}
+
+.sampleLink {
+  flex: 0 0 auto;
+  padding: 8px 0;
+  border: 0;
+  background: transparent;
+  color: var(--plotai-ink-soft);
+  font-size: 0.76rem;
+  font-weight: 680;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.searchForm label,
+.fieldRow label,
+.fullField,
+.flowPanel label {
+  display: grid;
+  gap: 8px;
+  color: var(--plotai-ink);
+  font-size: 0.78rem;
+  font-weight: 680;
+}
+
+.searchRow {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 9px;
+}
+
+.inputIcon {
+  position: relative;
+}
+
+.inputIcon svg {
+  position: absolute;
+  top: 50%;
+  left: 14px;
+  color: var(--plotai-ink-soft);
+  transform: translateY(-50%);
+  pointer-events: none;
+}
+
+.app input,
+.app select {
+  width: 100%;
+  min-height: 48px;
+  border: 1px solid var(--plotai-line);
+  border-radius: 9px;
+  background: #fff;
+  color: var(--plotai-ink);
+}
+
+.app input {
+  padding: 0 13px;
+}
+
+.app select {
+  padding: 0 36px 0 13px;
+}
+
+.inputIcon input {
+  padding-left: 42px;
+}
+
+.searchRow > button,
+.primaryButton {
+  min-height: 48px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 0 20px;
+  border: 1px solid var(--plotai-green);
+  border-radius: 9px;
+  background: var(--plotai-green);
+  color: var(--plotai-white);
+  font-weight: 700;
+}
+
+.locationLink {
+  margin-top: 11px;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 6px 0;
+  border: 0;
+  background: transparent;
+  color: var(--plotai-ink-soft);
+  font-size: 0.76rem;
+  font-weight: 650;
+}
+
+.inlineError,
+.errorBanner {
+  color: #8a312c;
+}
+
+.inlineError {
+  margin: 10px 0 0;
+  font-size: 0.78rem;
+}
+
+.locationResults {
+  margin-top: 10px;
+  overflow: hidden;
+  border: 1px solid var(--plotai-line);
+  border-radius: 10px;
+  background: #fff;
+}
+
+.locationResults button {
+  width: 100%;
+  min-height: 48px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 11px 14px;
+  border: 0;
+  border-bottom: 1px solid var(--plotai-line);
+  background: transparent;
+  color: var(--plotai-ink);
+  text-align: left;
+  font-size: 0.8rem;
+}
+
+.locationResults button:last-child {
+  border-bottom: 0;
+}
+
+.locationResults button:hover {
+  background: var(--plotai-paper);
+}
+
+.selectedLocation {
+  margin-top: 14px;
+  display: grid;
+  gap: 4px;
+  padding: 13px 15px;
+  border-left: 3px solid var(--plotai-green);
+  background: rgba(200, 218, 205, 0.3);
+}
+
+.selectedLocation strong {
+  font-size: 0.84rem;
+  line-height: 1.35;
+}
+
+.selectedLocation span {
+  color: var(--plotai-ink-soft);
+  font-size: 0.72rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.sectionFieldset {
+  margin: 30px 0 0;
+  padding: 0;
+  border: 0;
+}
+
+.sectionFieldset legend {
+  margin-bottom: 11px;
+  color: var(--plotai-ink);
+  font-size: 0.78rem;
+  font-weight: 700;
+}
+
+.methodChoice,
+.optionGrid,
+.stageGrid,
+.wateringGrid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 9px;
+}
+
+.plantGrid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 9px;
+}
+
+.methodChoice button,
+.optionGrid button,
+.plantGrid button,
+.wateringGrid button,
+.stageGrid button {
+  min-height: 52px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 14px;
+  border: 1px solid var(--plotai-line);
+  border-radius: 9px;
+  background: #fff;
+  color: var(--plotai-ink);
+  text-align: left;
+  font-size: 0.8rem;
+  font-weight: 620;
+  transition: border-color 140ms ease, background 140ms ease;
+}
+
+.methodChoice button:hover,
+.optionGrid button:hover,
+.plantGrid button:hover,
+.wateringGrid button:hover,
+.stageGrid button:hover {
+  border-color: rgba(23, 60, 44, 0.62);
+}
+
+.methodChoice .selectedCard,
+.optionGrid .selectedCard,
+.plantGrid .selectedCard,
+.wateringGrid .selectedCard,
+.stageGrid .selectedCard {
+  border-color: var(--plotai-green);
+  background: rgba(200, 218, 205, 0.27);
+  color: var(--plotai-green);
+}
+
+.selectedCard svg {
+  flex: 0 0 auto;
+}
+
+.measurePanel {
+  margin-top: 18px;
+}
+
+.segmented,
+.unitToggle {
+  display: inline-flex;
+  padding: 3px;
+  border: 1px solid var(--plotai-line);
+  border-radius: 8px;
+  background: var(--plotai-paper);
+}
+
+.segmented button,
+.unitToggle button {
+  min-height: 34px;
+  padding: 0 11px;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--plotai-ink-soft);
+  font-size: 0.72rem;
+}
+
+.segmented .active,
+.unitToggle .active {
+  background: #fff;
+  color: var(--plotai-green);
+  box-shadow: 0 1px 6px rgba(13, 44, 32, 0.08);
+  font-weight: 700;
+}
+
+.fieldRow {
+  margin-top: 15px;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+}
+
+.fieldRow label:first-child:nth-last-child(2) {
+  grid-column: span 2;
+}
+
+.areaReadout {
+  margin: 12px 0 0;
+  color: var(--plotai-green);
+  font-size: 0.78rem;
+  font-weight: 680;
+}
+
+.mapOpenButton {
+  width: 100%;
+  min-height: 52px;
+  margin-top: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  padding: 11px 14px;
+  border: 1px solid var(--plotai-green);
+  border-radius: 9px;
+  background: rgba(200, 218, 205, 0.2);
+  color: var(--plotai-green);
+  font-size: 0.8rem;
+  font-weight: 700;
+}
+
+.mapOpenButton span:last-child {
+  color: var(--plotai-ink-soft);
+  font-size: 0.72rem;
+}
+
+.mapPrompt {
+  margin: 16px 0 0;
+  color: var(--plotai-ink-soft);
+  font-size: 0.78rem;
+}
+
+.mapExperience {
+  display: none;
+}
+
+.mapExperienceOpen {
+  margin-top: 16px;
+  display: block;
+}
+
+.mapWrap {
+  overflow: hidden;
+  border: 1px solid var(--plotai-line);
+  border-radius: 12px;
+  background: #fff;
+}
+
+.mapWrap :global(.maplibregl-terradraw-add-polygon-button),
+.mapWrap :global(.maplibregl-terradraw-add-select-button) {
+  display: none;
+}
+
+.mapTopbar {
+  min-height: 58px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 9px 10px 9px 14px;
+  border-bottom: 1px solid var(--plotai-line);
+}
+
+.mapTopbar > strong {
+  font-size: 0.8rem;
+  font-weight: 700;
+}
+
+.mapTopbar > div {
+  display: flex;
+  gap: 5px;
+}
+
+.mapTopbar button {
+  min-height: 36px;
+  padding: 0 10px;
+  border: 1px solid var(--plotai-line);
+  border-radius: 7px;
+  background: #fff;
+  color: var(--plotai-ink-soft);
+  font-size: 0.7rem;
+  font-weight: 650;
+}
+
+.mapTopbar .activeMapControl {
+  border-color: var(--plotai-green);
+  color: var(--plotai-green);
+}
+
+.mapTopbar .mapDoneButton {
+  border-color: var(--plotai-green);
+  background: var(--plotai-green);
+  color: #fff;
+}
+
+.mapCanvas {
+  height: 410px;
+}
+
+.mapMessage {
+  margin: 0;
+  padding: 10px 13px;
+  border-top: 1px solid var(--plotai-line);
+  color: var(--plotai-ink-soft);
+  font-size: 0.72rem;
+}
+
+.mapFallback {
+  min-height: 260px;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 8px;
+  padding: 28px;
+  border: 1px solid var(--plotai-line);
+  border-radius: 12px;
+  background: #fff;
+  text-align: center;
+}
+
+.mapFallback strong {
+  font-family: var(--font-newsreader), Georgia, serif;
+  font-size: 1.4rem;
+  font-weight: 500;
+}
+
+.mapFallback span {
+  color: var(--plotai-ink-soft);
+  font-size: 0.78rem;
+}
+
+.mapFallback button {
+  min-height: 40px;
+  margin-top: 8px;
+  padding: 0 15px;
+  border: 1px solid var(--plotai-green);
+  border-radius: 8px;
+  background: var(--plotai-green);
+  color: #fff;
+  font-size: 0.76rem;
+  font-weight: 700;
+}
+
+.loadingText {
+  margin: -14px 0 24px;
+  color: var(--plotai-ink-soft);
+  font-size: 0.78rem;
+}
+
+.usdaRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 12px 0;
+  border-top: 1px solid var(--plotai-line);
+  border-bottom: 1px solid var(--plotai-line);
+  color: var(--plotai-ink-soft);
+  font-size: 0.78rem;
+}
+
+.usdaRow strong {
+  color: var(--plotai-ink);
+}
+
+.usdaRow button {
+  flex: 0 0 auto;
+  padding: 6px 0;
+  border: 0;
+  background: transparent;
+  color: var(--plotai-green);
+  font-size: 0.74rem;
+  font-weight: 700;
+}
+
+.fullField {
+  margin-top: 24px;
+}
+
+.wateringGrid button:last-child {
+  grid-column: 1 / -1;
+}
+
+.flowPanel {
+  margin-top: 24px;
+  padding-top: 18px;
+  border-top: 1px solid var(--plotai-line);
+}
+
+.flowPanel > button {
+  padding: 7px 0;
+  border: 0;
+  background: transparent;
+  color: var(--plotai-green);
+  font-size: 0.76rem;
+  font-weight: 700;
+}
+
+.flowPanel label {
+  max-width: 300px;
+  margin-top: 12px;
+}
+
+.inputWithSuffix {
+  position: relative;
+}
+
+.inputWithSuffix input {
+  padding-right: 72px;
+}
+
+.inputWithSuffix > span {
+  position: absolute;
+  top: 50%;
+  right: 12px;
+  color: var(--plotai-ink-soft);
+  font-size: 0.7rem;
+  transform: translateY(-50%);
+}
+
+.errorBanner {
+  margin-top: 22px;
+  padding: 11px 13px;
+  border: 1px solid rgba(138, 49, 44, 0.25);
+  border-radius: 8px;
+  background: rgba(138, 49, 44, 0.05);
+  font-size: 0.78rem;
+}
+
+.stepActions {
+  position: sticky;
+  bottom: 0;
+  z-index: 4;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 15px 24px;
+  border-top: 1px solid var(--plotai-line);
+  background: rgba(252, 251, 247, 0.96);
+  backdrop-filter: blur(12px);
+}
+
+.backButton {
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 0 8px;
+  border: 0;
+  background: transparent;
+  color: var(--plotai-ink);
+  font-weight: 650;
+}
+
+.resultShell {
+  width: min(100% - 40px, 1120px);
+  margin: 0 auto;
+  padding: 40px 0 90px;
+}
+
+.resultHero {
+  padding: clamp(28px, 5vw, 48px);
+  border-radius: 16px;
+  background: var(--plotai-green-deep);
+  color: var(--plotai-white);
+}
+
+.resultHeroTop {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.resultHeroTop > span {
+  color: rgba(252, 251, 247, 0.68);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.resultHero .unitToggle {
+  border-color: rgba(252, 251, 247, 0.22);
+  background: rgba(255, 255, 255, 0.06);
+}
+
+.resultHero .unitToggle button {
+  color: rgba(252, 251, 247, 0.7);
+}
+
+.resultHero .unitToggle .active {
+  background: var(--plotai-white);
+  color: var(--plotai-green);
+}
+
+.resultHero h1 {
+  max-width: 760px;
+  margin: 42px 0 12px;
+  font-family: var(--font-newsreader), Georgia, serif;
+  font-size: clamp(3rem, 7vw, 4.9rem);
+  font-weight: 420;
+  letter-spacing: -0.055em;
+  line-height: 0.95;
+}
+
+.resultHero > p {
+  max-width: 700px;
+  margin: 0;
+  color: rgba(252, 251, 247, 0.73);
+  font-size: 0.94rem;
+  line-height: 1.55;
+}
+
+.heroMetrics {
+  max-width: 680px;
+  margin: 32px 0 0;
+  display: flex;
+  gap: 0;
+  border-top: 1px solid rgba(252, 251, 247, 0.23);
+}
+
+.heroMetrics div {
+  min-width: 150px;
+  padding: 18px 30px 0 0;
+}
+
+.heroMetrics dt {
+  color: rgba(252, 251, 247, 0.55);
+  font-size: 0.67rem;
+  text-transform: uppercase;
+}
+
+.heroMetrics dd {
+  margin: 5px 0 0;
+  font-family: var(--font-newsreader), Georgia, serif;
+  font-size: 1.6rem;
+}
+
+.resultActions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+  padding: 17px 2px 28px;
+}
+
+.resultActions button {
+  padding: 5px 0;
+  border: 0;
+  background: transparent;
+  color: var(--plotai-ink-soft);
+  font-size: 0.73rem;
+  font-weight: 650;
+}
+
+.resultActions button:hover {
+  color: var(--plotai-green);
+}
+
+.warningPanel {
+  margin-bottom: 24px;
+  padding: 18px 20px;
+  border-left: 3px solid #a98247;
+  background: rgba(208, 168, 100, 0.1);
+}
+
+.warningPanel h2 {
+  margin: 0;
+  font-size: 0.78rem;
+}
+
+.warningPanel ul {
+  margin: 9px 0 0;
+  padding-left: 18px;
+  color: var(--plotai-ink-soft);
+  font-size: 0.78rem;
+  line-height: 1.5;
+}
+
+.weekSection {
+  padding: clamp(24px, 4vw, 36px);
+  border: 1px solid var(--plotai-line);
+  border-radius: 14px;
+  background: var(--plotai-white);
+}
+
+.sectionHeading {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  gap: 28px;
+}
+
+.sectionHeading h2 {
+  margin: 0;
+  font-family: var(--font-newsreader), Georgia, serif;
+  font-size: clamp(2rem, 4vw, 2.8rem);
+  font-weight: 450;
+  letter-spacing: -0.04em;
+}
+
+.sectionHeading p {
+  max-width: 320px;
+  margin: 0;
+  color: var(--plotai-ink-soft);
+  font-size: 0.74rem;
+  line-height: 1.45;
+}
+
+.weekGrid {
+  margin-top: 26px;
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 7px;
+}
+
+.dayCard {
+  min-height: 176px;
+  display: flex;
+  flex-direction: column;
+  padding: 13px;
+  border: 1px solid var(--plotai-line);
+  border-top: 3px solid var(--plotai-green-light);
+  border-radius: 9px;
+  background: var(--plotai-paper);
+}
+
+.day_water {
+  border-top-color: var(--plotai-blue);
+}
+
+.day_wait {
+  border-top-color: #557f8b;
+}
+
+.day_check {
+  border-top-color: #a98247;
+}
+
+.dayCardTop {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  color: var(--plotai-ink-soft);
+  font-size: 0.66rem;
+}
+
+.dayCardTop strong {
+  color: var(--plotai-green);
+  font-size: 0.63rem;
+  text-transform: uppercase;
+}
+
+.dayAmount {
+  margin-top: 18px;
+  color: var(--plotai-ink);
+  font-family: var(--font-newsreader), Georgia, serif;
+  font-size: 1.15rem;
+  font-weight: 550;
+}
+
+.dayCard > p {
+  margin: auto 0 0;
+  padding-top: 16px;
+  color: var(--plotai-ink-soft);
+  font-size: 0.68rem;
+  line-height: 1.42;
+}
+
+.methodology {
+  margin-top: 18px;
+  border: 1px solid var(--plotai-line);
+  border-radius: 11px;
+  background: var(--plotai-white);
+}
+
+.methodology summary {
+  padding: 17px 19px;
+  cursor: pointer;
+  color: var(--plotai-ink);
+  font-size: 0.8rem;
+  font-weight: 700;
+}
+
+.methodologyBody {
+  padding: 20px;
+  border-top: 1px solid var(--plotai-line);
+}
+
+.methodologyBody dl {
+  margin: 0;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 14px 24px;
+}
+
+.methodologyBody dl div {
+  display: grid;
+  gap: 3px;
+}
+
+.methodologyBody dt {
+  color: var(--plotai-ink-soft);
+  font-size: 0.66rem;
+  text-transform: uppercase;
+}
+
+.methodologyBody dd {
+  margin: 0;
+  font-size: 0.78rem;
+}
+
+.methodologyBody p {
+  max-width: 820px;
+  margin: 20px 0 0;
+  color: var(--plotai-ink-soft);
+  font-size: 0.74rem;
+  line-height: 1.55;
+}
+
+@media (max-width: 900px) {
+  .resultShell {
+    width: min(100% - 28px, 1120px);
+  }
+
+  .weekGrid {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+@media (max-width: 680px) {
+  .header {
+    width: calc(100% - 28px);
+    height: 56px;
+  }
+
+  .setupShell {
+    width: 100%;
+    min-height: calc(100vh - 56px);
+    margin: 0;
+    border-right: 0;
+    border-bottom: 0;
+    border-left: 0;
+    border-radius: 0;
+    box-shadow: none;
+  }
+
+  .progressMeta {
+    padding: 18px 18px 12px;
+  }
+
+  .stepBody {
+    min-height: calc(100vh - 180px);
+    padding: 34px 18px 44px;
+  }
+
+  .stepBody h1,
+  .stepHeadingRow h1 {
+    margin-bottom: 28px;
+    font-size: 2.55rem;
+  }
+
+  .stepHeadingRow {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 7px;
+    margin-bottom: 28px;
+  }
+
+  .stepHeadingRow h1 {
+    margin-bottom: 0;
+  }
+
+  .searchRow {
+    grid-template-columns: 1fr;
+  }
+
+  .methodChoice,
+  .optionGrid,
+  .plantGrid,
+  .wateringGrid,
+  .stageGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .wateringGrid button:last-child {
+    grid-column: auto;
+  }
+
+  .fieldRow {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .fieldRow label:first-child:nth-last-child(2) {
+    grid-column: auto;
+  }
+
+  .fieldRow label:last-child:nth-child(3) {
+    grid-column: 1 / -1;
+  }
+
+  .mapExperienceOpen {
+    position: fixed;
+    inset: 0;
+    z-index: 100;
+    margin: 0;
+    display: block;
+    padding: max(10px, env(safe-area-inset-top)) 10px max(10px, env(safe-area-inset-bottom));
+    background: var(--plotai-paper);
+  }
+
+  .mapExperienceOpen .mapWrap {
+    height: 100%;
+    display: grid;
+    grid-template-rows: auto minmax(0, 1fr) auto;
+  }
+
+  .mapExperienceOpen .mapCanvas {
+    height: 100%;
+  }
+
+  .mapTopbar {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 8px;
+    padding: 10px;
+  }
+
+  .mapTopbar > div {
+    width: 100%;
+  }
+
+  .mapTopbar button {
+    min-height: 42px;
+    flex: 1;
+    padding: 0 7px;
+  }
+
+  .usdaRow {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 7px;
+  }
+
+  .stepActions {
+    padding: 12px 16px max(12px, env(safe-area-inset-bottom));
+  }
+
+  .primaryButton {
+    flex: 1;
+  }
+
+  .resultShell {
+    width: 100%;
+    padding: 0 0 60px;
+  }
+
+  .resultHero {
+    border-radius: 0;
+  }
+
+  .resultHero h1 {
+    margin-top: 36px;
+    font-size: 3.35rem;
+  }
+
+  .heroMetrics {
+    flex-wrap: wrap;
+  }
+
+  .heroMetrics div {
+    min-width: 50%;
+  }
+
+  .resultActions,
+  .warningPanel,
+  .methodology {
+    margin-right: 14px;
+    margin-left: 14px;
+  }
+
+  .resultActions {
+    gap: 14px 20px;
+    padding-top: 15px;
+  }
+
+  .weekSection {
+    border-right: 0;
+    border-left: 0;
+    border-radius: 0;
+  }
+
+  .sectionHeading {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .weekGrid {
+    grid-template-columns: 1fr;
+    gap: 7px;
+  }
+
+  .dayCard {
+    min-height: 0;
+    display: grid;
+    grid-template-columns: minmax(90px, auto) minmax(0, 1fr);
+    gap: 8px 16px;
+    padding: 13px 14px;
+    border-top-width: 1px;
+    border-left: 3px solid var(--plotai-green-light);
+  }
+
+  .day_water {
+    border-left-color: var(--plotai-blue);
+  }
+
+  .day_wait {
+    border-left-color: #557f8b;
+  }
+
+  .day_check {
+    border-left-color: #a98247;
+  }
+
+  .dayCardTop {
+    grid-column: 1 / -1;
+  }
+
+  .dayAmount {
+    margin: 0;
+    font-size: 1rem;
+  }
+
+  .dayCard > p {
+    margin: 0;
+    padding: 0;
+  }
+
+  .methodologyBody dl {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .progressTrack > span {
+    transition: none;
+  }
+
+  .app *,
+  .app *::before,
+  .app *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+@media print {
+  .header,
+  .resultActions {
+    display: none;
+  }
+
+  .app,
+  .resultHero,
+  .weekSection,
+  .methodology {
+    background: #fff;
+    color: #000;
+  }
+
+  .resultShell {
+    width: 100%;
+    padding: 0;
+  }
+
+  .resultHero {
+    border: 1px solid #bbb;
+  }
+
+  .resultHero > p,
+  .resultHeroTop > span,
+  .heroMetrics dt {
+    color: #333;
+  }
+
+  .weekGrid {
+    grid-template-columns: repeat(7, 1fr);
+  }
+}

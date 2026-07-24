@@ -1,79 +1,88 @@
 @import "tailwindcss";
 @import "tw-animate-css";
+@import "maplibre-gl/dist/maplibre-gl.css";
+@import "../node_modules/@watergis/maplibre-gl-terradraw/dist/maplibre-gl-terradraw.css";
 
 :root {
-  --background: oklch(1 0 0);
-  --foreground: oklch(0.145 0 0);
-  --card: oklch(1 0 0);
-  --card-foreground: oklch(0.145 0 0);
-  --popover: oklch(1 0 0);
-  --popover-foreground: oklch(0.145 0 0);
-  --primary: oklch(0.205 0 0);
-  --primary-foreground: oklch(0.985 0 0);
-  --secondary: oklch(0.97 0 0);
-  --secondary-foreground: oklch(0.205 0 0);
-  --muted: oklch(0.97 0 0);
-  --muted-foreground: oklch(0.556 0 0);
-  --accent: oklch(0.97 0 0);
-  --accent-foreground: oklch(0.205 0 0);
+  --background: oklch(0.974 0.009 87);
+  --foreground: oklch(0.18 0.012 100);
+  --card: oklch(0.985 0.006 87);
+  --card-foreground: oklch(0.18 0.012 100);
+  --popover: oklch(0.985 0.006 87);
+  --popover-foreground: oklch(0.18 0.012 100);
+  --primary: oklch(0.31 0.068 151);
+  --primary-foreground: oklch(0.985 0.006 87);
+  --secondary: oklch(0.925 0.02 145);
+  --secondary-foreground: oklch(0.25 0.045 148);
+  --muted: oklch(0.935 0.012 87);
+  --muted-foreground: oklch(0.48 0.02 95);
+  --accent: oklch(0.65 0.055 226);
+  --accent-foreground: oklch(0.16 0.012 100);
   --destructive: oklch(0.577 0.245 27.325);
-  --destructive-foreground: oklch(0.577 0.245 27.325);
-  --border: oklch(0.922 0 0);
-  --input: oklch(0.922 0 0);
-  --ring: oklch(0.708 0 0);
-  --chart-1: oklch(0.646 0.222 41.116);
-  --chart-2: oklch(0.6 0.118 184.704);
-  --chart-3: oklch(0.398 0.07 227.392);
-  --chart-4: oklch(0.828 0.189 84.429);
-  --chart-5: oklch(0.769 0.188 70.08);
-  --radius: 0.625rem;
-  --sidebar: oklch(0.985 0 0);
-  --sidebar-foreground: oklch(0.145 0 0);
-  --sidebar-primary: oklch(0.205 0 0);
-  --sidebar-primary-foreground: oklch(0.985 0 0);
-  --sidebar-accent: oklch(0.97 0 0);
-  --sidebar-accent-foreground: oklch(0.205 0 0);
-  --sidebar-border: oklch(0.922 0 0);
-  --sidebar-ring: oklch(0.708 0 0);
+  --destructive-foreground: oklch(0.985 0.006 87);
+  --border: oklch(0.85 0.018 88);
+  --input: oklch(0.85 0.018 88);
+  --ring: oklch(0.48 0.074 153);
+  --chart-1: oklch(0.52 0.115 150);
+  --chart-2: oklch(0.58 0.075 226);
+  --chart-3: oklch(0.67 0.095 86);
+  --chart-4: oklch(0.45 0.08 154);
+  --chart-5: oklch(0.73 0.065 82);
+  --radius: 0.75rem;
+  --sidebar: oklch(0.985 0.006 87);
+  --sidebar-foreground: oklch(0.18 0.012 100);
+  --sidebar-primary: oklch(0.31 0.068 151);
+  --sidebar-primary-foreground: oklch(0.985 0.006 87);
+  --sidebar-accent: oklch(0.925 0.02 145);
+  --sidebar-accent-foreground: oklch(0.25 0.045 148);
+  --sidebar-border: oklch(0.85 0.018 88);
+  --sidebar-ring: oklch(0.48 0.074 153);
+
+  --plotai-paper: #f3f1e9;
+  --plotai-paper-strong: #eae7dc;
+  --plotai-ink: #171914;
+  --plotai-ink-soft: #51554d;
+  --plotai-green: #173c2c;
+  --plotai-green-deep: #0d2c20;
+  --plotai-green-light: #c8dacd;
+  --plotai-blue: #6e98a8;
+  --plotai-line: rgba(23, 25, 20, 0.16);
+  --plotai-white: #fcfbf7;
 }
 
 .dark {
-  --background: oklch(0.145 0 0);
-  --foreground: oklch(0.985 0 0);
-  --card: oklch(0.145 0 0);
-  --card-foreground: oklch(0.985 0 0);
-  --popover: oklch(0.145 0 0);
-  --popover-foreground: oklch(0.985 0 0);
-  --primary: oklch(0.985 0 0);
-  --primary-foreground: oklch(0.205 0 0);
-  --secondary: oklch(0.269 0 0);
-  --secondary-foreground: oklch(0.985 0 0);
-  --muted: oklch(0.269 0 0);
-  --muted-foreground: oklch(0.708 0 0);
-  --accent: oklch(0.269 0 0);
-  --accent-foreground: oklch(0.985 0 0);
-  --destructive: oklch(0.396 0.141 25.723);
-  --destructive-foreground: oklch(0.637 0.237 25.331);
-  --border: oklch(0.269 0 0);
-  --input: oklch(0.269 0 0);
-  --ring: oklch(0.439 0 0);
-  --chart-1: oklch(0.488 0.243 264.376);
-  --chart-2: oklch(0.696 0.17 162.48);
-  --chart-3: oklch(0.769 0.188 70.08);
-  --chart-4: oklch(0.627 0.265 303.9);
-  --chart-5: oklch(0.645 0.246 16.439);
-  --sidebar: oklch(0.205 0 0);
-  --sidebar-foreground: oklch(0.985 0 0);
-  --sidebar-primary: oklch(0.488 0.243 264.376);
-  --sidebar-primary-foreground: oklch(0.985 0 0);
-  --sidebar-accent: oklch(0.269 0 0);
-  --sidebar-accent-foreground: oklch(0.985 0 0);
-  --sidebar-border: oklch(0.269 0 0);
-  --sidebar-ring: oklch(0.439 0 0);
+  --background: oklch(0.18 0.012 100);
+  --foreground: oklch(0.974 0.009 87);
+  --card: oklch(0.22 0.012 100);
+  --card-foreground: oklch(0.974 0.009 87);
+  --popover: oklch(0.22 0.012 100);
+  --popover-foreground: oklch(0.974 0.009 87);
+  --primary: oklch(0.8 0.052 148);
+  --primary-foreground: oklch(0.22 0.035 150);
+  --secondary: oklch(0.27 0.03 148);
+  --secondary-foreground: oklch(0.95 0.012 87);
+  --muted: oklch(0.27 0.015 100);
+  --muted-foreground: oklch(0.72 0.015 92);
+  --accent: oklch(0.62 0.06 226);
+  --accent-foreground: oklch(0.98 0.006 87);
+  --destructive: oklch(0.6 0.19 24);
+  --destructive-foreground: oklch(0.98 0.006 87);
+  --border: oklch(0.31 0.015 100);
+  --input: oklch(0.31 0.015 100);
+  --ring: oklch(0.66 0.065 151);
+  --sidebar: oklch(0.2 0.012 100);
+  --sidebar-foreground: oklch(0.974 0.009 87);
+  --sidebar-primary: oklch(0.8 0.052 148);
+  --sidebar-primary-foreground: oklch(0.22 0.035 150);
+  --sidebar-accent: oklch(0.27 0.03 148);
+  --sidebar-accent-foreground: oklch(0.95 0.012 87);
+  --sidebar-border: oklch(0.31 0.015 100);
+  --sidebar-ring: oklch(0.66 0.065 151);
 }
 
 @theme inline {
-  /* optional: --font-sans, --font-serif, --font-mono if they are applied in the layout.tsx */
+  --font-sans: var(--font-inter);
+  --font-serif: var(--font-newsreader);
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --color-card: var(--card);
@@ -116,84 +125,2214 @@
   * {
     @apply border-border outline-ring/50;
   }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
   body {
     @apply bg-background text-foreground;
+    font-family: var(--font-inter), Arial, sans-serif;
+  }
+
+  ::selection {
+    background: rgba(110, 152, 168, 0.3);
   }
 }
 
-/* Custom scrollbar */
-::-webkit-scrollbar {
-  width: 6px;
+.plotai-home {
+  background: var(--plotai-paper);
+  color: var(--plotai-ink);
+  overflow: clip;
 }
 
-::-webkit-scrollbar-track {
-  background: #f1f1f1;
+.plotai-home h1,
+.plotai-home h2,
+.plotai-home h3,
+.plotai-home p {
+  margin: 0;
 }
 
-::-webkit-scrollbar-thumb {
-  background: linear-gradient(to bottom, #10b981, #3b82f6);
-  border-radius: 3px;
+.plotai-home a {
+  text-underline-offset: 0.18em;
 }
 
-::-webkit-scrollbar-thumb:hover {
-  background: linear-gradient(to bottom, #059669, #2563eb);
+.plotai-shell {
+  width: min(100% - 80px, 1440px);
+  margin-inline: auto;
 }
 
-/* Smooth scrolling */
-html {
-  scroll-behavior: smooth;
+.skip-link {
+  position: fixed;
+  z-index: 100;
+  top: 12px;
+  left: 12px;
+  transform: translateY(-160%);
+  padding: 11px 16px;
+  border-radius: 999px;
+  background: var(--plotai-white);
+  color: var(--plotai-ink);
+  font-size: 0.82rem;
+  font-weight: 600;
+  transition: transform 180ms ease;
 }
 
-/* Custom gradient text animation */
-@keyframes gradient {
-  0% {
-    background-position: 0% 50%;
+.skip-link:focus {
+  transform: translateY(0);
+}
+
+.plotai-logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--plotai-ink);
+  font-size: 1.15rem;
+  font-weight: 650;
+  letter-spacing: -0.03em;
+}
+
+.plotai-logo--light {
+  color: var(--plotai-white);
+}
+
+.plotai-logo__mark {
+  display: inline-flex;
+  width: 36px;
+  height: 36px;
+  align-items: center;
+  justify-content: center;
+}
+
+.plotai-logo__mark svg {
+  width: 100%;
+  height: 100%;
+}
+
+.plotai-kicker {
+  color: var(--plotai-green);
+  font-size: 0.72rem;
+  font-weight: 650;
+  letter-spacing: 0.11em;
+  line-height: 1.2;
+  text-transform: uppercase;
+}
+
+.plotai-kicker--light {
+  color: rgba(252, 251, 247, 0.72);
+}
+
+.plotai-button {
+  display: inline-flex;
+  min-height: 48px;
+  align-items: center;
+  justify-content: center;
+  gap: 11px;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  padding: 0.82rem 1.25rem;
+  font-size: 0.83rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  line-height: 1;
+  transition:
+    background 180ms ease,
+    color 180ms ease,
+    border-color 180ms ease,
+    transform 180ms ease;
+}
+
+.plotai-button:hover {
+  transform: translateY(-2px);
+}
+
+.plotai-button--glass {
+  border-color: rgba(255, 255, 255, 0.38);
+  background: rgba(16, 24, 20, 0.18);
+  color: var(--plotai-white);
+  backdrop-filter: blur(16px);
+}
+
+.plotai-button--glass:hover {
+  background: var(--plotai-white);
+  color: var(--plotai-ink);
+}
+
+.plotai-button--light {
+  background: var(--plotai-white);
+  color: var(--plotai-ink);
+}
+
+.plotai-button--light:hover {
+  background: var(--plotai-green-light);
+}
+
+.plotai-text-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.plotai-text-link--light {
+  color: var(--plotai-white);
+}
+
+.plotai-outline-link {
+  display: inline-flex;
+  min-height: 45px;
+  align-items: center;
+  gap: 13px;
+  border: 1px solid var(--plotai-ink);
+  border-radius: 999px;
+  padding: 0.7rem 1rem 0.7rem 1.15rem;
+  color: var(--plotai-ink);
+  font-size: 0.82rem;
+  font-weight: 600;
+  transition:
+    background 180ms ease,
+    color 180ms ease;
+}
+
+.plotai-outline-link:hover {
+  background: var(--plotai-ink);
+  color: var(--plotai-white);
+}
+
+.plotai-home :is(a, button, summary, [tabindex]):focus-visible {
+  outline: 3px solid var(--plotai-blue);
+  outline-offset: 4px;
+}
+
+[data-reveal] {
+  opacity: 0;
+  transform: translateY(34px);
+  transition:
+    opacity 700ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 700ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+[data-reveal].is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.plotai-hero {
+  position: relative;
+  min-height: max(720px, 100svh);
+  overflow: hidden;
+  background: #263429;
+  color: var(--plotai-white);
+}
+
+.plotai-hero__video,
+.plotai-hero__scrim {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.plotai-hero__video {
+  object-fit: cover;
+  object-position: 54% center;
+  scale: 1.01;
+}
+
+.plotai-hero__scrim {
+  background:
+    linear-gradient(180deg, rgba(8, 18, 13, 0.52) 0%, rgba(8, 18, 13, 0.06) 36%, rgba(8, 18, 13, 0.78) 100%),
+    linear-gradient(90deg, rgba(8, 18, 13, 0.38), rgba(8, 18, 13, 0.02) 58%);
+}
+
+.plotai-header {
+  position: absolute;
+  z-index: 3;
+  top: 0;
+  right: 0;
+  left: 0;
+  display: grid;
+  width: min(100% - 80px, 1440px);
+  min-height: 104px;
+  align-items: center;
+  margin-inline: auto;
+  grid-template-columns: 1fr auto 1fr;
+}
+
+.plotai-header__brand {
+  justify-self: start;
+}
+
+.plotai-header__nav {
+  display: flex;
+  align-items: center;
+  gap: 2rem;
+  color: rgba(252, 251, 247, 0.82);
+  font-size: 0.78rem;
+  font-weight: 500;
+}
+
+.plotai-header__nav a {
+  transition: color 160ms ease;
+}
+
+.plotai-header__nav a:hover {
+  color: var(--plotai-white);
+}
+
+.plotai-header__cta {
+  justify-self: end;
+}
+
+.plotai-header__cta-mobile {
+  display: none;
+}
+
+.plotai-hero__content {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  width: min(100% - 80px, 1440px);
+  min-height: max(720px, 100svh);
+  flex-direction: column;
+  justify-content: flex-end;
+  margin-inline: auto;
+  padding: 150px 0 52px;
+}
+
+.plotai-hero__content h1 {
+  display: flex;
+  flex-direction: column;
+  margin-top: 1.1rem;
+  font-family: var(--font-newsreader), Georgia, serif;
+  font-size: clamp(4.4rem, 8.3vw, 8rem);
+  font-weight: 350;
+  letter-spacing: -0.062em;
+  line-height: 0.82;
+}
+
+.plotai-hero__content h1 span {
+  color: rgba(252, 251, 247, 0.83);
+  font-style: italic;
+}
+
+.plotai-hero__bottom {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 2rem;
+  margin-top: 2.2rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.38);
+}
+
+.plotai-hero__bottom > p {
+  max-width: 630px;
+  color: rgba(252, 251, 247, 0.88);
+  font-family: var(--font-newsreader), Georgia, serif;
+  font-size: clamp(1.15rem, 1.8vw, 1.65rem);
+  letter-spacing: -0.025em;
+  line-height: 1.24;
+}
+
+.plotai-hero__actions {
+  display: flex;
+  align-items: center;
+  gap: 1.6rem;
+  flex-shrink: 0;
+}
+
+.plotai-recognition {
+  padding: 118px 0 96px;
+  background: var(--plotai-paper);
+}
+
+.plotai-recognition__intro {
+  display: grid;
+  align-items: end;
+  grid-template-columns: 1.2fr 0.8fr;
+  column-gap: 8%;
+}
+
+.plotai-recognition__intro .plotai-kicker {
+  grid-column: 1 / -1;
+  margin-bottom: 1.3rem;
+}
+
+.plotai-recognition__intro h2 {
+  display: flex;
+  flex-direction: column;
+  font-family: var(--font-newsreader), Georgia, serif;
+  font-size: clamp(3.2rem, 6vw, 6.4rem);
+  font-weight: 360;
+  letter-spacing: -0.055em;
+  line-height: 0.9;
+}
+
+.plotai-recognition__intro h2 span {
+  color: var(--plotai-green);
+  font-style: italic;
+}
+
+.plotai-recognition__intro > p:last-child {
+  max-width: 480px;
+  padding-bottom: 0.5rem;
+  color: var(--plotai-ink-soft);
+  font-family: var(--font-newsreader), Georgia, serif;
+  font-size: 1.28rem;
+  letter-spacing: -0.018em;
+  line-height: 1.36;
+}
+
+.plotai-logo-grid {
+  display: grid;
+  margin-top: 86px;
+  border-top: 1px solid var(--plotai-line);
+  border-left: 1px solid var(--plotai-line);
+  grid-template-columns: repeat(4, 1fr);
+}
+
+.plotai-logo-card {
+  display: flex;
+  min-height: 155px;
+  align-items: center;
+  justify-content: center;
+  padding: 34px;
+  border-right: 1px solid var(--plotai-line);
+  border-bottom: 1px solid var(--plotai-line);
+}
+
+.plotai-logo-card img {
+  width: auto;
+  max-width: 88%;
+  max-height: 60px;
+  object-fit: contain;
+  filter: grayscale(1);
+  opacity: 0.74;
+  transition:
+    filter 200ms ease,
+    opacity 200ms ease,
+    transform 200ms ease;
+}
+
+.plotai-logo-card:hover img {
+  transform: scale(1.025);
+  filter: grayscale(0);
+  opacity: 1;
+}
+
+.plotai-manifesto {
+  display: flex;
+  min-height: 900px;
+  align-items: center;
+  background:
+    radial-gradient(circle at 85% 20%, rgba(110, 152, 168, 0.12), transparent 32%),
+    var(--plotai-paper-strong);
+}
+
+.plotai-manifesto__inner {
+  padding-block: 130px;
+}
+
+.plotai-manifesto h2 {
+  display: flex;
+  max-width: 1050px;
+  flex-direction: column;
+  margin-top: 2rem;
+  font-family: var(--font-newsreader), Georgia, serif;
+  font-size: clamp(4.3rem, 9vw, 9.4rem);
+  font-weight: 340;
+  letter-spacing: -0.068em;
+  line-height: 0.78;
+}
+
+.plotai-manifesto h2 span {
+  margin-left: 13%;
+  color: var(--plotai-green);
+  font-style: italic;
+}
+
+.plotai-manifesto__copy {
+  max-width: 650px;
+  margin: 4.5rem 0 2.2rem auto !important;
+  color: var(--plotai-ink-soft);
+  font-family: var(--font-newsreader), Georgia, serif;
+  font-size: clamp(1.2rem, 1.8vw, 1.6rem);
+  letter-spacing: -0.02em;
+  line-height: 1.4;
+}
+
+.plotai-manifesto .plotai-outline-link {
+  margin-left: calc(100% - 650px);
+}
+
+.plotai-system {
+  padding: 126px 0 140px;
+  background: var(--plotai-green-deep);
+  color: var(--plotai-white);
+}
+
+.plotai-system__header {
+  display: grid;
+  align-items: end;
+  grid-template-columns: 1fr 0.6fr;
+  gap: 8%;
+}
+
+.plotai-system__header h2 {
+  display: flex;
+  flex-direction: column;
+  margin-top: 1.5rem;
+  font-family: var(--font-newsreader), Georgia, serif;
+  font-size: clamp(3.5rem, 6.4vw, 6.8rem);
+  font-weight: 350;
+  letter-spacing: -0.06em;
+  line-height: 0.86;
+}
+
+.plotai-system__header h2 span {
+  color: var(--plotai-green-light);
+  font-style: italic;
+}
+
+.plotai-system__header > p {
+  max-width: 480px;
+  padding-bottom: 0.4rem;
+  color: rgba(252, 251, 247, 0.66);
+  font-family: var(--font-newsreader), Georgia, serif;
+  font-size: 1.2rem;
+  line-height: 1.45;
+}
+
+.plotai-system__body {
+  display: grid;
+  align-items: stretch;
+  margin-top: 96px;
+  grid-template-columns: minmax(0, 1.05fr) minmax(420px, 0.95fr);
+}
+
+.plotai-system__visual {
+  position: sticky;
+  top: 24px;
+  height: min(76vh, 680px);
+  min-height: 520px;
+  align-self: start;
+  overflow: hidden;
+  border-radius: 18px 0 0 18px;
+  background: #050805;
+}
+
+.plotai-system__visual::after {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, transparent 55%, rgba(4, 12, 8, 0.7));
+  content: "";
+  pointer-events: none;
+}
+
+.plotai-system__visual img {
+  object-fit: cover;
+}
+
+.plotai-system__visual-label {
+  position: absolute;
+  z-index: 2;
+  right: 20px;
+  bottom: 20px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  border-radius: 999px;
+  padding: 10px 13px;
+  background: rgba(5, 12, 8, 0.52);
+  color: var(--plotai-white);
+  font-size: 0.74rem;
+  backdrop-filter: blur(12px);
+}
+
+.plotai-system__steps {
+  margin: 0;
+  padding: 0;
+  border-top: 1px solid rgba(255, 255, 255, 0.2);
+  list-style: none;
+}
+
+.plotai-system__steps li {
+  display: grid;
+  min-height: 165px;
+  padding: 28px 30px;
+  border-right: 1px solid rgba(255, 255, 255, 0.2);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+  grid-template-columns: 62px 1fr;
+  gap: 18px;
+}
+
+.plotai-system__steps li > span {
+  color: var(--plotai-green-light);
+  font-size: 0.74rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+}
+
+.plotai-system__steps h3 {
+  font-family: var(--font-newsreader), Georgia, serif;
+  font-size: 1.65rem;
+  font-weight: 400;
+  letter-spacing: -0.032em;
+  line-height: 1.08;
+}
+
+.plotai-system__steps p {
+  max-width: 480px;
+  margin-top: 0.8rem;
+  color: rgba(252, 251, 247, 0.62);
+  font-size: 0.88rem;
+  line-height: 1.6;
+}
+
+.plotai-stories {
+  padding: 130px 0 150px;
+  background: var(--plotai-paper);
+}
+
+.plotai-section-heading {
+  display: grid;
+  align-items: end;
+  grid-template-columns: 0.55fr 1fr;
+  gap: 6%;
+  padding-bottom: 70px;
+  border-bottom: 1px solid var(--plotai-line);
+}
+
+.plotai-section-heading h2 {
+  max-width: 850px;
+  font-family: var(--font-newsreader), Georgia, serif;
+  font-size: clamp(3rem, 5.6vw, 5.8rem);
+  font-weight: 350;
+  letter-spacing: -0.055em;
+  line-height: 0.94;
+}
+
+.plotai-story-list {
+  display: flex;
+  flex-direction: column;
+  gap: 132px;
+  padding-top: 100px;
+}
+
+.plotai-story {
+  display: grid;
+  align-items: center;
+  grid-template-columns: minmax(0, 1.12fr) minmax(330px, 0.88fr);
+  gap: clamp(50px, 7vw, 120px);
+}
+
+.plotai-story--reverse {
+  grid-template-columns: minmax(330px, 0.88fr) minmax(0, 1.12fr);
+}
+
+.plotai-story--reverse .plotai-story__media {
+  order: 2;
+}
+
+.plotai-story__media {
+  position: relative;
+  min-height: 520px;
+  overflow: hidden;
+  border: 1px solid var(--plotai-line);
+  border-radius: 16px;
+  background: #0b1410;
+  box-shadow: 0 30px 80px rgba(24, 31, 25, 0.1);
+}
+
+.plotai-story__media img {
+  object-fit: cover;
+  transition: transform 800ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.plotai-story__media:hover img {
+  transform: scale(1.018);
+}
+
+.plotai-story__number {
+  position: absolute;
+  z-index: 2;
+  top: 18px;
+  left: 18px;
+  border-radius: 999px;
+  padding: 8px 11px;
+  background: rgba(252, 251, 247, 0.88);
+  color: var(--plotai-ink);
+  font-size: 0.68rem;
+  font-weight: 700;
+  backdrop-filter: blur(8px);
+}
+
+.plotai-story__copy {
+  max-width: 520px;
+}
+
+.plotai-story__icon {
+  display: inline-flex;
+  width: 54px;
+  height: 54px;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 2rem;
+  border: 1px solid var(--plotai-line);
+  border-radius: 50%;
+  color: var(--plotai-green);
+}
+
+.plotai-story__copy h3 {
+  margin-top: 1.1rem;
+  font-family: var(--font-newsreader), Georgia, serif;
+  font-size: clamp(2.6rem, 4.4vw, 4.8rem);
+  font-weight: 360;
+  letter-spacing: -0.055em;
+  line-height: 0.94;
+}
+
+.plotai-story__copy > p:last-child {
+  max-width: 480px;
+  margin-top: 1.8rem;
+  color: var(--plotai-ink-soft);
+  font-size: 0.95rem;
+  line-height: 1.75;
+}
+
+.plotai-facts {
+  padding: 118px 0 126px;
+  background: #dfe8df;
+  color: var(--plotai-green-deep);
+}
+
+.plotai-facts .plotai-shell {
+  display: grid;
+  grid-template-columns: 0.72fr 1.28fr;
+  gap: 8%;
+}
+
+.plotai-facts__intro {
+  max-width: 430px;
+}
+
+.plotai-facts__intro h2 {
+  margin-top: 1.2rem;
+  font-family: var(--font-newsreader), Georgia, serif;
+  font-size: clamp(3.3rem, 5.2vw, 5.6rem);
+  font-weight: 350;
+  letter-spacing: -0.06em;
+  line-height: 0.88;
+}
+
+.plotai-facts__intro > p:last-child {
+  margin-top: 1.8rem;
+  color: rgba(13, 44, 32, 0.68);
+  font-size: 0.9rem;
+  line-height: 1.7;
+}
+
+.plotai-facts__grid {
+  display: grid;
+  margin: 0;
+  border-top: 1px solid rgba(13, 44, 32, 0.22);
+  border-left: 1px solid rgba(13, 44, 32, 0.22);
+  grid-template-columns: 1fr 1fr;
+}
+
+.plotai-facts__grid > div {
+  display: flex;
+  min-height: 225px;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 26px;
+  border-right: 1px solid rgba(13, 44, 32, 0.22);
+  border-bottom: 1px solid rgba(13, 44, 32, 0.22);
+}
+
+.plotai-facts__grid dt {
+  font-size: 0.72rem;
+  font-weight: 650;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.plotai-facts__grid dd {
+  margin: 0;
+  font-family: var(--font-newsreader), Georgia, serif;
+  font-size: clamp(2.8rem, 5vw, 5.4rem);
+  font-weight: 360;
+  letter-spacing: -0.065em;
+  line-height: 0.9;
+}
+
+.plotai-walkthrough {
+  padding: 126px 0 112px;
+  background: var(--plotai-ink);
+  color: var(--plotai-white);
+}
+
+.plotai-walkthrough__header {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  gap: 2rem;
+}
+
+.plotai-walkthrough__header h2 {
+  max-width: 850px;
+  margin-top: 1.2rem;
+  font-family: var(--font-newsreader), Georgia, serif;
+  font-size: clamp(3.2rem, 6vw, 6.4rem);
+  font-weight: 350;
+  letter-spacing: -0.06em;
+  line-height: 0.88;
+}
+
+.plotai-carousel-controls {
+  display: flex;
+  gap: 10px;
+}
+
+.plotai-carousel-controls button {
+  display: inline-flex;
+  width: 50px;
+  height: 50px;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  border-radius: 50%;
+  color: var(--plotai-white);
+  transition:
+    background 180ms ease,
+    color 180ms ease;
+}
+
+.plotai-carousel-controls button:hover {
+  background: var(--plotai-white);
+  color: var(--plotai-ink);
+}
+
+.plotai-carousel {
+  display: flex;
+  width: calc(100vw - max(40px, (100vw - 1440px) / 2));
+  gap: 22px;
+  margin-top: 72px;
+  overflow-x: auto;
+  overscroll-behavior-inline: contain;
+  padding-right: 40px;
+  padding-bottom: 14px;
+  scroll-padding-inline: 0;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+}
+
+.plotai-carousel::-webkit-scrollbar {
+  display: none;
+}
+
+.plotai-slide {
+  display: grid;
+  min-width: min(1040px, 78vw);
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: 16px;
+  background: #22251f;
+  grid-template-rows: minmax(420px, 62vh) auto;
+  scroll-snap-align: start;
+}
+
+.plotai-slide__media {
+  position: relative;
+  overflow: hidden;
+  background: #070907;
+}
+
+.plotai-slide__media img {
+  object-fit: cover;
+}
+
+.plotai-slide__copy {
+  display: grid;
+  align-items: baseline;
+  padding: 26px 30px 30px;
+  grid-template-columns: 90px minmax(200px, 0.75fr) 1fr;
+  gap: 24px;
+}
+
+.plotai-slide__copy > span {
+  color: rgba(252, 251, 247, 0.52);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+}
+
+.plotai-slide__copy h3 {
+  font-family: var(--font-newsreader), Georgia, serif;
+  font-size: 1.85rem;
+  font-weight: 400;
+  letter-spacing: -0.035em;
+}
+
+.plotai-slide__copy p {
+  max-width: 450px;
+  color: rgba(252, 251, 247, 0.58);
+  font-size: 0.84rem;
+  line-height: 1.55;
+}
+
+.plotai-carousel-pagination {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  margin-top: 26px;
+}
+
+.plotai-carousel-pagination button {
+  width: 30px;
+  height: 3px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.24);
+  transition:
+    width 200ms ease,
+    background 200ms ease;
+}
+
+.plotai-carousel-pagination button.is-active {
+  width: 62px;
+  background: var(--plotai-white);
+}
+
+.plotai-faq {
+  padding: 126px 0 140px;
+  background: var(--plotai-green-deep);
+  color: var(--plotai-white);
+}
+
+.plotai-faq__layout {
+  display: grid;
+  grid-template-columns: 0.7fr 1.3fr;
+  gap: 9%;
+}
+
+.plotai-faq__title {
+  position: sticky;
+  top: 40px;
+  align-self: start;
+}
+
+.plotai-faq__title h2 {
+  max-width: 540px;
+  margin: 1.3rem 0 2.2rem;
+  font-family: var(--font-newsreader), Georgia, serif;
+  font-size: clamp(3.3rem, 5.4vw, 5.8rem);
+  font-weight: 350;
+  letter-spacing: -0.06em;
+  line-height: 0.9;
+}
+
+.plotai-faq__items {
+  border-top: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.plotai-faq details {
+  padding: 26px 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.plotai-faq summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  cursor: pointer;
+  font-family: var(--font-newsreader), Georgia, serif;
+  font-size: clamp(1.35rem, 2vw, 1.85rem);
+  letter-spacing: -0.025em;
+  list-style: none;
+}
+
+.plotai-faq summary::-webkit-details-marker {
+  display: none;
+}
+
+.plotai-faq summary svg {
+  flex-shrink: 0;
+  transition: transform 180ms ease;
+}
+
+.plotai-faq details[open] summary svg {
+  transform: rotate(180deg);
+}
+
+.plotai-faq details > p {
+  max-width: 670px;
+  padding: 18px 58px 4px 0;
+  color: rgba(252, 251, 247, 0.62);
+  font-size: 0.9rem;
+  line-height: 1.7;
+}
+
+.plotai-closing {
+  position: relative;
+  display: flex;
+  min-height: 780px;
+  align-items: flex-end;
+  overflow: hidden;
+  color: var(--plotai-white);
+}
+
+.plotai-closing__image,
+.plotai-closing__overlay {
+  position: absolute;
+  inset: 0;
+}
+
+.plotai-closing__image img {
+  object-fit: cover;
+  object-position: center;
+}
+
+.plotai-closing__overlay {
+  background: linear-gradient(180deg, rgba(7, 16, 11, 0.18), rgba(7, 16, 11, 0.78));
+}
+
+.plotai-closing__content {
+  position: relative;
+  z-index: 2;
+  padding-bottom: 70px;
+}
+
+.plotai-closing h2 {
+  display: flex;
+  max-width: 1050px;
+  flex-direction: column;
+  margin: 1.4rem 0 2.5rem;
+  font-family: var(--font-newsreader), Georgia, serif;
+  font-size: clamp(4rem, 7.7vw, 8rem);
+  font-weight: 340;
+  letter-spacing: -0.065em;
+  line-height: 0.82;
+}
+
+.plotai-closing h2 span {
+  color: rgba(252, 251, 247, 0.8);
+  font-style: italic;
+}
+
+.plotai-footer {
+  padding: 82px 0 28px;
+  background: var(--plotai-paper);
+}
+
+.plotai-footer__top {
+  display: grid;
+  padding-bottom: 72px;
+  grid-template-columns: 1fr 0.78fr;
+  gap: 8%;
+}
+
+.plotai-footer__brand > p {
+  max-width: 440px;
+  margin-top: 1.6rem;
+  color: var(--plotai-ink-soft);
+  font-family: var(--font-newsreader), Georgia, serif;
+  font-size: 1.22rem;
+  line-height: 1.45;
+}
+
+.plotai-footer__nav {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 3rem;
+}
+
+.plotai-footer__nav > div {
+  display: flex;
+  flex-direction: column;
+  gap: 0.82rem;
+}
+
+.plotai-footer__nav p {
+  margin-bottom: 0.45rem;
+  color: var(--plotai-ink-soft);
+  font-size: 0.7rem;
+  font-weight: 650;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.plotai-footer__nav a {
+  width: fit-content;
+  font-family: var(--font-newsreader), Georgia, serif;
+  font-size: 1.2rem;
+  letter-spacing: -0.02em;
+}
+
+.plotai-footer__nav a:hover {
+  color: var(--plotai-green);
+}
+
+.plotai-footer__bottom {
+  display: grid;
+  align-items: center;
+  padding-top: 24px;
+  border-top: 1px solid var(--plotai-line);
+  color: var(--plotai-ink-soft);
+  font-size: 0.7rem;
+  grid-template-columns: 1fr;
+  gap: 2rem;
+}
+
+.plotai-footer__bottom span {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+}
+
+@media (max-width: 1080px) {
+  .plotai-shell,
+  .plotai-header,
+  .plotai-hero__content {
+    width: calc(100% - 48px);
   }
-  50% {
-    background-position: 100% 50%;
+
+  .plotai-system__body {
+    grid-template-columns: minmax(0, 1fr) minmax(360px, 0.9fr);
   }
-  100% {
-    background-position: 0% 50%;
+
+  .plotai-story__media {
+    min-height: 440px;
+  }
+
+  .plotai-carousel {
+    width: calc(100vw - 24px);
+  }
+
+  .plotai-slide {
+    min-width: 84vw;
   }
 }
 
-.animate-gradient {
-  background-size: 200% 200%;
-  animation: gradient 3s ease infinite;
+@media (max-width: 860px) {
+  .plotai-header {
+    grid-template-columns: 1fr auto;
+  }
+
+  .plotai-header__nav {
+    display: none;
+  }
+
+  .plotai-hero__content h1 {
+    font-size: clamp(4rem, 12vw, 6.2rem);
+  }
+
+  .plotai-hero__bottom {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .plotai-recognition__intro,
+  .plotai-system__header,
+  .plotai-section-heading,
+  .plotai-facts .plotai-shell,
+  .plotai-faq__layout {
+    grid-template-columns: 1fr;
+  }
+
+  .plotai-recognition__intro > p:last-child,
+  .plotai-system__header > p {
+    max-width: 600px;
+    margin-top: 2rem;
+  }
+
+  .plotai-logo-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .plotai-manifesto .plotai-outline-link,
+  .plotai-manifesto h2 span {
+    margin-left: 0;
+  }
+
+  .plotai-manifesto__copy {
+    margin-left: 0 !important;
+  }
+
+  .plotai-system__body {
+    grid-template-columns: 1fr;
+  }
+
+  .plotai-system__visual {
+    position: relative;
+    top: 0;
+    height: 55vw;
+    min-height: 390px;
+    border-radius: 16px 16px 0 0;
+  }
+
+  .plotai-system__steps {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .plotai-system__steps li {
+    min-height: 220px;
+  }
+
+  .plotai-story,
+  .plotai-story--reverse {
+    grid-template-columns: 1fr;
+    gap: 42px;
+  }
+
+  .plotai-story--reverse .plotai-story__media {
+    order: 0;
+  }
+
+  .plotai-story__copy {
+    max-width: 650px;
+  }
+
+  .plotai-facts__grid {
+    margin-top: 60px;
+  }
+
+  .plotai-faq__title {
+    position: relative;
+    top: 0;
+    margin-bottom: 60px;
+  }
+
+  .plotai-footer__bottom {
+    grid-template-columns: 1fr auto;
+  }
+
+  .plotai-footer__credit {
+    display: none;
+  }
 }
 
-/* Custom scroll animation for endorsement logos */
-@keyframes scroll {
-  0% {
-    transform: translateX(0);
+@media (max-width: 620px) {
+  .plotai-shell,
+  .plotai-header,
+  .plotai-hero__content {
+    width: calc(100% - 40px);
   }
-  100% {
+
+  .plotai-logo {
+    font-size: 1rem;
+  }
+
+  .plotai-logo__mark {
+    width: 33px;
+    height: 33px;
+  }
+
+  .plotai-header {
+    min-height: 80px;
+  }
+
+  .plotai-header__cta {
+    min-height: 42px;
+    padding: 0.68rem 0.9rem;
+  }
+
+  .plotai-header__cta-desktop {
+    display: none;
+  }
+
+  .plotai-header__cta-mobile {
+    display: inline;
+  }
+
+  .plotai-hero {
+    min-height: max(700px, 100svh);
+  }
+
+  .plotai-hero__video {
+    object-position: 62% center;
+  }
+
+  .plotai-hero__content {
+    min-height: max(700px, 100svh);
+    padding: 118px 0 28px;
+  }
+
+  .plotai-hero__content h1 {
+    margin-top: 0.8rem;
+    font-size: clamp(3.35rem, 15.6vw, 4.7rem);
+    line-height: 0.86;
+  }
+
+  .plotai-hero__bottom {
+    gap: 1.5rem;
+    margin-top: 1.6rem;
+    padding-top: 1.15rem;
+  }
+
+  .plotai-hero__bottom > p {
+    font-size: 1.08rem;
+    line-height: 1.32;
+  }
+
+  .plotai-hero__actions {
+    width: 100%;
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 1.1rem;
+  }
+
+  .plotai-hero__actions .plotai-button {
+    width: 100%;
+  }
+
+  .plotai-recognition {
+    padding: 84px 0 78px;
+  }
+
+  .plotai-recognition__intro h2 {
+    font-size: clamp(3.1rem, 15vw, 4.5rem);
+  }
+
+  .plotai-recognition__intro > p:last-child {
+    font-size: 1.1rem;
+  }
+
+  .plotai-logo-grid {
+    margin-top: 56px;
+  }
+
+  .plotai-logo-card {
+    min-height: 112px;
+    padding: 22px 16px;
+  }
+
+  .plotai-logo-card img {
+    max-height: 42px;
+  }
+
+  .plotai-manifesto {
+    min-height: 760px;
+  }
+
+  .plotai-manifesto__inner {
+    padding-block: 100px;
+  }
+
+  .plotai-manifesto h2 {
+    margin-top: 1.4rem;
+    font-size: clamp(3.65rem, 18vw, 5rem);
+    line-height: 0.82;
+  }
+
+  .plotai-manifesto__copy {
+    margin-top: 3.2rem !important;
+    font-size: 1.12rem;
+  }
+
+  .plotai-system,
+  .plotai-stories,
+  .plotai-facts,
+  .plotai-walkthrough,
+  .plotai-faq {
+    padding-top: 88px;
+    padding-bottom: 96px;
+  }
+
+  .plotai-system__header h2,
+  .plotai-walkthrough__header h2,
+  .plotai-faq__title h2 {
+    font-size: clamp(3.2rem, 15vw, 4.5rem);
+  }
+
+  .plotai-system__body {
+    margin-top: 56px;
+  }
+
+  .plotai-system__visual {
+    height: 70vw;
+    min-height: 290px;
+  }
+
+  .plotai-system__steps {
+    grid-template-columns: 1fr;
+  }
+
+  .plotai-system__steps li {
+    min-height: 0;
+    padding: 25px 20px;
+    grid-template-columns: 46px 1fr;
+  }
+
+  .plotai-system__steps h3 {
+    font-size: 1.45rem;
+  }
+
+  .plotai-section-heading {
+    gap: 1.4rem;
+    padding-bottom: 46px;
+  }
+
+  .plotai-section-heading h2 {
+    font-size: clamp(3rem, 14.2vw, 4.3rem);
+  }
+
+  .plotai-story-list {
+    gap: 90px;
+    padding-top: 68px;
+  }
+
+  .plotai-story {
+    gap: 34px;
+  }
+
+  .plotai-story__media {
+    min-height: 0;
+    aspect-ratio: 16 / 10;
+  }
+
+  .plotai-story__icon {
+    width: 48px;
+    height: 48px;
+    margin-bottom: 1.6rem;
+  }
+
+  .plotai-story__copy h3 {
+    font-size: clamp(2.65rem, 13vw, 3.7rem);
+  }
+
+  .plotai-story__copy > p:last-child {
+    margin-top: 1.3rem;
+    font-size: 0.88rem;
+  }
+
+  .plotai-facts__intro h2 {
+    font-size: clamp(3.1rem, 15vw, 4.4rem);
+  }
+
+  .plotai-facts__grid {
+    margin-top: 46px;
+  }
+
+  .plotai-facts__grid > div {
+    min-height: 160px;
+    padding: 18px;
+  }
+
+  .plotai-facts__grid dd {
+    font-size: clamp(2.2rem, 10vw, 3.3rem);
+  }
+
+  .plotai-walkthrough__header {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .plotai-carousel-controls {
+    align-self: flex-end;
+  }
+
+  .plotai-carousel {
+    width: calc(100vw - 20px);
+    gap: 12px;
+    margin-top: 48px;
+    padding-right: 20px;
+  }
+
+  .plotai-slide {
+    min-width: calc(100vw - 52px);
+    grid-template-rows: auto auto;
+  }
+
+  .plotai-slide__media {
+    aspect-ratio: 16 / 10;
+  }
+
+  .plotai-slide__copy {
+    padding: 20px;
+    grid-template-columns: 1fr;
+    gap: 9px;
+  }
+
+  .plotai-slide__copy h3 {
+    font-size: 1.55rem;
+  }
+
+  .plotai-faq__title {
+    margin-bottom: 46px;
+  }
+
+  .plotai-faq details {
+    padding: 22px 0;
+  }
+
+  .plotai-faq summary {
+    font-size: 1.3rem;
+  }
+
+  .plotai-faq details > p {
+    padding-right: 16px;
+  }
+
+  .plotai-closing {
+    min-height: 690px;
+  }
+
+  .plotai-closing__image img {
+    object-position: 59% center;
+  }
+
+  .plotai-closing__content {
+    padding-bottom: 42px;
+  }
+
+  .plotai-closing h2 {
+    margin-bottom: 2rem;
+    font-size: clamp(3.65rem, 17vw, 5rem);
+  }
+
+  .plotai-footer {
+    padding-top: 64px;
+  }
+
+  .plotai-footer__top {
+    grid-template-columns: 1fr;
+    gap: 52px;
+    padding-bottom: 54px;
+  }
+
+  .plotai-footer__nav {
+    gap: 2rem;
+  }
+
+  .plotai-footer__bottom {
+    align-items: flex-start;
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+  }
+
+  .plotai-hero__video {
+    display: none;
+  }
+
+  [data-reveal] {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* PlotAI homepage, simplified Nexa-inspired composition */
+.plotai-home {
+  overflow: visible;
+}
+
+.plotai-header {
+  grid-template-columns: 1fr auto;
+}
+
+.plotai-hero__content h1 {
+  max-width: 1180px;
+  margin-top: 0;
+  font-size: clamp(4.2rem, 7.3vw, 7.35rem);
+  line-height: 0.86;
+}
+
+.plotai-hero__bottom {
+  align-items: center;
+  margin-top: 2.75rem;
+  padding-top: 1.35rem;
+}
+
+.plotai-hero__bottom > p {
+  max-width: 560px;
+  font-size: clamp(1.08rem, 1.45vw, 1.35rem);
+  line-height: 1.3;
+}
+
+.plotai-hero__actions {
+  gap: 1.75rem;
+}
+
+.plotai-recognition {
+  position: relative;
+  overflow: hidden;
+  padding: 0;
+  background: var(--plotai-paper);
+}
+
+.plotai-marquee {
+  display: flex;
+  min-height: 220px;
+  align-items: center;
+  overflow: hidden;
+}
+
+.plotai-marquee__track {
+  display: flex;
+  width: max-content;
+  animation: plotai-marquee 26s linear infinite;
+  will-change: transform;
+}
+
+.plotai-marquee__group {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 80px;
+  padding-right: 80px;
+}
+
+.plotai-marquee__logo {
+  width: auto;
+  max-width: 230px;
+  height: auto;
+  max-height: 58px;
+  object-fit: contain;
+  filter: grayscale(1) contrast(0.82);
+  opacity: 0.72;
+}
+
+.plotai-marquee__logo--challenge {
+  width: 220px;
+}
+
+.plotai-marquee__logo--congress {
+  width: 190px;
+}
+
+.plotai-marquee__logo--sno {
+  width: 205px;
+}
+
+.plotai-marquee__logo--lambert {
+  width: 200px;
+}
+
+@keyframes plotai-marquee {
+  to {
     transform: translateX(-50%);
   }
 }
 
-.animate-scroll {
-  animation: scroll 20s linear infinite;
+.plotai-statement {
+  position: relative;
+  height: 280svh;
+  background: var(--plotai-paper-strong);
 }
 
-.animate-scroll:hover {
-  animation-play-state: paused;
+.plotai-statement__stage {
+  position: sticky;
+  top: 0;
+  display: grid;
+  height: 100svh;
+  min-height: 640px;
+  place-items: center;
+  overflow: hidden;
 }
 
-/* Mobile announcement banner scroll animation */
-@keyframes scroll-mobile {
-  0% {
-    transform: translateX(100%);
+.plotai-statement__composition {
+  width: min(100% - 80px, 1180px);
+}
+
+.plotai-statement__meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-bottom: 18px;
+  border-bottom: 1px solid rgba(23, 25, 20, 0.24);
+  color: var(--plotai-ink-soft);
+  font-size: 0.68rem;
+  font-weight: 650;
+  letter-spacing: 0.12em;
+  line-height: 1;
+}
+
+.plotai-statement__meta span:last-child::before {
+  content: "/ ";
+}
+
+.plotai-statement h2 {
+  display: flex;
+  flex-direction: column;
+  gap: 0.04em;
+  margin-top: 34px;
+  font-family: var(--font-newsreader), Georgia, serif;
+  font-size: clamp(3.5rem, 5.6vw, 5.85rem);
+  font-weight: 350;
+  letter-spacing: -0.052em;
+  line-height: 0.96;
+}
+
+.plotai-statement h2 span {
+  margin-left: 0;
+  color: #aaa79d;
+  transition: color 300ms ease;
+}
+
+.plotai-statement h2 span.is-active {
+  color: var(--plotai-ink);
+}
+
+.plotai-statement h2 span.is-current {
+  color: var(--plotai-ink);
+}
+
+.plotai-statement__footer {
+  display: flex;
+  min-height: 48px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 32px;
+  margin-top: 42px;
+}
+
+.plotai-statement__progress {
+  width: min(42vw, 430px);
+  height: 1px;
+  overflow: hidden;
+  background: rgba(23, 25, 20, 0.2);
+}
+
+.plotai-statement__progress span {
+  display: block;
+  height: 100%;
+  background: var(--plotai-green);
+  transition: width 100ms linear;
+}
+
+.plotai-statement__link {
+  flex: none;
+  margin: 0;
+}
+
+.plotai-stories {
+  padding: 148px 0 164px;
+  background: var(--plotai-paper);
+}
+
+.plotai-story-list {
+  display: flex;
+  flex-direction: column;
+  gap: 140px;
+  padding-top: 0;
+}
+
+.plotai-story {
+  display: grid;
+  min-height: 438px;
+  align-items: center;
+  grid-template-columns: minmax(0, 608px) minmax(300px, 608px);
+  justify-content: space-between;
+  gap: clamp(60px, 8vw, 120px);
+}
+
+.plotai-story--reverse {
+  grid-template-columns: minmax(300px, 608px) minmax(0, 608px);
+}
+
+.plotai-story--reverse .plotai-story__media {
+  order: 2;
+}
+
+.plotai-story__media {
+  position: relative;
+  display: grid;
+  min-height: 438px;
+  place-items: center;
+  overflow: hidden;
+  border: 0;
+  border-radius: 28px;
+  padding: 30px;
+  background: var(--plotai-green-deep);
+  box-shadow: none;
+}
+
+.plotai-story__frame {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+  border-radius: 15px;
+  aspect-ratio: 16 / 9;
+  background: #eef0eb;
+}
+
+.plotai-story__frame img {
+  object-fit: cover;
+  transition: none;
+}
+
+.plotai-story__media:hover img {
+  transform: none;
+}
+
+.plotai-story__copy {
+  max-width: 500px;
+}
+
+.plotai-story__icon {
+  display: block;
+  width: 21px;
+  height: 21px;
+  align-items: initial;
+  justify-content: initial;
+  margin-bottom: 28px;
+  border: 0;
+  border-radius: 0;
+  color: var(--plotai-green);
+}
+
+.plotai-story__copy h3 {
+  margin: 0;
+  font-family: var(--font-newsreader), Georgia, serif;
+  font-size: clamp(2.25rem, 3vw, 2.55rem);
+  font-weight: 390;
+  letter-spacing: -0.04em;
+  line-height: 1;
+}
+
+.plotai-story__copy > p {
+  max-width: 450px;
+  margin-top: 1.25rem;
+  color: var(--plotai-ink-soft);
+  font-size: 1rem;
+  line-height: 1.58;
+}
+
+.plotai-faq {
+  padding: 104px 0 118px;
+}
+
+.plotai-faq__layout {
+  grid-template-columns: 0.72fr 1.28fr;
+}
+
+.plotai-faq__title h2 {
+  font-size: clamp(3.15rem, 5vw, 5.3rem);
+}
+
+.plotai-faq details {
+  padding: 23px 0;
+}
+
+.plotai-footer {
+  position: relative;
+  z-index: 2;
+  margin-top: -32px;
+  border-radius: 32px 32px 0 0;
+  padding: 0 0 28px;
+  background: var(--plotai-paper);
+}
+
+.plotai-footer__cta {
+  display: flex;
+  min-height: 390px;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 3rem;
+  padding: 76px 0 66px;
+  border-bottom: 1px solid var(--plotai-line);
+}
+
+.plotai-footer__cta h2 {
+  max-width: 900px;
+  font-family: var(--font-newsreader), Georgia, serif;
+  font-size: clamp(4rem, 7vw, 7.2rem);
+  font-weight: 350;
+  letter-spacing: -0.062em;
+  line-height: 0.86;
+}
+
+.plotai-footer__button {
+  flex: none;
+  background: var(--plotai-green-deep);
+  color: var(--plotai-white);
+}
+
+.plotai-footer__button:hover {
+  background: var(--plotai-green);
+}
+
+.plotai-footer__top {
+  padding: 68px 0 62px;
+}
+
+@media (max-width: 1080px) {
+  .plotai-statement__composition {
+    width: calc(100% - 48px);
   }
-  100% {
-    transform: translateX(-100%);
+
+  .plotai-story {
+    grid-template-columns: minmax(0, 1.08fr) minmax(290px, 0.92fr);
+    gap: 60px;
+  }
+
+  .plotai-story--reverse {
+    grid-template-columns: minmax(290px, 0.92fr) minmax(0, 1.08fr);
+  }
+
+  .plotai-story__media {
+    min-height: 390px;
   }
 }
 
-.animate-scroll-mobile {
-  animation: scroll-mobile 15s linear infinite;
+@media (max-width: 860px) {
+  .plotai-marquee {
+    min-height: 190px;
+  }
+
+  .plotai-statement {
+    height: auto;
+  }
+
+  .plotai-statement__stage {
+    position: relative;
+    height: auto;
+    min-height: 0;
+    overflow: visible;
+    padding: 120px 0;
+  }
+
+  .plotai-statement__composition,
+  .plotai-statement__composition.is-entered {
+    width: calc(100% - 48px);
+    transform: none !important;
+  }
+
+  .plotai-statement h2 {
+    font-size: clamp(2.85rem, 7.2vw, 4.55rem);
+  }
+
+  .plotai-statement h2 span {
+    color: #aaa79d;
+    transition: color 500ms ease;
+  }
+
+  .plotai-statement__composition.is-entered h2 span {
+    color: var(--plotai-ink);
+  }
+
+  .plotai-statement__composition.is-entered h2 span:nth-child(2) {
+    transition-delay: 100ms;
+  }
+
+  .plotai-statement__composition.is-entered h2 span:nth-child(3) {
+    transition-delay: 200ms;
+  }
+
+  .plotai-statement__composition.is-entered h2 span:nth-child(4) {
+    transition-delay: 300ms;
+  }
+
+  .plotai-statement__link {
+    opacity: 1 !important;
+    pointer-events: auto !important;
+  }
+
+  .plotai-statement__progress {
+    width: min(48vw, 360px);
+  }
+
+  .plotai-story,
+  .plotai-story--reverse {
+    grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr);
+    gap: 34px;
+  }
+
+  .plotai-story--reverse {
+    grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);
+  }
+
+  .plotai-story--reverse .plotai-story__media {
+    order: 2;
+  }
+
+  .plotai-story__media {
+    min-height: 0;
+    padding: 18px;
+    aspect-ratio: 1 / 0.83;
+  }
+
+  .plotai-story__copy h3 {
+    font-size: clamp(1.8rem, 4.5vw, 2.3rem);
+  }
+
+  .plotai-story__copy > p {
+    font-size: 0.9rem;
+  }
+
+  .plotai-faq__layout {
+    grid-template-columns: 1fr;
+  }
+
+  .plotai-footer__cta {
+    min-height: 330px;
+  }
+
+  .plotai-footer__cta h2 {
+    font-size: clamp(3.8rem, 9vw, 6rem);
+  }
+
+  .plotai-footer__credit {
+    display: block;
+  }
 }
 
-.animate-scroll-mobile:hover {
-  animation-play-state: paused;
+@media (max-width: 620px) {
+  .plotai-marquee {
+    min-height: 154px;
+  }
+
+  .plotai-marquee__group {
+    gap: 50px;
+    padding-right: 50px;
+  }
+
+  .plotai-marquee__logo {
+    max-height: 40px;
+  }
+
+  .plotai-marquee__logo--challenge {
+    width: 165px;
+  }
+
+  .plotai-marquee__logo--congress {
+    width: 145px;
+  }
+
+  .plotai-marquee__logo--sno {
+    width: 155px;
+  }
+
+  .plotai-marquee__logo--lambert {
+    width: 150px;
+  }
+
+  .plotai-statement__stage {
+    padding: 96px 0 104px;
+  }
+
+  .plotai-statement__composition,
+  .plotai-statement__composition.is-entered {
+    width: calc(100% - 40px);
+  }
+
+  .plotai-statement h2 {
+    margin-top: 28px;
+    font-size: clamp(2.32rem, 10.9vw, 3.05rem);
+    letter-spacing: -0.052em;
+    line-height: 1;
+  }
+
+  .plotai-statement h2 span:nth-child(n) {
+    margin-left: 0;
+  }
+
+  .plotai-statement__meta {
+    padding-bottom: 14px;
+  }
+
+  .plotai-statement__footer {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 24px;
+    margin-top: 32px;
+  }
+
+  .plotai-statement__progress {
+    width: 100%;
+  }
+
+  .plotai-hero__content h1 {
+    font-size: clamp(3.25rem, 14.6vw, 4.45rem);
+    line-height: 0.88;
+  }
+
+  .plotai-hero__bottom {
+    margin-top: 1.85rem;
+  }
+
+  .plotai-hero__bottom > p {
+    font-size: 1rem;
+  }
+
+  .plotai-hero__actions {
+    width: auto;
+    align-items: center;
+    flex-flow: row wrap;
+    gap: 1rem 1.35rem;
+  }
+
+  .plotai-hero__actions .plotai-button {
+    width: auto;
+  }
+
+  .plotai-stories {
+    padding: 96px 0 112px;
+  }
+
+  .plotai-story-list {
+    gap: 92px;
+  }
+
+  .plotai-story,
+  .plotai-story--reverse {
+    min-height: 278px;
+    grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr);
+    gap: 18px;
+  }
+
+  .plotai-story--reverse {
+    grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);
+  }
+
+  .plotai-story__media {
+    min-height: 228px;
+    border-radius: 20px;
+    padding: 9px;
+    aspect-ratio: auto;
+  }
+
+  .plotai-story__frame {
+    border-radius: 12px;
+    aspect-ratio: auto;
+    height: 100%;
+  }
+
+  .plotai-story__frame img {
+    object-fit: cover;
+    object-position: center;
+  }
+
+  .plotai-story__icon {
+    width: 18px;
+    height: 18px;
+    margin-bottom: 20px;
+  }
+
+  .plotai-story__copy h3 {
+    font-size: clamp(1.3rem, 5.5vw, 1.48rem);
+    line-height: 1.02;
+  }
+
+  .plotai-story__copy > p {
+    margin-top: 0.9rem;
+    font-size: 0.82rem;
+    line-height: 1.5;
+  }
+
+  .plotai-faq {
+    padding: 84px 0 104px;
+  }
+
+  .plotai-faq__title h2 {
+    font-size: clamp(3rem, 14vw, 4.15rem);
+  }
+
+  .plotai-footer {
+    margin-top: -24px;
+    border-radius: 24px 24px 0 0;
+  }
+
+  .plotai-footer__cta {
+    min-height: 0;
+    align-items: flex-start;
+    flex-direction: column;
+    padding: 74px 0 54px;
+  }
+
+  .plotai-footer__cta h2 {
+    font-size: clamp(3.2rem, 15vw, 4.55rem);
+  }
+
+  .plotai-footer__button {
+    width: 100%;
+  }
+
+  .plotai-footer__top {
+    padding: 54px 0 48px;
+  }
+}
+
+@media (max-width: 359px) {
+  .plotai-story,
+  .plotai-story--reverse {
+    grid-template-columns: 1fr;
+    gap: 30px;
+  }
+
+  .plotai-story--reverse .plotai-story__media {
+    order: 0;
+  }
+
+  .plotai-story__media {
+    min-height: 0;
+    aspect-ratio: 16 / 11;
+  }
+
+  .plotai-story__copy h3 {
+    font-size: 1.75rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .plotai-marquee__track {
+    width: 100%;
+    animation: none;
+  }
+
+  .plotai-marquee__group {
+    width: 100%;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 34px 56px;
+    padding: 48px 20px;
+  }
+
+  .plotai-marquee__group[aria-hidden="true"],
+  .plotai-marquee__logo--repeat {
+    display: none;
+  }
+
+  .plotai-statement {
+    height: auto;
+  }
+
+  .plotai-statement__stage {
+    position: relative;
+    height: auto;
+    min-height: 0;
+    padding: 120px 0;
+  }
+
+  .plotai-statement__composition,
+  .plotai-statement__composition.is-entered {
+    transform: none !important;
+  }
+
+  .plotai-statement h2 span {
+    color: var(--plotai-ink);
+  }
+
+  .plotai-statement__link {
+    opacity: 1 !important;
+    pointer-events: auto !important;
+  }
 }

@@ -5,7 +5,8 @@ import { useState } from "react"
 import { Button } from "@/components/ui/button"
 import { Card, CardContent } from "@/components/ui/card"
 import { Badge } from "@/components/ui/badge"
-import { ArrowLeft, Leaf, Code, Users, Heart, Menu, X } from "lucide-react"
+import { PlotAILogo } from "@/components/plotai-logo"
+import { ArrowLeft, Code, Users, Heart, Menu, X } from "lucide-react"
 
 export default function TeamPage() {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false)
@@ -45,24 +46,13 @@ export default function TeamPage() {
       <nav className="border-b bg-white/80 backdrop-blur-sm sticky top-0 z-50">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex justify-between items-center h-16">
-            <div className="flex items-center space-x-2">
-              <div className="w-8 h-8 bg-gradient-to-br from-green-600 to-blue-600 rounded-lg flex items-center justify-center">
-                <Leaf className="w-5 h-5 text-white" />
-              </div>
-              <Link
-                href="/"
-                className="text-xl font-bold bg-gradient-to-r from-green-600 to-blue-600 bg-clip-text text-transparent"
-              >
-                PlotAI
-              </Link>
-            </div>
+            <Link href="/" aria-label="PlotAI home">
+              <PlotAILogo />
+            </Link>
 
             <div className="hidden md:flex items-center space-x-8">
-              <Link href="/app.html" className="text-gray-600 hover:text-green-600 transition-colors font-medium">
-                Water Optimization
-              </Link>
-              <Link href="/app2.html" className="text-gray-600 hover:text-green-600 transition-colors font-medium">
-                Disease Detection
+              <Link href="/app" className="text-gray-600 hover:text-green-600 transition-colors font-medium">
+                PlotAI
               </Link>
               <Link href="/team" className="text-green-600 font-medium">
                 Team
@@ -74,7 +64,7 @@ export default function TeamPage() {
                 asChild
                 className="bg-gradient-to-r from-green-600 to-blue-600 hover:from-green-700 hover:to-blue-700"
               >
-                <Link href="/app.html">Get Started</Link>
+                <Link href="/app">Get Started</Link>
               </Button>
             </div>
 
@@ -100,18 +90,11 @@ export default function TeamPage() {
           <div className="md:hidden bg-white border-b shadow-lg">
             <div className="px-4 py-4 space-y-4">
               <Link 
-                href="/app.html" 
+                href="/app"
                 className="block text-gray-600 hover:text-green-600 transition-colors font-medium py-2"
                 onClick={() => setIsMobileMenuOpen(false)}
               >
-                Water Optimization
-              </Link>
-              <Link 
-                href="/app2.html" 
-                className="block text-gray-600 hover:text-green-600 transition-colors font-medium py-2"
-                onClick={() => setIsMobileMenuOpen(false)}
-              >
-                Disease Detection
+                PlotAI
               </Link>
               <Link 
                 href="/team" 
@@ -132,7 +115,7 @@ export default function TeamPage() {
                 className="w-full bg-gradient-to-r from-green-600 to-blue-600 hover:from-green-700 hover:to-blue-700 mt-4"
                 onClick={() => setIsMobileMenuOpen(false)}
               >
-                <Link href="/app.html">Get Started</Link>
+                <Link href="/app">Get Started</Link>
               </Button>
             </div>
           </div>
@@ -164,8 +147,8 @@ export default function TeamPage() {
             </h1>
 
             <p className="text-xl md:text-2xl text-gray-600 mb-8 max-w-4xl mx-auto leading-relaxed">
-              Three passionate students united by a mission to end global hunger through innovative agricultural
-              technology
+              Three students building a clearer way to plan irrigation with field boundaries, crop needs, and local
+              weather.
             </p>
           </div>
         </div>
@@ -231,13 +214,12 @@ export default function TeamPage() {
 
             <h2 className="text-3xl md:text-5xl font-bold text-gray-900 mb-8">Our Shared Vision</h2>
             <p className="text-xl text-gray-600 leading-relaxed mb-8">
-              We believe that technology should serve humanity's greatest challenges. Born from witnessing the struggles
-              of farmers and the growing global hunger crisis, we're committed to creating AI solutions that make a real
-              difference in the world.
+              We believe useful agricultural technology should begin with the field in front of you. PlotAI was built
+              to turn a few practical inputs into a watering recommendation that is easier to understand and act on.
             </p>
             <p className="text-lg text-gray-600 leading-relaxed">
-              Every line of code we write, every algorithm we train, and every feature we build is guided by one simple
-              principle: helping farmers grow more food with fewer resources to feed our growing world.
+              Every choice we make is guided by one principle: keep the experience honest, focused, and useful for the
+              person making the next irrigation decision.
             </p>
           </div>
         </div>
@@ -257,7 +239,7 @@ export default function TeamPage() {
               variant="secondary"
               className="text-lg px-8 py-6 bg-white text-green-600 hover:bg-gray-50"
             >
-              <Link href="/app.html">Try Water Optimization</Link>
+              <Link href="/app">Open PlotAI</Link>
             </Button>
             <Button
               asChild
@@ -276,15 +258,9 @@ export default function TeamPage() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 md:grid-cols-4 gap-8">
             <div className="col-span-1 md:col-span-2">
-              <div className="flex items-center space-x-2 mb-4">
-                <div className="w-8 h-8 bg-gradient-to-br from-green-600 to-blue-600 rounded-lg flex items-center justify-center">
-                  <Leaf className="w-5 h-5 text-white" />
-                </div>
-                <span className="text-xl font-bold">PlotAI</span>
-              </div>
+              <PlotAILogo light className="mb-4" />
               <p className="text-gray-400 max-w-md">
-                Revolutionizing agriculture with AI-powered water optimization and disease detection to end global
-                hunger.
+                Clear watering guidance built from your plants, soil, area, and local forecast.
               </p>
             </div>
 
@@ -292,13 +268,8 @@ export default function TeamPage() {
               <h3 className="font-semibold mb-4">Solutions</h3>
               <ul className="space-y-2 text-gray-400">
                 <li>
-                  <Link href="/app.html" className="hover:text-white transition-colors">
-                    Water Optimization
-                  </Link>
-                </li>
-                <li>
-                  <Link href="/app2.html" className="hover:text-white transition-colors">
-                    Disease Detection
+                  <Link href="/app" className="hover:text-white transition-colors">
+                    PlotAI
                   </Link>
                 </li>
               </ul>
@@ -322,7 +293,7 @@ export default function TeamPage() {
           </div>
 
           <div className="border-t border-gray-800 mt-8 pt-8 text-center text-gray-400">
-            <p>&copy; 2025 PlotAI. Ending global hunger through smart farming technology.</p>
+            <p>&copy; 2025 PlotAI. Clearer irrigation planning for every field.</p>
           </div>
         </div>
       </footer>

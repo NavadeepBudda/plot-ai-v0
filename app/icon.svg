@@ -1,24 +1,8 @@
 <svg width="32" height="32" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
-  <!-- Gradient Background -->
-  <defs>
-    <linearGradient id="logoGradient" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" style="stop-color:#059669;stop-opacity:1" />
-      <stop offset="100%" style="stop-color:#2563eb;stop-opacity:1" />
-    </linearGradient>
-  </defs>
-  
-  <!-- Rounded Rectangle Background -->
-  <rect width="32" height="32" rx="6" fill="url(#logoGradient)"/>
-  
-  <!-- BarChart3 Icon (simplified for favicon) -->
-  <g transform="translate(8, 8)" fill="white">
-    <!-- Bar 1 (shortest) -->
-    <rect x="2" y="10" width="2" height="6" rx="1"/>
-    <!-- Bar 2 (medium) -->
-    <rect x="6" y="6" width="2" height="10" rx="1"/>
-    <!-- Bar 3 (tallest) -->
-    <rect x="10" y="2" width="2" height="14" rx="1"/>
-    <!-- Bar 4 (medium-tall) -->
-    <rect x="14" y="4" width="2" height="12" rx="1"/>
-  </g>
+  <rect width="32" height="32" rx="7" fill="#0D2C20"/>
+  <path d="M16 15.75C14.3 11.15 10.75 9.7 7.75 11.85" stroke="#FCFBF7" stroke-width="1.9" stroke-linecap="round"/>
+  <path d="M16 15.75C17.7 11.15 21.25 9.7 24.25 11.85" stroke="#FCFBF7" stroke-width="1.9" stroke-linecap="round"/>
+  <circle cx="16" cy="15.75" r="1.2" fill="#FCFBF7"/>
+  <path d="M16 17.2V20" stroke="#FCFBF7" stroke-width="1.9" stroke-linecap="round"/>
+  <path d="M7.75 22C12 20.45 20 20.45 24.25 22" stroke="#FCFBF7" stroke-width="1.9" stroke-linecap="round"/>
 </svg>
