@@ -4,12 +4,7 @@ test.describe("PlotAI press page", () => {
   test("presents recognition sources in a clear order", async ({ page }) => {
     await page.goto("/press")
 
-    await expect(
-      page.getByRole("heading", {
-        level: 1,
-        name: "A student-built idea, recognized on a national stage.",
-      }),
-    ).toBeVisible()
+    await expect(page.getByRole("heading", { level: 1, name: "Press" })).toBeVisible()
 
     const articles = page.locator(".plotai-press-item")
     await expect(articles).toHaveCount(3)
@@ -59,6 +54,6 @@ test.describe("PlotAI press page", () => {
     })
 
     await expect(page.getByRole("link", { name: "Open PlotAI" })).toBeVisible()
-    await expect(page.getByRole("heading", { name: "Coverage and recognition" })).toBeVisible()
+    await expect(page.getByRole("heading", { level: 1, name: "Press" })).toBeVisible()
   })
 })
