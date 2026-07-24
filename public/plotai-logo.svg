@@ -1,0 +1,10 @@
+<svg width="174" height="48" viewBox="0 0 174 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <g transform="translate(4 8)" stroke="#0D2C20">
+    <path d="M16 16.25C13.9 10.3 9.1 8.35 5.3 11.35" stroke-width="1.9" stroke-linecap="round"/>
+    <path d="M16 16.25C18.1 10.3 22.9 8.35 26.7 11.35" stroke-width="1.9" stroke-linecap="round"/>
+    <circle cx="16" cy="16.25" r="1.35" fill="#0D2C20" stroke="none"/>
+    <path d="M16 17.8V21" stroke-width="1.9" stroke-linecap="round"/>
+    <path d="M5.25 23C10.9 20.85 21.1 20.85 26.75 23" stroke-width="1.9" stroke-linecap="round"/>
+  </g>
+  <text x="48" y="31.5" fill="#0D2C20" font-family="Inter, Arial, sans-serif" font-size="23" font-weight="650" letter-spacing="-0.7">PlotAI</text>
+</svg>

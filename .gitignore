@@ -18,9 +18,15 @@ yarn-error.log*
 
 # env files
 .env*
+!.env.example
 
 # vercel
 .vercel
+
+# local and generated files
+.DS_Store
+/output/
+/test-results/
 
 # typescript
 *.tsbuildinfo

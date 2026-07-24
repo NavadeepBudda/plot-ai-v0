@@ -7,7 +7,8 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/com
 import { Input } from "@/components/ui/input"
 import { Textarea } from "@/components/ui/textarea"
 import { Badge } from "@/components/ui/badge"
-import { ArrowLeft, Mail, MessageSquare, Send, MapPin, Clock, Leaf, Menu, X } from "lucide-react"
+import { PlotAILogo } from "@/components/plotai-logo"
+import { ArrowLeft, Mail, MessageSquare, Send, MapPin, Clock, Menu, X } from "lucide-react"
 
 export default function ContactPage() {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false)
@@ -48,24 +49,13 @@ ${message}`
       <nav className="border-b bg-white/80 backdrop-blur-sm sticky top-0 z-50">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex justify-between items-center h-16">
-            <div className="flex items-center space-x-2">
-              <div className="w-8 h-8 bg-gradient-to-br from-green-600 to-blue-600 rounded-lg flex items-center justify-center">
-                <Leaf className="w-5 h-5 text-white" />
-              </div>
-              <Link
-                href="/"
-                className="text-xl font-bold bg-gradient-to-r from-green-600 to-blue-600 bg-clip-text text-transparent"
-              >
-                PlotAI
-              </Link>
-            </div>
+            <Link href="/" aria-label="PlotAI home">
+              <PlotAILogo />
+            </Link>
 
             <div className="hidden md:flex items-center space-x-8">
-              <Link href="/app.html" className="text-gray-600 hover:text-green-600 transition-colors font-medium">
-                Water Optimization
-              </Link>
-              <Link href="/app2.html" className="text-gray-600 hover:text-green-600 transition-colors font-medium">
-                Disease Detection
+              <Link href="/app" className="text-gray-600 hover:text-green-600 transition-colors font-medium">
+                PlotAI
               </Link>
               <Link href="/team" className="text-gray-600 hover:text-green-600 transition-colors font-medium">
                 Team
@@ -77,7 +67,7 @@ ${message}`
                 asChild
                 className="bg-gradient-to-r from-green-600 to-blue-600 hover:from-green-700 hover:to-blue-700"
               >
-                <Link href="/app.html">Get Started</Link>
+                <Link href="/app">Get Started</Link>
               </Button>
             </div>
 
@@ -103,18 +93,11 @@ ${message}`
           <div className="md:hidden bg-white border-b shadow-lg">
             <div className="px-4 py-4 space-y-4">
               <Link 
-                href="/app.html" 
+                href="/app"
                 className="block text-gray-600 hover:text-green-600 transition-colors font-medium py-2"
                 onClick={() => setIsMobileMenuOpen(false)}
               >
-                Water Optimization
-              </Link>
-              <Link 
-                href="/app2.html" 
-                className="block text-gray-600 hover:text-green-600 transition-colors font-medium py-2"
-                onClick={() => setIsMobileMenuOpen(false)}
-              >
-                Disease Detection
+                PlotAI
               </Link>
               <Link 
                 href="/team" 
@@ -135,7 +118,7 @@ ${message}`
                 className="w-full bg-gradient-to-r from-green-600 to-blue-600 hover:from-green-700 hover:to-blue-700 mt-4"
                 onClick={() => setIsMobileMenuOpen(false)}
               >
-                <Link href="/app.html">Get Started</Link>
+                <Link href="/app">Get Started</Link>
               </Button>
             </div>
           </div>
@@ -156,14 +139,14 @@ ${message}`
             <Badge className="mb-6 bg-green-100 text-green-800 hover:bg-green-100">🌱 Get in Touch</Badge>
 
             <h1 className="text-4xl md:text-6xl font-bold text-gray-900 mb-6 leading-tight">
-              Let's Grow{" "}
+              Let&apos;s Grow{" "}
               <span className="bg-gradient-to-r from-green-600 to-blue-600 bg-clip-text text-transparent">
                 Together
               </span>
             </h1>
 
             <p className="text-xl text-gray-600 max-w-3xl mx-auto leading-relaxed">
-              Have questions about PlotAI? Want to partner with us? Or just want to share your farming story? We'd love
+              Have questions about PlotAI? Want to partner with us? Or just want to share your farming story? We&apos;d love
               to hear from you.
             </p>
           </div>
@@ -183,7 +166,7 @@ ${message}`
                   </div>
                   <CardTitle className="text-2xl font-bold text-gray-900">Send us a Message</CardTitle>
                   <CardDescription className="text-lg text-gray-600">
-                    Fill out the form below and we'll get back to you within 24 hours
+                    Fill out the form below and we&apos;ll get back to you within 24 hours
                   </CardDescription>
                 </CardHeader>
                 <CardContent className="space-y-6">
@@ -313,19 +296,12 @@ ${message}`
                 <CardHeader>
                   <CardTitle className="text-xl font-bold">Ready to Get Started?</CardTitle>
                   <CardDescription className="text-green-100">
-                    Don't wait - start optimizing your farm today
+                    Start building a clearer irrigation plan today
                   </CardDescription>
                 </CardHeader>
                 <CardContent className="space-y-4">
                   <Button asChild variant="secondary" className="w-full bg-white text-green-600 hover:bg-gray-50">
-                    <Link href="/app.html">Try Water Optimization</Link>
-                  </Button>
-                  <Button
-                    asChild
-                    variant="outline"
-                    className="w-full border-white text-white hover:bg-white hover:text-green-600 bg-transparent"
-                  >
-                    <Link href="/app2.html">Try Disease Detection</Link>
+                    <Link href="/app">Open PlotAI</Link>
                   </Button>
                 </CardContent>
               </Card>
@@ -346,14 +322,13 @@ ${message}`
             <Card className="border-0 shadow-lg">
               <CardHeader>
                 <CardTitle className="text-lg font-semibold text-gray-900">
-                  How accurate is PlotAI's water optimization?
+                  How does PlotAI calculate a watering recommendation?
                 </CardTitle>
               </CardHeader>
               <CardContent>
                 <p className="text-gray-600">
-                  Our water optimization uses advanced evapotranspiration calculations and crop-specific algorithms to
-                  provide precise water requirements, helping farmers save thousands of gallons while maintaining
-                  optimal crop health.
+                  PlotAI follows a simple soil-water balance for seven days. It combines the size of the area, what is
+                  growing, the soil, local reference evapotranspiration, forecast rain, and the way you water.
                 </p>
               </CardContent>
             </Card>
@@ -361,13 +336,13 @@ ${message}`
             <Card className="border-0 shadow-lg">
               <CardHeader>
                 <CardTitle className="text-lg font-semibold text-gray-900">
-                  What types of diseases can PlotAI detect?
+                  What information does the water recommendation use?
                 </CardTitle>
               </CardHeader>
               <CardContent>
                 <p className="text-gray-600">
-                  Our TensorFlow-powered deep learning model is trained on thousands of crop images and can detect
-                  common plant diseases early, before they spread and destroy entire harvests.
+                  PlotAI uses your location, area, plant and growth stage, soil estimate, current soil feel, watering
+                  method, and a live seven-day forecast. In the United States, it can also look up USDA soil data.
                 </p>
               </CardContent>
             </Card>
@@ -394,15 +369,9 @@ ${message}`
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 md:grid-cols-4 gap-8">
             <div className="col-span-1 md:col-span-2">
-              <div className="flex items-center space-x-2 mb-4">
-                <div className="w-8 h-8 bg-gradient-to-br from-green-600 to-blue-600 rounded-lg flex items-center justify-center">
-                  <Leaf className="w-5 h-5 text-white" />
-                </div>
-                <span className="text-xl font-bold">PlotAI</span>
-              </div>
+              <PlotAILogo light className="mb-4" />
               <p className="text-gray-400 max-w-md">
-                Revolutionizing agriculture with AI-powered water optimization and disease detection to end global
-                hunger.
+                Clear watering guidance built from your plants, soil, area, and local forecast.
               </p>
             </div>
 
@@ -410,13 +379,8 @@ ${message}`
               <h3 className="font-semibold mb-4">Solutions</h3>
               <ul className="space-y-2 text-gray-400">
                 <li>
-                  <Link href="/app.html" className="hover:text-white transition-colors">
-                    Water Optimization
-                  </Link>
-                </li>
-                <li>
-                  <Link href="/app2.html" className="hover:text-white transition-colors">
-                    Disease Detection
+                  <Link href="/app" className="hover:text-white transition-colors">
+                    PlotAI
                   </Link>
                 </li>
               </ul>
@@ -440,7 +404,7 @@ ${message}`
           </div>
 
           <div className="border-t border-gray-800 mt-8 pt-8 text-center text-gray-400">
-            <p>&copy; 2025 PlotAI. Ending global hunger through smart farming technology.</p>
+            <p>&copy; 2025 PlotAI. Clearer irrigation planning for every field.</p>
           </div>
         </div>
       </footer>
