@@ -1,4 +1,5 @@
 import type { Metadata } from "next"
+import Image from "next/image"
 import Link from "next/link"
 import { ArrowRight, ArrowUpRight } from "lucide-react"
 import { PlotAILogo } from "@/components/plotai-logo"
@@ -29,10 +30,18 @@ export const metadata: Metadata = {
 
 const coverage = [
   {
-    type: "Congressional recognition",
     publisher: "Office of Rep. Rich McCormick",
     date: "April 2025",
     title: "Rep. McCormick recognizes PlotAI’s student creators",
+    logos: [
+      {
+        src: "/logo_119th_transition_0.png",
+        alt: "Office of Congressman Rich McCormick",
+        width: 600,
+        height: 172,
+        className: "plotai-press-item__logo--congress",
+      },
+    ],
     links: [
       {
         label: "View on Instagram",
@@ -45,10 +54,25 @@ const coverage = [
     ],
   },
   {
-    type: "Feature coverage",
     publisher: "The Lambert Post",
     date: "April 10, 2025",
     title: "Coding for the Common Good: Plot AI Wins Congressional App Challenge",
+    logos: [
+      {
+        src: "/LambertPostImage-UPDATED.png",
+        alt: "The Lambert Post",
+        width: 956,
+        height: 222,
+        className: "plotai-press-item__logo--lambert",
+      },
+      {
+        src: "/Best-of-SNO_horizontal.png",
+        alt: "Best of SNO",
+        width: 2001,
+        height: 526,
+        className: "plotai-press-item__logo--sno",
+      },
+    ],
     links: [
       {
         label: "Read the original",
@@ -61,11 +85,19 @@ const coverage = [
     ],
   },
   {
-    type: "Official award announcement",
     publisher: "Congressional App Challenge",
     date: "January 21, 2025",
     title:
       "PlotAI wins Rep. Rich McCormick’s 2024 Congressional App Challenge in Georgia’s Sixth District",
+    logos: [
+      {
+        src: "/congressional-app-challenge-logo.png",
+        alt: "Congressional App Challenge",
+        width: 1000,
+        height: 237,
+        className: "plotai-press-item__logo--challenge",
+      },
+    ],
     links: [
       {
         label: "Read the announcement",
@@ -108,12 +140,24 @@ export default function PressPage() {
               {coverage.map((item) => (
                 <article className="plotai-press-item" key={item.title}>
                   <div className="plotai-press-item__body">
-                    <div className="plotai-press-item__meta">
-                      <span className="plotai-press-item__type">{item.type}</span>
-                      <span className="plotai-press-item__source">
+                    <div className="plotai-press-item__header">
+                      <div className="plotai-press-item__mark">
+                        {item.logos.map((logo) => (
+                          <Image
+                            className={logo.className}
+                            src={logo.src}
+                            alt={logo.alt}
+                            width={logo.width}
+                            height={logo.height}
+                            sizes="(max-width: 620px) 150px, 190px"
+                            key={logo.src}
+                          />
+                        ))}
+                      </div>
+                      <div className="plotai-press-item__meta">
                         <span>{item.publisher}</span>
                         <time>{item.date}</time>
-                      </span>
+                      </div>
                     </div>
                     <h2>{item.title}</h2>
                     <div className="plotai-press-item__links">

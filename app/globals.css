@@ -1818,7 +1818,11 @@
 }
 
 .plotai-press-item__meta {
-  display: block;
+  display: flex;
+  width: min(100%, 520px);
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 24px;
   color: var(--plotai-ink-soft);
   font-size: 0.7rem;
   font-weight: 600;
@@ -1827,21 +1831,14 @@
   text-transform: uppercase;
 }
 
-.plotai-press-item__type {
-  display: block;
-  margin-bottom: 9px;
-  color: var(--plotai-green);
-}
-
-.plotai-press-item__source {
+.plotai-press-item__header {
   display: flex;
-  width: min(100%, 520px);
-  align-items: baseline;
+  align-items: center;
   justify-content: space-between;
-  gap: 24px;
+  gap: 40px;
 }
 
-.plotai-press-item__source time {
+.plotai-press-item__meta time {
   flex: none;
 }
 
@@ -1888,31 +1885,36 @@
 
 .plotai-press-item__mark {
   display: flex;
-  align-items: flex-start;
-  justify-content: flex-end;
-  padding-top: 4px;
+  flex: none;
+  align-items: center;
+  gap: 24px;
+  order: 2;
 }
 
 .plotai-press-item__mark img {
   width: auto;
-  max-width: 220px;
+  max-width: 190px;
   height: auto;
-  max-height: 64px;
+  max-height: 42px;
   object-fit: contain;
   filter: grayscale(1) contrast(0.86);
-  opacity: 0.72;
-}
-
-.plotai-press-item__mark .plotai-press-item__logo--challenge {
-  width: 220px;
-}
-
-.plotai-press-item__mark .plotai-press-item__logo--lambert {
-  width: 205px;
+  opacity: 0.68;
 }
 
 .plotai-press-item__mark .plotai-press-item__logo--congress {
-  width: 200px;
+  width: 170px;
+}
+
+.plotai-press-item__mark .plotai-press-item__logo--lambert {
+  width: 150px;
+}
+
+.plotai-press-item__mark .plotai-press-item__logo--sno {
+  width: 130px;
+}
+
+.plotai-press-item__mark .plotai-press-item__logo--challenge {
+  width: 180px;
 }
 
 .plotai-press-about {
@@ -2023,7 +2025,7 @@
   }
 
   .plotai-press-item__mark {
-    display: none;
+    display: flex;
   }
 
   .plotai-press-about__layout {
@@ -2903,9 +2905,45 @@
     margin-top: 20px;
   }
 
-  .plotai-press-item__source {
+  .plotai-press-item__header {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 20px;
+  }
+
+  .plotai-press-item__meta {
     width: 100%;
     gap: 16px;
+    order: 2;
+  }
+
+  .plotai-press-item__mark {
+    width: 100%;
+    min-height: 32px;
+    justify-content: flex-start;
+    gap: 20px;
+    order: 1;
+  }
+
+  .plotai-press-item__mark img {
+    max-width: 150px;
+    max-height: 32px;
+  }
+
+  .plotai-press-item__mark .plotai-press-item__logo--congress {
+    width: 145px;
+  }
+
+  .plotai-press-item__mark .plotai-press-item__logo--lambert {
+    width: 130px;
+  }
+
+  .plotai-press-item__mark .plotai-press-item__logo--sno {
+    width: 105px;
+  }
+
+  .plotai-press-item__mark .plotai-press-item__logo--challenge {
+    width: 150px;
   }
 
   .plotai-press-footer__inner {
