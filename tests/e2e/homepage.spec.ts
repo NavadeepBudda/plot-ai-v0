@@ -66,6 +66,16 @@ test.describe("PlotAI homepage", () => {
     await page.setViewportSize({ width: 390, height: 844 })
     await page.goto("/")
 
+    const heroVideo = page.locator(".plotai-hero__video")
+    await expect(heroVideo).toHaveAttribute("autoplay", "")
+    await expect(heroVideo).toHaveAttribute("muted", "")
+    await expect(heroVideo).toHaveAttribute("playsinline", "")
+    await expect(heroVideo).not.toHaveAttribute("controls", "")
+    await expect
+      .poll(() => heroVideo.evaluate((video: HTMLVideoElement) => video.paused))
+      .toBe(false)
+    await expect(page.locator(".plotai-hero__poster")).toHaveClass(/is-hidden/)
+
     const statement = page.locator("#how-it-works")
     await statement.scrollIntoViewIfNeeded()
     const statementHeight = await statement.evaluate(

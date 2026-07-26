@@ -326,6 +326,7 @@
 }
 
 .plotai-hero__video,
+.plotai-hero__poster,
 .plotai-hero__scrim {
   position: absolute;
   inset: 0;
@@ -339,7 +340,27 @@
   scale: 1.01;
 }
 
+.plotai-hero__video::-webkit-media-controls,
+.plotai-hero__video::-webkit-media-controls-start-playback-button {
+  display: none !important;
+  -webkit-appearance: none;
+}
+
+.plotai-hero__poster {
+  z-index: 1;
+  background: url("/media/plotai-irrigation-poster.webp") 54% center / cover no-repeat;
+  opacity: 1;
+  pointer-events: none;
+  scale: 1.01;
+  transition: opacity 320ms ease;
+}
+
+.plotai-hero__poster.is-hidden {
+  opacity: 0;
+}
+
 .plotai-hero__scrim {
+  z-index: 2;
   background:
     linear-gradient(180deg, rgba(8, 18, 13, 0.52) 0%, rgba(8, 18, 13, 0.06) 36%, rgba(8, 18, 13, 0.78) 100%),
     linear-gradient(90deg, rgba(8, 18, 13, 0.38), rgba(8, 18, 13, 0.02) 58%);
@@ -1356,6 +1377,10 @@
     object-position: 62% center;
   }
 
+  .plotai-hero__poster {
+    background-position: 62% center;
+  }
+
   .plotai-hero__content {
     min-height: max(700px, 100svh);
     padding: 118px 0 28px;
@@ -1631,6 +1656,11 @@
 
   .plotai-hero__video {
     display: none;
+  }
+
+  .plotai-hero__poster {
+    opacity: 1;
+    transition: none;
   }
 
   [data-reveal] {

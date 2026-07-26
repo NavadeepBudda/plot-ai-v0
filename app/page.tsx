@@ -249,6 +249,56 @@ function StatementSection() {
 }
 
 export default function HomePage() {
+  const heroVideoRef = useRef<HTMLVideoElement>(null)
+  const [heroVideoPlaying, setHeroVideoPlaying] = useState(false)
+
+  useEffect(() => {
+    const video = heroVideoRef.current
+    if (!video) return
+
+    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)")
+    if (reduceMotion.matches) {
+      video.pause()
+      return
+    }
+
+    video.muted = true
+    video.defaultMuted = true
+    video.setAttribute("muted", "")
+    video.setAttribute("playsinline", "")
+    video.setAttribute("webkit-playsinline", "")
+
+    let active = true
+    const startVideo = () => {
+      void video
+        .play()
+        .then(() => {
+          if (active && !video.paused) setHeroVideoPlaying(true)
+        })
+        .catch(() => {
+          // iOS can defer autoplay in Low Power Mode. The poster remains visible
+          // and the next page interaction gives playback another chance.
+        })
+    }
+    const restartWhenVisible = () => {
+      if (document.visibilityState === "visible") startVideo()
+    }
+
+    startVideo()
+    video.addEventListener("canplay", startVideo)
+    window.addEventListener("pageshow", startVideo)
+    document.addEventListener("visibilitychange", restartWhenVisible)
+    document.addEventListener("pointerdown", startVideo, { once: true, passive: true })
+
+    return () => {
+      active = false
+      video.removeEventListener("canplay", startVideo)
+      window.removeEventListener("pageshow", startVideo)
+      document.removeEventListener("visibilitychange", restartWhenVisible)
+      document.removeEventListener("pointerdown", startVideo)
+    }
+  }, [])
+
   useEffect(() => {
     const revealItems = Array.from(document.querySelectorAll<HTMLElement>("[data-reveal]"))
     if (!revealItems.length) return
@@ -284,16 +334,25 @@ export default function HomePage() {
       <section className="plotai-hero" id="top" aria-labelledby="hero-title">
         <video
           className="plotai-hero__video"
+          ref={heroVideoRef}
           autoPlay
           muted
           loop
           playsInline
-          preload="metadata"
+          preload="auto"
           poster="/media/plotai-irrigation-poster.webp"
           aria-hidden="true"
+          disablePictureInPicture
+          controlsList="nodownload nofullscreen noremoteplayback"
+          onPlaying={() => setHeroVideoPlaying(true)}
+          onPause={() => setHeroVideoPlaying(false)}
         >
           <source src="/media/plotai-irrigation-hero.mp4" type="video/mp4" />
         </video>
+        <div
+          className={`plotai-hero__poster ${heroVideoPlaying ? "is-hidden" : ""}`}
+          aria-hidden="true"
+        />
         <div className="plotai-hero__scrim" aria-hidden="true" />
 
         <header className="plotai-header">
