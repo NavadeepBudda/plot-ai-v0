@@ -2294,7 +2294,11 @@
 
 .plotai-statement {
   position: relative;
-  height: 280svh;
+  /*
+   * Preserve the full sequence on taller displays while shortening the
+   * physical scroll distance on common 720px and 768px laptop screens.
+   */
+  height: clamp(200svh, calc(600svh - 2880px), 280svh);
   background: var(--plotai-paper-strong);
 }
 

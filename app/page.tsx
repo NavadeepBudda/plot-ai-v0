@@ -138,7 +138,7 @@ function StatementSection() {
     const section = sectionRef.current
     if (!section) return
 
-    const desktop = window.matchMedia("(min-width: 761px)")
+    const desktop = window.matchMedia("(min-width: 861px)")
     const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)")
     let frame = 0
     let trackingFrame = 0

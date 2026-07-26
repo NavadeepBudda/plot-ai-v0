@@ -60,6 +60,55 @@ test.describe("PlotAI homepage", () => {
       .not.toEqual([true, true, true, true])
   })
 
+  test("short laptop screens use a more compact statement sequence", async ({ page }) => {
+    await page.setViewportSize({ width: 1280, height: 720 })
+    await page.goto("/")
+
+    const statement = page.locator("#how-it-works")
+    const statementHeight = await statement.evaluate(
+      (element) => element.getBoundingClientRect().height,
+    )
+    expect(statementHeight).toBeCloseTo(720 * 2, -1)
+
+    await page.mouse.wheel(0, 1200)
+    await expect
+      .poll(() =>
+        page
+          .locator(".plotai-statement h2 span")
+          .evaluateAll((phrases) =>
+            phrases.map((phrase) => phrase.classList.contains("is-active")),
+          ),
+      )
+      .toEqual([true, true, false, false])
+
+    await page.mouse.wheel(0, 450)
+    await expect
+      .poll(() =>
+        page
+          .locator(".plotai-statement h2 span")
+          .evaluateAll((phrases) =>
+            phrases.map((phrase) => phrase.classList.contains("is-active")),
+          ),
+      )
+      .toEqual([true, true, true, true])
+
+    await page.mouse.wheel(0, 600)
+    await expect(page.getByRole("heading", { name: "Choose the space." })).toBeVisible()
+
+    const beforeReverse = await page.evaluate(() => window.scrollY)
+    await page.mouse.wheel(0, -900)
+    await expect.poll(() => page.evaluate(() => window.scrollY)).toBeLessThan(beforeReverse)
+    await expect
+      .poll(() =>
+        page
+          .locator(".plotai-statement h2 span")
+          .evaluateAll((phrases) =>
+            phrases.map((phrase) => phrase.classList.contains("is-active")),
+          ),
+      )
+      .not.toEqual([true, true, true, true])
+  })
+
   test("mobile keeps the statement and product stories in the natural page flow", async ({
     page,
   }) => {
